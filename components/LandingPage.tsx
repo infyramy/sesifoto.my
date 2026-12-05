@@ -2,7 +2,10 @@ import React, { Suspense, lazy } from 'react';
 import Hero from './Hero';
 import StudioBackground from './StudioBackground';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslations } from '../translations';
 import { useSeoMeta } from '../utils/seo';
+import { HOME_SEO_COPY } from '../utils/seoRoutes';
+import { useClassicFont } from '../utils/useClassicFont';
 
 // Lazy load below-the-fold components
 const UserBenefits = lazy(() => import('./UserBenefits'));
@@ -22,7 +25,9 @@ const SectionFallback = () => (
 // Contexts are provided in App.tsx now, so we don't need providers here
 
 const LandingPage: React.FC = () => {
-    const { language, t } = useLanguage();
+    useClassicFont();
+    const { language } = useLanguage();
+    const t = useTranslations();
     const faqSchemaItems = t.faq.items.map((item) => ({
         '@type': 'Question',
         name: item.question,
@@ -33,14 +38,9 @@ const LandingPage: React.FC = () => {
     }));
 
     useSeoMeta({
-        title:
-            language === 'bm'
-                ? 'Sesifoto — Sistem Tempahan & Pengurusan Studio Fotografi Malaysia'
-                : 'Sesifoto — Booking & Studio Management System for Photography Studios',
-        description:
-            language === 'bm'
-                ? 'Urus tempahan studio fotografi 24/7, bayaran FPX terus melalui CHIP, jadual jurugambar, dan check-in QR dalam satu sistem.'
-                : 'Manage 24/7 photography studio bookings, direct FPX payouts via CHIP, photographer schedules, and QR check-in in one system.',
+        title: HOME_SEO_COPY[language].title,
+        description: HOME_SEO_COPY[language].description,
+        ogImageAlt: HOME_SEO_COPY[language].imageAlt,
         canonicalPath: '/classic',
         robots: 'noindex, follow',
         language,

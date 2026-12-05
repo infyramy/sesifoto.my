@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Zap } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslations } from '../translations';
 // @ts-ignore
 import DesktopHero from '../img/hero_desktop.png';
 // @ts-ignore
 import MobileHero from '../img/hero_mobile.png';
 
 const Hero: React.FC = () => {
-   const { t, isChanging } = useLanguage();
+   const { isChanging } = useLanguage();
+   const t = useTranslations();
    const [loaded, setLoaded] = useState(false);
 
    useEffect(() => {

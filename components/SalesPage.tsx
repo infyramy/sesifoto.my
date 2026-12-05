@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import StudioBackground from './StudioBackground';
 import { useSeoMeta } from '../utils/seo';
+import { useClassicFont } from '../utils/useClassicFont';
 import { CheckCircle2, XCircle, Play, Calendar, CreditCard, MessageCircle, Clock, Gift, ShieldCheck, MessageSquare, TrendingUp, AlertTriangle } from 'lucide-react';
 
 const SalesPage: React.FC = () => {
+    useClassicFont();
     const [timeLeft, setTimeLeft] = useState({ minutes: 14, seconds: 59 });
 
     useSeoMeta({

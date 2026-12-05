@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslations } from '../translations';
 // @ts-ignore
 import StudioRayaLogo from '../img/_studioraya2025__1080_x_1350_px_-removebg-preview.png';
 // @ts-ignore
@@ -85,7 +86,8 @@ const StudioLink: React.FC<{ studio: Studio }> = ({ studio }) => {
 };
 
 const TrustedStudios: React.FC = () => {
-  const { t, isChanging } = useLanguage();
+  const { isChanging } = useLanguage();
+  const t = useTranslations();
 
   return (
     <section className="relative py-16 overflow-hidden">

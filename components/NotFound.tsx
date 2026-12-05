@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 import Reveal from './ui/Reveal';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useSeoMeta } from '../utils/seo';
+import { useClassicFont } from '../utils/useClassicFont';
 import { ArrowLeft } from 'lucide-react';
 
 const NotFound: React.FC = () => {
+    useClassicFont();
     const { language } = useLanguage();
     const title = language === 'bm' ? 'Maaf, kami tak jumpa halaman ini' : "Sorry, we couldn't find this page";
     const description = language === 'bm'

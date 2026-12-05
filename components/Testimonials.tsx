@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Play, Twitter, Instagram, Facebook, MessageCircle, AtSign, MapPin } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslations } from '../translations';
 
 const SourceIcon = ({ source }: { source: string }) => {
   switch (source) {
@@ -13,7 +14,8 @@ const SourceIcon = ({ source }: { source: string }) => {
 };
 
 const Testimonials: React.FC = () => {
-  const { t, isChanging } = useLanguage();
+  const { isChanging } = useLanguage();
+  const t = useTranslations();
   const testimonials = t.testimonials.items;
   const total = testimonials.length;
 

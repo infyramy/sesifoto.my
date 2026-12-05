@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslations } from '../translations';
 import { useTheme } from '../contexts/ThemeContext';
 
 interface FooterProps {
@@ -8,7 +9,8 @@ interface FooterProps {
 }
 
 const Footer: React.FC<FooterProps> = ({ hideCtaBanner = false }) => {
-  const { t, isChanging } = useLanguage();
+  const { isChanging } = useLanguage();
+  const t = useTranslations();
   const { theme } = useTheme();
   const year = new Date().getFullYear();
 

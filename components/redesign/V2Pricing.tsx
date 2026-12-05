@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { redesignCopy } from './redesignCopy';
 import { V2Reveal } from './V2Reveal';
@@ -9,9 +8,7 @@ export const V2Pricing: React.FC = () => {
   const { language } = useLanguage();
   const copy = redesignCopy[language].pricing;
   const [selectedIdx, setSelectedIdx] = useState(2);
-  const [direction, setDirection] = useState(1);
   const [volumeIdx, setVolumeIdx] = useState(1);
-  const reduceMotion = useReducedMotion();
 
   const active = copy.intervals[selectedIdx] ?? copy.intervals[2];
   const seasonBookings = copy.roi.volumeOptions[volumeIdx] ?? copy.roi.volumeOptions[1];
@@ -21,17 +18,8 @@ export const V2Pricing: React.FC = () => {
 
   const handleSelect = (idx: number) => {
     if (idx === selectedIdx) return;
-    setDirection(idx > selectedIdx ? 1 : -1);
     setSelectedIdx(idx);
   };
-
-  const pillTransition = reduceMotion
-    ? { duration: 0 }
-    : { type: 'spring' as const, stiffness: 420, damping: 36 };
-
-  const priceSlideTransition = reduceMotion
-    ? { duration: 0.15 }
-    : { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const };
 
   return (
     <section id="v2-pricing" className="bg-transparent py-14 md:py-28">
@@ -58,16 +46,9 @@ export const V2Pricing: React.FC = () => {
                     aria-pressed={isSelected}
                     onClick={() => handleSelect(idx)}
                     className={`relative isolate whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-200 sm:px-4 sm:text-sm ${
-                      isSelected ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
+                      isSelected ? 'bg-[#C2410C] text-white' : 'text-[#A1A1AA] hover:text-white'
                     }`}
                   >
-                    {isSelected && (
-                      <motion.span
-                        layoutId={reduceMotion ? undefined : 'v2-pricing-active-pill'}
-                        transition={pillTransition}
-                        className="absolute inset-0 -z-10 rounded-full bg-[#EA580C]"
-                      />
-                    )}
                     <span>{interval.label}</span>
                   </button>
                 );
@@ -91,43 +72,22 @@ export const V2Pricing: React.FC = () => {
                 </div>
 
                 <div className="mt-6 overflow-hidden">
-                  <AnimatePresence mode="wait" initial={false} custom={direction}>
-                    <motion.div
-                      key={active.months}
-                      custom={direction}
-                      initial={
-                        reduceMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, x: direction * 20 }
-                      }
-                      animate={
-                        reduceMotion
-                          ? { opacity: 1 }
-                          : { opacity: 1, x: 0 }
-                      }
-                      exit={
-                        reduceMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, x: direction * -20 }
-                      }
-                      transition={priceSlideTransition}
-                    >
-                      <div className="flex flex-wrap items-baseline gap-2.5">
-                        {active.compareTotal > active.total && (
-                          <span className="font-mono-v2 text-xl text-[#71717A] line-through tabular-nums">
-                            {money(active.compareTotal)}
-                          </span>
-                        )}
-                        <span className="font-mono-v2 text-4xl font-semibold tracking-tight text-[#F4F4F5] sm:text-5xl tabular-nums">
-                          {money(active.total)}
+                  <div key={active.months} className="animate-fade-in">
+                    <div className="flex flex-wrap items-baseline gap-2.5">
+                      {active.compareTotal > active.total && (
+                        <span className="font-mono-v2 text-xl text-[#8E8E98] line-through tabular-nums">
+                          {money(active.compareTotal)}
                         </span>
-                        <span className="text-sm text-[#A1A1AA]">/ {active.label}</span>
-                      </div>
-                      <p className="mt-2 font-mono-v2 text-xs text-[#71717A]">
-                        {money(active.perMonth)} {copy.perMonthSuffix}
-                      </p>
-                    </motion.div>
-                  </AnimatePresence>
+                      )}
+                      <span className="font-mono-v2 text-4xl font-semibold tracking-tight text-[#F4F4F5] sm:text-5xl tabular-nums">
+                        {money(active.total)}
+                      </span>
+                      <span className="text-sm text-[#A1A1AA]">/ {active.label}</span>
+                    </div>
+                    <p className="mt-2 font-mono-v2 text-xs text-[#8E8E98]">
+                      {money(active.perMonth)} {copy.perMonthSuffix}
+                    </p>
+                  </div>
                 </div>
 
                 <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -147,12 +107,12 @@ export const V2Pricing: React.FC = () => {
                   href="https://office.sesifoto.my/register"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#EA580C] px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#C2410C] active:scale-[0.98]"
+                  className="group sf-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C2410C] px-5 py-3 text-sm font-semibold text-white hover:bg-[#A93709]"
                 >
                   <span>{copy.cta}</span>
-                  <ArrowRightIcon size={15} />
+                  <ArrowRightIcon size={15} className="sf-arrow-right" />
                 </a>
-                <p className="text-center text-xs text-[#71717A]">{copy.zeroCommissionNote}</p>
+                <p className="text-center text-xs text-[#8E8E98]">{copy.zeroCommissionNote}</p>
               </div>
             </div>
           </V2Reveal>
@@ -181,10 +141,10 @@ export const V2Pricing: React.FC = () => {
                   href="https://wa.link/rxj90f"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#EA580C]/40 bg-[#EA580C]/10 px-5 py-3 text-sm font-medium text-[#FF8A5C] transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EA580C] hover:text-white active:scale-[0.98]"
+                  className="group sf-btn-outline-accent inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#EA580C]/40 bg-[#EA580C]/10 px-5 py-3 text-sm font-medium text-[#FF8A5C] hover:bg-[#EA580C] hover:text-white"
                 >
                   <span>{copy.customCta}</span>
-                  <ArrowUpRightIcon size={15} />
+                  <ArrowUpRightIcon size={15} className="sf-arrow-diag" />
                 </a>
               </div>
             </aside>
@@ -201,7 +161,7 @@ export const V2Pricing: React.FC = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <span className="mr-1 text-xs text-[#71717A]">{copy.roi.bookingsLabel}:</span>
+                <span className="mr-1 text-xs text-[#8E8E98]">{copy.roi.bookingsLabel}:</span>
                 {copy.roi.volumeOptions.map((count, i) => {
                   const selected = i === volumeIdx;
                   return (
@@ -212,7 +172,7 @@ export const V2Pricing: React.FC = () => {
                       onClick={() => setVolumeIdx(i)}
                       className={`rounded-full border px-3.5 py-1.5 font-mono-v2 text-xs font-medium transition-colors ${
                         selected
-                          ? 'border-[#EA580C] bg-[#EA580C] text-white'
+                          ? 'border-[#C2410C] bg-[#C2410C] text-white'
                           : 'border-white/[0.08] bg-[#141417] text-[#D4D4D8] hover:border-white/[0.18]'
                       }`}
                     >
@@ -225,21 +185,21 @@ export const V2Pricing: React.FC = () => {
 
             <div className="mt-5 grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-5 sm:mt-6 sm:grid-cols-3 sm:pt-6">
               <div>
-                <p className="text-xs text-[#71717A]">{copy.roi.grossLabel}</p>
+                <p className="text-xs text-[#8E8E98]">{copy.roi.grossLabel}</p>
                 <p className="mt-1 font-mono-v2 text-xl font-semibold text-[#F4F4F5] tabular-nums">
                   {money(estimatedGross)}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-[#71717A]">{copy.roi.savedLabel}</p>
+                <p className="text-xs text-[#8E8E98]">{copy.roi.savedLabel}</p>
                 <p className="mt-1 font-mono-v2 text-xl font-semibold text-[#FF8A5C] tabular-nums">
                   {money(savedAtFivePercent)}
                 </p>
               </div>
 
               <div className="col-span-2 border-t border-white/[0.06] pt-3 sm:col-span-1 sm:border-t-0 sm:pt-0">
-                <p className="text-xs text-[#71717A]">{copy.roi.commissionLabel}</p>
+                <p className="text-xs text-[#8E8E98]">{copy.roi.commissionLabel}</p>
                 <p className="mt-1 font-mono-v2 text-xl font-semibold text-[#F4F4F5] tabular-nums">
                   RM0
                 </p>

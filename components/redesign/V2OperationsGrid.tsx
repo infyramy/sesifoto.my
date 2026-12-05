@@ -89,7 +89,7 @@ export const V2OperationsGrid: React.FC = () => {
                   href="https://www.chip-in.asia/referral?code=P00001808"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#EA580C] px-5 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#C2410C] active:scale-[0.98]"
+                  className="sf-btn-primary mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C2410C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#A93709]"
                 >
                   <span>{copy.chipCta}</span>
                   <ArrowUpRightIcon size={15} />
@@ -137,7 +137,7 @@ export const V2OperationsGrid: React.FC = () => {
                 </h3>
 
                 <div className="mt-4 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0D0D10]">
-                  <div className="hidden grid-cols-12 border-b border-white/[0.08] px-5 py-3 text-xs font-medium text-[#71717A] sm:grid">
+                  <div className="hidden grid-cols-12 border-b border-white/[0.08] px-5 py-3 text-xs font-medium text-[#8E8E98] sm:grid">
                     <span className="col-span-3" />
                     <span className="col-span-4">{copy.comparison.beforeTitle}</span>
                     <span className="col-span-5 text-[#F4F4F5]">
@@ -151,14 +151,14 @@ export const V2OperationsGrid: React.FC = () => {
                         key={row.topic}
                         className="grid grid-cols-1 gap-2.5 px-4 py-4 sm:grid-cols-12 sm:items-start sm:gap-3 sm:px-5"
                       >
-                        <span className="font-mono-v2 text-xs text-[#71717A] sm:col-span-3">
+                        <span className="font-mono-v2 text-xs text-[#8E8E98] sm:col-span-3">
                           {row.topic}
                         </span>
                         <div className="sm:col-span-4">
                           <span className="mb-0.5 block text-[11px] font-medium text-[#52525B] sm:hidden">
                             {copy.comparison.beforeTitle}
                           </span>
-                          <p className="text-xs leading-relaxed text-[#71717A]">{row.before}</p>
+                          <p className="text-xs leading-relaxed text-[#8E8E98]">{row.before}</p>
                         </div>
                         <div className="sm:col-span-5">
                           <span className="mb-0.5 block text-[11px] font-medium text-[#FF8A5C] sm:hidden">

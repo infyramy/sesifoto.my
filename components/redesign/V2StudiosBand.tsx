@@ -62,7 +62,7 @@ export const V2StudiosBand: React.FC = () => {
                       <h3 className="truncate text-sm font-semibold text-[#F4F4F5]">
                         {item.studio}
                       </h3>
-                      <p className="mt-0.5 truncate text-xs text-[#71717A]">{item.owner}</p>
+                      <p className="mt-0.5 truncate text-xs text-[#94949E]">{item.owner}</p>
                     </div>
 
                     {item.sourceUrl && (
@@ -71,10 +71,10 @@ export const V2StudiosBand: React.FC = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         tabIndex={isDuplicate ? -1 : undefined}
-                        className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#FF8A5C] transition-colors hover:text-[#EA580C]"
+                        className="group inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#FF8A5C] transition-colors hover:text-[#EA580C]"
                       >
                         <span>Threads</span>
-                        <ArrowUpRightIcon size={12} />
+                        <ArrowUpRightIcon size={12} className="sf-arrow-diag" />
                       </a>
                     )}
                   </div>

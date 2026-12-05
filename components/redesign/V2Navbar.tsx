@@ -1,26 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { redesignCopy } from './redesignCopy';
+import { redesignNavCopy } from './redesignNavCopy';
 import { MenuToggleIcon } from './Icons';
 
 export const V2Navbar: React.FC = () => {
   const { language, setLanguage } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
-  const copy = redesignCopy[language];
+  const navCopy = redesignNavCopy[language];
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>('');
   const pendingScrollIdRef = useRef<string | null>(null);
-  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (location.pathname !== '/') {
       setActiveId('');
       return;
     }
-    const ids = copy.nav.links.map((item) => item.id);
+    const ids = navCopy.links.map((item) => item.id);
     if (typeof IntersectionObserver === 'undefined') return;
 
     const observer = new IntersectionObserver(
@@ -40,7 +38,7 @@ export const V2Navbar: React.FC = () => {
     });
 
     return () => observer.disconnect();
-  }, [copy.nav.links, location.pathname]);
+  }, [navCopy.links, location.pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -120,10 +118,6 @@ export const V2Navbar: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const pillTransition = reduceMotion
-    ? { duration: 0 }
-    : { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const };
-
   return (
     <>
       <header className="sticky top-0 z-50 bg-[#060608]/80 backdrop-blur-xl">
@@ -143,7 +137,7 @@ export const V2Navbar: React.FC = () => {
           </a>
 
           <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6">
-            {copy.nav.links.map((item) => {
+            {navCopy.links.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <button
@@ -170,8 +164,14 @@ export const V2Navbar: React.FC = () => {
             <div
               role="group"
               aria-label="Language toggle"
-              className="flex items-center rounded-full border border-white/[0.08] bg-white/[0.03] p-0.5"
+              className="relative grid grid-cols-2 items-center rounded-full border border-white/[0.08] bg-white/[0.03] p-0.5"
             >
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-[#C2410C] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  language === 'en' ? 'translate-x-full' : 'translate-x-0'
+                }`}
+              />
               {(['bm', 'en'] as const).map((code) => {
                 const selected = language === code;
                 return (
@@ -180,17 +180,10 @@ export const V2Navbar: React.FC = () => {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => setLanguage(code)}
-                    className={`relative isolate rounded-full px-2.5 py-1 text-xs font-medium uppercase transition-colors duration-200 ${
-                      selected ? 'text-white' : 'text-[#71717A] hover:text-white'
+                    className={`relative z-10 rounded-full px-2.5 py-1 text-xs font-medium uppercase transition-colors duration-200 ${
+                      selected ? 'text-white' : 'text-[#94949E] hover:text-white'
                     }`}
                   >
-                    {selected && (
-                      <motion.span
-                        layoutId={reduceMotion ? undefined : 'v2-nav-lang-pill'}
-                        transition={pillTransition}
-                        className="absolute inset-0 -z-10 rounded-full bg-[#EA580C]"
-                      />
-                    )}
                     <span>{code}</span>
                   </button>
                 );
@@ -201,18 +194,18 @@ export const V2Navbar: React.FC = () => {
               href="https://office.sesifoto.my/login"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2.5 py-1.5 text-sm font-medium text-[#D4D4D8] transition-colors duration-200 hover:text-white"
+              className="rounded-full px-3 py-1.5 text-sm font-medium text-[#D4D4D8] transition-colors duration-200 hover:bg-white/[0.06] hover:text-white"
             >
-              {copy.nav.signIn}
+              {navCopy.signIn}
             </a>
 
             <a
               href="https://office.sesifoto.my/register"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-[#EA580C] px-4 py-1.5 text-sm font-semibold text-white transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#C2410C] active:scale-[0.98]"
+              className="sf-btn-primary rounded-full bg-[#C2410C] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#A93709]"
             >
-              {copy.nav.cta}
+              {navCopy.cta}
             </a>
           </div>
 
@@ -221,9 +214,9 @@ export const V2Navbar: React.FC = () => {
               href="https://office.sesifoto.my/register"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-[#EA580C] px-3.5 py-1.5 text-xs font-semibold text-white transition-[background-color,transform] duration-200 active:scale-[0.98]"
+              className="sf-btn-primary rounded-full bg-[#C2410C] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#A93709]"
             >
-              {copy.nav.cta}
+              {navCopy.cta}
             </a>
             <button
               type="button"
@@ -253,7 +246,7 @@ export const V2Navbar: React.FC = () => {
             aria-label="Mobile navigation"
             className="flex flex-1 flex-col items-center justify-center gap-4"
           >
-            {copy.nav.links.map((item, idx) => (
+            {navCopy.links.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
@@ -278,7 +271,7 @@ export const V2Navbar: React.FC = () => {
                   onClick={() => setLanguage(code)}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-medium uppercase transition-colors ${
                     language === code
-                      ? 'border-[#EA580C] bg-[#EA580C] text-white'
+                      ? 'border-[#C2410C] bg-[#C2410C] text-white'
                       : 'border-white/[0.08] text-[#A1A1AA]'
                   }`}
                 >
@@ -291,17 +284,17 @@ export const V2Navbar: React.FC = () => {
                 href="https://office.sesifoto.my/login"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center rounded-full border border-white/[0.1] py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/[0.05]"
+                className="sf-btn-secondary flex items-center justify-center rounded-full border border-white/[0.1] py-2.5 text-sm font-medium text-white hover:border-white/[0.2] hover:bg-white/[0.05]"
               >
-                {copy.nav.signIn}
+                {navCopy.signIn}
               </a>
               <a
                 href="https://office.sesifoto.my/register"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center rounded-full bg-[#EA580C] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#C2410C]"
+                className="sf-btn-primary flex items-center justify-center rounded-full bg-[#C2410C] py-2.5 text-sm font-semibold text-white hover:bg-[#A93709]"
               >
-                {copy.nav.cta}
+                {navCopy.cta}
               </a>
             </div>
           </div>

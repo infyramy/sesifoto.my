@@ -105,7 +105,7 @@ export const V2DashboardPreview: React.FC = () => {
           </div>
 
           <div>
-            <p className="px-2 text-[11px] font-medium text-[#71717A]">Main</p>
+            <p className="px-2 text-[11px] font-medium text-[#8E8E98]">Main</p>
             <div className="mt-2 space-y-0.5 text-xs">
               {(['Dashboard', 'Calendar', 'Bookings'] as const).map((tab) => {
                 const selected = activeNav === tab;
@@ -128,7 +128,7 @@ export const V2DashboardPreview: React.FC = () => {
               {['Crews', 'Payments', 'Reports'].map((item) => (
                 <div
                   key={item}
-                  className="rounded-lg px-2.5 py-1.5 text-[#71717A]"
+                  className="rounded-lg px-2.5 py-1.5 text-[#8E8E98]"
                 >
                   {item}
                 </div>
@@ -137,8 +137,8 @@ export const V2DashboardPreview: React.FC = () => {
           </div>
 
           <div>
-            <p className="px-2 text-[11px] font-medium text-[#71717A]">Settings</p>
-            <div className="mt-2 space-y-0.5 text-xs text-[#71717A]">
+            <p className="px-2 text-[11px] font-medium text-[#8E8E98]">Settings</p>
+            <div className="mt-2 space-y-0.5 text-xs text-[#8E8E98]">
               {[
                 'Booking rules',
                 'Availability',
@@ -160,7 +160,7 @@ export const V2DashboardPreview: React.FC = () => {
         <div className="mt-4 flex items-center justify-between rounded-xl border border-white/[0.07] bg-[#0C0C0E] px-3 py-2.5">
           <div>
             <p className="text-[11px] font-medium text-[#E4E4E7]">Test mode</p>
-            <p className="text-[10px] text-[#71717A]">Payments</p>
+            <p className="text-[10px] text-[#8E8E98]">Payments</p>
           </div>
           <button
             type="button"
@@ -188,7 +188,7 @@ export const V2DashboardPreview: React.FC = () => {
           <div className="flex items-center gap-2 text-xs text-[#A1A1AA]">
             <span className="font-medium text-[#E4E4E7]">{activeNav}</span>
             <span className="text-[#52525B]">·</span>
-            <span className="font-mono-v2 text-[11px] text-[#71717A]">Self Bookings</span>
+            <span className="font-mono-v2 text-[11px] text-[#8E8E98]">Self Bookings</span>
           </div>
 
           <div
@@ -236,7 +236,7 @@ export const V2DashboardPreview: React.FC = () => {
         {activeNav === 'Dashboard' && (
           <>
             <div>
-              <p className="font-mono-v2 text-[10px] uppercase tracking-wider text-[#71717A]">
+              <p className="font-mono-v2 text-[10px] uppercase tracking-wider text-[#8E8E98]">
                 SAT, 5 DEC 2026
               </p>
               <h2 className="mt-1 text-xl font-semibold text-white sm:text-2xl">
@@ -250,7 +250,7 @@ export const V2DashboardPreview: React.FC = () => {
             <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
               <div className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#111114] px-3.5 py-2.5">
                 <div className="min-w-0">
-                  <p className="text-[10px] uppercase tracking-wider text-[#71717A]">YOUR WEBSITE</p>
+                  <p className="text-[10px] uppercase tracking-wider text-[#8E8E98]">YOUR WEBSITE</p>
                   <p className="truncate font-mono-v2 text-xs text-white">studio-demo.sesifoto.my</p>
                 </div>
                 <a
@@ -277,7 +277,7 @@ export const V2DashboardPreview: React.FC = () => {
             {/* 4 KPI Cards Row */}
             <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
               <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-3.5">
-                <div className="flex items-center justify-between text-[#71717A]">
+                <div className="flex items-center justify-between text-[#8E8E98]">
                   <span className="text-[11px]">Range sales</span>
                   <CreditCardIcon size={14} className="text-[#EA580C]" />
                 </div>
@@ -288,7 +288,7 @@ export const V2DashboardPreview: React.FC = () => {
               </div>
 
               <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-3.5">
-                <div className="flex items-center justify-between text-[#71717A]">
+                <div className="flex items-center justify-between text-[#8E8E98]">
                   <span className="text-[11px]">Range bookings</span>
                   <CalendarIcon size={14} className="text-[#FF8A5C]" />
                 </div>
@@ -299,7 +299,7 @@ export const V2DashboardPreview: React.FC = () => {
               </div>
 
               <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-3.5">
-                <div className="flex items-center justify-between text-[#71717A]">
+                <div className="flex items-center justify-between text-[#8E8E98]">
                   <span className="text-[11px]">Slot utilization</span>
                   <ClockIcon size={14} className="text-[#22C55E]" />
                 </div>
@@ -312,18 +312,18 @@ export const V2DashboardPreview: React.FC = () => {
                     style={{ width: metrics.utilWidth }}
                   />
                 </div>
-                <p className="mt-1 text-[10px] text-[#71717A]">{metrics.slotsText}</p>
+                <p className="mt-1 text-[10px] text-[#8E8E98]">{metrics.slotsText}</p>
               </div>
 
               <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-3.5">
-                <div className="flex items-center justify-between text-[#71717A]">
+                <div className="flex items-center justify-between text-[#8E8E98]">
                   <span className="text-[11px]">Cancellation rate</span>
                   <CheckIcon size={14} className="text-[#A1A1AA]" />
                 </div>
                 <p className="mt-2 font-mono-v2 text-lg font-semibold text-white sm:text-xl tabular-nums">
                   {metrics.cancelRate}
                 </p>
-                <p className="mt-1 text-[11px] text-[#71717A]">{metrics.cancelSub}</p>
+                <p className="mt-1 text-[11px] text-[#8E8E98]">{metrics.cancelSub}</p>
               </div>
             </div>
 
@@ -333,7 +333,7 @@ export const V2DashboardPreview: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-xs font-semibold text-white">Next up</p>
-                    <p className="text-[11px] text-[#71717A]">Upcoming confirmed sessions</p>
+                    <p className="text-[11px] text-[#8E8E98]">Upcoming confirmed sessions</p>
                   </div>
                   <button
                     type="button"
@@ -352,7 +352,7 @@ export const V2DashboardPreview: React.FC = () => {
                     >
                       <div className="min-w-0">
                         <p className="truncate text-xs font-medium text-white">{session.client}</p>
-                        <p className="truncate text-[11px] text-[#71717A]">
+                        <p className="truncate text-[11px] text-[#8E8E98]">
                           {session.time} · {session.pkg}
                         </p>
                       </div>
@@ -367,7 +367,7 @@ export const V2DashboardPreview: React.FC = () => {
               <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111114] p-4 lg:col-span-5">
                 <div>
                   <p className="text-xs font-semibold text-white">Quick actions</p>
-                  <p className="text-[11px] text-[#71717A]">Daily studio shortcuts</p>
+                  <p className="text-[11px] text-[#8E8E98]">Daily studio shortcuts</p>
 
                   <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
                     <button
@@ -406,7 +406,7 @@ export const V2DashboardPreview: React.FC = () => {
                 </div>
 
                 <div className="mt-3 flex items-center justify-between border-t border-white/[0.06] pt-2.5 text-[11px]">
-                  <span className="flex items-center gap-1.5 text-[#71717A]">
+                  <span className="flex items-center gap-1.5 text-[#8E8E98]">
                     <UsersIcon size={13} />
                     Active photographers
                   </span>
@@ -422,7 +422,7 @@ export const V2DashboardPreview: React.FC = () => {
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-xl font-semibold text-white">Saturday Schedule</h2>
-                <p className="text-xs text-[#71717A]">5 Dec 2026 · Set Halaman Kampung &amp; Klasik</p>
+                <p className="text-xs text-[#8E8E98]">5 Dec 2026 · Set Halaman Kampung &amp; Klasik</p>
               </div>
               <span className="font-mono-v2 text-xs text-[#FF8A5C]">3/5 Bookable filled</span>
             </div>
@@ -443,7 +443,7 @@ export const V2DashboardPreview: React.FC = () => {
                         ? 'bg-[#22C55E]/15 text-[#22C55E]'
                         : slot.state === 'Available'
                         ? 'bg-[#EA580C]/15 text-[#FF8A5C]'
-                        : 'bg-white/[0.06] text-[#71717A]'
+                        : 'bg-white/[0.06] text-[#8E8E98]'
                     }`}
                   >
                     {slot.state}
@@ -459,7 +459,7 @@ export const V2DashboardPreview: React.FC = () => {
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-xl font-semibold text-white">Recent Bookings</h2>
-                <p className="text-xs text-[#71717A]">Verified CHIP settlements and QR tokens</p>
+                <p className="text-xs text-[#8E8E98]">Verified CHIP settlements and QR tokens</p>
               </div>
               <span className="font-mono-v2 text-xs text-[#22C55E]">Auto locked</span>
             </div>
@@ -477,7 +477,7 @@ export const V2DashboardPreview: React.FC = () => {
                       </span>
                       <span className="text-xs font-medium text-white">{row.client}</span>
                     </div>
-                    <p className="mt-1 text-[11px] text-[#71717A]">
+                    <p className="mt-1 text-[11px] text-[#8E8E98]">
                       {row.time} · {row.pkg}
                     </p>
                   </div>

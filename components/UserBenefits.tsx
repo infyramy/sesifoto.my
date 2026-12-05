@@ -2,13 +2,15 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { User, Store, Camera, Check, CalendarDays, Clock, CreditCard, ClipboardList, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslations } from '../translations';
 
 type Role = 'customer' | 'owner' | 'photographer';
 const roles: Role[] = ['customer', 'owner', 'photographer'];
 const roleIcons = { customer: User, owner: Store, photographer: Camera };
 
 const UserBenefits = () => {
-    const { t, language } = useLanguage();
+    const { language } = useLanguage();
+    const t = useTranslations();
     const [activeTab, setActiveTab] = useState<Role>('customer');
     const reduceMotion = useReducedMotion();
     const bm = language === 'bm';

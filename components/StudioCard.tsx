@@ -74,6 +74,8 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
             <img
               src={studio.logo}
               alt={`${studio.name} profile`}
+              width={56}
+              height={56}
               loading="lazy"
               decoding="async"
               onError={() => setLogoError(true)}
@@ -81,8 +83,10 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
             />
           ) : (
             <img
-              src="/img/Asset 3.png"
+              src="/favicon-96x96.png"
               alt="Sesifoto default studio profile"
+              width={56}
+              height={56}
               loading="lazy"
               decoding="async"
               className="h-full w-full object-contain p-2.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
@@ -95,7 +99,7 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
               studio.bookingOpen
                 ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300'
-                : 'border-white/[0.08] bg-white/[0.03] text-[#71717A]'
+                : 'border-white/[0.08] bg-white/[0.03] text-[#8E8E98]'
             }`}
           >
             <span
@@ -129,12 +133,12 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
           <span className="text-[#3F3F46]" aria-hidden="true">
             ·
           </span>
-          <span className="truncate font-mono-v2 text-[11px] text-[#71717A]">
+          <span className="truncate font-mono-v2 text-[11px] text-[#8E8E98]">
             {displayHost}
           </span>
         </div>
 
-        <p className="mt-3 line-clamp-2 min-h-[2.4rem] text-xs leading-relaxed text-[#71717A]">
+        <p className="mt-3 line-clamp-2 min-h-[2.4rem] text-xs leading-relaxed text-[#8E8E98]">
           {studio.address || ''}
         </p>
       </div>
@@ -163,14 +167,14 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
                 {isAddressActive && (
                   <div className="absolute bottom-full left-0 z-50 mb-2 w-48 max-w-[calc(100vw-3rem)] rounded-xl border border-white/[0.12] bg-[#16161B] p-1.5 shadow-xl">
                     <div className="mb-1 flex items-center justify-between border-b border-white/[0.06] px-2 pb-1.5">
-                      <span className="text-[11px] font-medium text-[#71717A]">
+                      <span className="text-[11px] font-medium text-[#8E8E98]">
                         {language === 'en' ? 'Directions' : 'Buka peta'}
                       </span>
                       <button
                         type="button"
                         onClick={closeActions}
                         aria-label="Close directions menu"
-                        className="text-[#71717A] hover:text-white"
+                        className="text-[#8E8E98] hover:text-white"
                       >
                         <X size={12} />
                       </button>
@@ -182,7 +186,7 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
                       className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium text-[#E4E4E7] transition-colors hover:bg-white/[0.06] hover:text-white"
                     >
                       <span>Waze</span>
-                      <ExternalLink size={11} className="text-[#71717A]" />
+                      <ExternalLink size={11} className="text-[#8E8E98]" />
                     </a>
                     <a
                       href={`https://maps.google.com/?q=${encodeURIComponent(studio.address)}`}
@@ -191,7 +195,7 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
                       className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium text-[#E4E4E7] transition-colors hover:bg-white/[0.06] hover:text-white"
                     >
                       <span>Google Maps</span>
-                      <ExternalLink size={11} className="text-[#71717A]" />
+                      <ExternalLink size={11} className="text-[#8E8E98]" />
                     </a>
                   </div>
                 )}
@@ -218,14 +222,14 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
                 {isContactActive && (
                   <div className="absolute bottom-full left-0 z-50 mb-2 w-52 max-w-[calc(100vw-3rem)] rounded-xl border border-white/[0.12] bg-[#16161B] p-1.5 shadow-xl">
                     <div className="mb-1 flex items-center justify-between border-b border-white/[0.06] px-2 pb-1.5">
-                      <span className="text-[11px] font-medium text-[#71717A]">
+                      <span className="text-[11px] font-medium text-[#8E8E98]">
                         {language === 'en' ? 'Reach studio' : 'Hubungi studio'}
                       </span>
                       <button
                         type="button"
                         onClick={closeActions}
                         aria-label="Close contact menu"
-                        className="text-[#71717A] hover:text-white"
+                        className="text-[#8E8E98] hover:text-white"
                       >
                         <X size={12} />
                       </button>
@@ -240,7 +244,7 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
                         <MessageCircle size={12} className="text-[#EA580C]" />
                         WhatsApp
                       </span>
-                      <ExternalLink size={11} className="text-[#71717A]" />
+                      <ExternalLink size={11} className="text-[#8E8E98]" />
                     </a>
                     <a
                       href={`tel:${dialPhone}`}
@@ -250,7 +254,7 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
                         <Phone size={12} className="text-[#A1A1AA]" />
                         {language === 'en' ? 'Call' : 'Telefon'}
                       </span>
-                      <span className="font-mono-v2 text-[10px] text-[#71717A]">{studio.phone}</span>
+                      <span className="font-mono-v2 text-[10px] text-[#8E8E98]">{studio.phone}</span>
                     </a>
                   </div>
                 )}
@@ -262,10 +266,10 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
             href={safeBookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] ${
+            className={`group inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full px-4 text-xs font-semibold ${
               isClosed
-                ? 'border border-white/[0.1] bg-[#18181B] text-[#A1A1AA] hover:border-white/[0.18] hover:text-white'
-                : 'bg-[#EA580C] text-white hover:bg-[#C2410C]'
+                ? 'sf-btn-secondary border border-white/[0.1] bg-[#18181B] text-[#A1A1AA] hover:border-white/[0.2] hover:text-white'
+                : 'sf-btn-primary bg-[#C2410C] text-white hover:bg-[#A93709]'
             }`}
           >
             <span>
@@ -277,7 +281,7 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
                   ? 'Book'
                   : 'Tempah'}
             </span>
-            <ArrowRight size={13} />
+            <ArrowRight size={13} className="sf-arrow-right" />
           </a>
         </div>
       </div>

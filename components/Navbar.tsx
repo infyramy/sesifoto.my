@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { NAV_LINKS } from '../constants';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslations } from '../translations';
 import { useTheme } from '../contexts/ThemeContext';
 import { useRouteTransition } from '../contexts/RouteTransitionContext';
 import { preloadRoute } from '../App';
@@ -41,7 +42,8 @@ const Navbar: React.FC = () => {
     return `/#${homeHashMap[rawHash] ?? rawHash}`;
   };
 
-  const { language, setLanguage, t } = useLanguage();
+  const { language, setLanguage } = useLanguage();
+  const t = useTranslations();
   const { theme } = useTheme();
   const { startHomeToNewsTransition } = useRouteTransition();
 

@@ -7,13 +7,17 @@ import Reveal from './ui/Reveal';
 import { VISIBLE_NEWS_DATA } from '../data/news';
 
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslations } from '../translations';
 import { useSeoMeta } from '../utils/seo';
 import { NEWS_SEO_COPY, SITE_URL } from '../utils/seoRoutes';
+import { useClassicFont } from '../utils/useClassicFont';
 import { Filter as FilterIcon } from 'lucide-react';
 
 const NewsPage: React.FC = () => {
+  useClassicFont();
   const [filter, setFilter] = useState<'all' | 'announcement' | 'feature' | 'article'>('all');
-  const { language, t } = useLanguage();
+  const { language } = useLanguage();
+  const t = useTranslations();
 
   const seoCopy = NEWS_SEO_COPY[language];
 

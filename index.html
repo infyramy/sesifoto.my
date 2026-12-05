@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sesifoto — Sistem Tempahan Studio Fotografi Malaysia</title>
-  <meta name="description" content="Sistem tempahan studio fotografi 24/7 di Malaysia dengan bayaran FPX terus melalui CHIP, jadual jurugambar, invois automatik, dan check-in QR." />
+  <title>Sesifoto | Photography Studio Management System</title>
+  <meta name="description" content="Simplify your photography studio bookings with a 24/7 online booking system, FPX payments, schedule management, automated invoices, and QR check-ins." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Sesifoto Malaysia" />
   <meta name="geo.region" content="MY" />
@@ -14,24 +14,24 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sesifoto" />
-  <meta property="og:locale" content="ms_MY" />
-  <meta property="og:locale:alternate" content="en_MY" />
+  <meta property="og:locale" content="en_MY" />
+  <meta property="og:locale:alternate" content="ms_MY" />
   <meta property="og:url" content="https://sesifoto.my/" />
-  <meta property="og:title" content="Sesifoto — Sistem Tempahan Studio Fotografi Malaysia" />
-  <meta property="og:description" content="Sistem tempahan studio fotografi 24/7 di Malaysia dengan bayaran FPX terus melalui CHIP, jadual jurugambar, invois automatik, dan check-in QR." />
-  <meta property="og:image" content="https://sesifoto.my/img/og_image.png" />
+  <meta property="og:title" content="Sesifoto | Photography Studio Management System" />
+  <meta property="og:description" content="Simplify your photography studio bookings with a 24/7 online booking system, FPX payments, schedule management, automated invoices, and QR check-ins." />
+  <meta property="og:image" content="https://sesifoto.my/img/sesifoto-og.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Sesifoto — Sistem Tempahan Studio Fotografi Malaysia" />
+  <meta property="og:image:alt" content="Sesifoto | Photography Studio Management System" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://sesifoto.my/" />
-  <meta name="twitter:title" content="Sesifoto — Sistem Tempahan Studio Fotografi Malaysia" />
-  <meta name="twitter:description" content="Sistem tempahan studio fotografi 24/7 di Malaysia dengan bayaran FPX terus melalui CHIP, jadual jurugambar, invois automatik, dan check-in QR." />
-  <meta name="twitter:image" content="https://sesifoto.my/img/og_image.png" />
-  <meta name="twitter:image:alt" content="Sesifoto — Sistem Tempahan Studio Fotografi Malaysia" />
+  <meta name="twitter:title" content="Sesifoto | Photography Studio Management System" />
+  <meta name="twitter:description" content="Simplify your photography studio bookings with a 24/7 online booking system, FPX payments, schedule management, automated invoices, and QR check-ins." />
+  <meta name="twitter:image" content="https://sesifoto.my/img/sesifoto-og.png" />
+  <meta name="twitter:image:alt" content="Sesifoto | Photography Studio Management System" />
 
   <script type="application/ld+json">
     {
@@ -48,7 +48,7 @@
             "width": 512,
             "height": 512
           },
-          "description": "Sistem tempahan studio fotografi 24/7 di Malaysia dengan bayaran FPX terus melalui CHIP, jadual jurugambar, invois automatik, dan check-in QR.",
+          "description": "Simplify your photography studio bookings with a 24/7 online booking system, FPX payments, schedule management, automated invoices, and QR check-ins.",
           "areaServed": {
             "@type": "Country",
             "name": "Malaysia"
@@ -60,11 +60,11 @@
           "url": "https://sesifoto.my/",
           "name": "Sesifoto",
           "alternateName": "SesiFoto",
-          "description": "Sistem tempahan studio fotografi 24/7 di Malaysia dengan bayaran FPX terus melalui CHIP, jadual jurugambar, invois automatik, dan check-in QR.",
+          "description": "Simplify your photography studio bookings with a 24/7 online booking system, FPX payments, schedule management, automated invoices, and QR check-ins.",
           "publisher": {
             "@id": "https://sesifoto.my/#organization"
           },
-          "inLanguage": ["ms-MY", "en-MY"]
+          "inLanguage": ["en-MY", "ms-MY"]
         }
       ]
     }
@@ -89,14 +89,8 @@
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https:; font-src 'self' data: https:; img-src 'self' data: https:; connect-src 'self' https://api.sesifoto.my https://static.cloudflareinsights.com ws: wss:; form-action 'self' https://office.sesifoto.my;">
 
-  <!-- Preconnect + Preload Satoshi Font (critical font) -->
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <!-- Satoshi Font -->
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
-  <!-- Redesign Fonts: Geist + Geist Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Critical self-hosted UI font preload (eliminates render-blocking external CSS) -->
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/geist-latin.woff2" crossorigin />
 </head>
 
 <body
@@ -105,8 +99,8 @@
   <div id="root"></div>
   <noscript>
     <main style="max-width:760px;margin:48px auto;padding:0 20px;font-family:system-ui,sans-serif;color:#f4f4f5;">
-      <h1>Sesifoto — Sistem Tempahan Studio Fotografi Malaysia</h1>
-      <p>Sistem tempahan studio fotografi 24/7 di Malaysia dengan bayaran FPX terus melalui CHIP, jadual jurugambar, invois automatik, dan check-in QR.</p>
+      <h1>Sesifoto | Photography Studio Management System</h1>
+      <p>Simplify your photography studio bookings with a 24/7 online booking system, FPX payments, schedule management, automated invoices, and QR check-ins.</p>
       <nav aria-label="Pautan utama">
         <a href="/directory" style="color:#fb923c;margin-right:16px;">Direktori Studio</a>
         <a href="/news" style="color:#fb923c;">Berita &amp; Kemas Kini</a>

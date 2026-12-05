@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { redesignCopy } from './redesignCopy';
 import { V2Reveal } from './V2Reveal';
@@ -9,7 +8,6 @@ export const V2StickyShowcase: React.FC = () => {
   const { language } = useLanguage();
   const copy = redesignCopy[language].flow;
   const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
   const [stageMode, setStageMode] = useState<'video' | 'interactive'>('video');
   const [isPaused, setIsPaused] = useState(false);
 
@@ -24,11 +22,37 @@ export const V2StickyShowcase: React.FC = () => {
 
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const reduceMotion = useReducedMotion();
+  const flowSectionRef = useRef<HTMLElement | null>(null);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 
   const activeStep = copy.steps[activeIndex] ?? copy.steps[0];
   const hasInteractive = activeStep.id === 'booking' || activeStep.id === 'dashboard';
   const showInteractive = hasInteractive && stageMode === 'interactive';
+
+  useEffect(() => {
+    const el = flowSectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setShouldLoadVideo(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          setShouldLoadVideo(true);
+          if (!isPaused && videoRef.current?.paused) {
+            videoRef.current.play().catch(() => {});
+          }
+        } else if (videoRef.current && !videoRef.current.paused) {
+          videoRef.current.pause();
+        }
+      },
+      { rootMargin: '250px 0px', threshold: 0 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isPaused]);
 
   useEffect(() => {
     setIsPaused(false);
@@ -51,13 +75,15 @@ export const V2StickyShowcase: React.FC = () => {
 
   const handleSelect = (nextIdx: number) => {
     const tabEl = tabRefs.current[nextIdx];
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     tabEl?.scrollIntoView({
-      behavior: reduceMotion ? 'auto' : 'smooth',
+      behavior: reduced ? 'auto' : 'smooth',
       inline: 'center',
       block: 'nearest',
     });
     if (nextIdx === activeIndex) return;
-    setDirection(nextIdx > activeIndex ? 1 : -1);
     setActiveIndex(nextIdx);
   };
 
@@ -87,16 +113,8 @@ export const V2StickyShowcase: React.FC = () => {
       : Math.round(selectedRate * (splitId === 'p50' ? 0.5 : 0.4));
   const studioNet = selectedRate - crewPayout;
 
-  const pillTransition = reduceMotion
-    ? { duration: 0 }
-    : { type: 'spring' as const, stiffness: 420, damping: 36 };
-
-  const slideTransition = reduceMotion
-    ? { duration: 0.2 }
-    : { duration: 0.36, ease: [0.22, 1, 0.36, 1] as const };
-
   return (
-    <section id="v2-flow" className="bg-transparent py-14 md:py-28">
+    <section ref={flowSectionRef} id="v2-flow" className="bg-transparent py-14 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <V2Reveal>
           <div className="mx-auto max-w-2xl text-center">
@@ -129,16 +147,9 @@ export const V2StickyShowcase: React.FC = () => {
                       onClick={() => handleSelect(idx)}
                       onKeyDown={(e) => handleTabKeyDown(e, idx)}
                       className={`relative isolate shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] sm:px-4 sm:text-sm ${
-                        selected ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
+                        selected ? 'bg-[#C2410C] text-white' : 'text-[#A1A1AA] hover:text-white'
                       }`}
                     >
-                      {selected && (
-                        <motion.span
-                          layoutId={reduceMotion ? undefined : 'v2-flow-active-pill'}
-                          transition={pillTransition}
-                          className="absolute inset-0 -z-10 rounded-full bg-[#EA580C]"
-                        />
-                      )}
                       <span>{step.tabLabel}</span>
                     </button>
                   );
@@ -149,31 +160,13 @@ export const V2StickyShowcase: React.FC = () => {
         </V2Reveal>
 
         <div className="mt-10 overflow-hidden md:mt-14">
-          <AnimatePresence mode="wait" initial={false} custom={direction}>
-            <motion.div
-              key={activeStep.id}
-              id={`v2-flow-panel-${activeStep.id}`}
-              role="tabpanel"
-              aria-labelledby={`v2-flow-tab-${activeStep.id}`}
-              custom={direction}
-              initial={
-                reduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, x: direction * 32 }
-              }
-              animate={
-                reduceMotion
-                  ? { opacity: 1 }
-                  : { opacity: 1, x: 0 }
-              }
-              exit={
-                reduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, x: direction * -32 }
-              }
-              transition={slideTransition}
-              className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
-            >
+          <div
+            key={activeStep.id}
+            id={`v2-flow-panel-${activeStep.id}`}
+            role="tabpanel"
+            aria-labelledby={`v2-flow-tab-${activeStep.id}`}
+            className="grid animate-fade-in grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
+          >
               {/* Open Typographic Narrative */}
               <div className="lg:col-span-5">
                 <h3 className="text-2xl font-semibold tracking-tight text-[#F4F4F5] sm:text-3xl">
@@ -200,7 +193,7 @@ export const V2StickyShowcase: React.FC = () => {
                 <div data-nosnippet className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0D0D10]">
                   {/* Clean Control Bar */}
                   <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] bg-[#111114] px-4 py-2.5">
-                    <span className="hidden font-mono-v2 text-xs text-[#71717A] sm:inline">
+                    <span className="hidden font-mono-v2 text-xs text-[#8E8E98] sm:inline">
                       {activeStep.id === 'booking' ? 'studio-demo.sesifoto.my' : activeStep.tabLabel}
                     </span>
 
@@ -212,7 +205,7 @@ export const V2StickyShowcase: React.FC = () => {
                             onClick={() => setStageMode('video')}
                             className={`rounded-full px-2.5 py-1 font-medium transition-colors ${
                               stageMode === 'video'
-                                ? 'bg-[#EA580C] text-white'
+                                ? 'bg-[#C2410C] text-white'
                                 : 'text-[#A1A1AA] hover:text-white'
                             }`}
                           >
@@ -223,7 +216,7 @@ export const V2StickyShowcase: React.FC = () => {
                             onClick={() => setStageMode('interactive')}
                             className={`rounded-full px-2.5 py-1 font-medium transition-colors ${
                               stageMode === 'interactive'
-                                ? 'bg-[#EA580C] text-white'
+                                ? 'bg-[#C2410C] text-white'
                                 : 'text-[#A1A1AA] hover:text-white'
                             }`}
                           >
@@ -257,12 +250,12 @@ export const V2StickyShowcase: React.FC = () => {
                       >
                         <video
                           ref={videoRef}
-                          src={`${activeStep.videoSrc}?v=20260307d`}
-                          autoPlay
+                          src={shouldLoadVideo ? `${activeStep.videoSrc}?v=20260307d` : undefined}
+                          autoPlay={shouldLoadVideo && !isPaused}
                           muted
                           loop
                           playsInline
-                          preload="metadata"
+                          preload={shouldLoadVideo ? 'metadata' : 'none'}
                           aria-label={activeStep.title}
                           className="h-full w-full object-contain"
                         />
@@ -313,7 +306,7 @@ export const V2StickyShowcase: React.FC = () => {
                                   onClick={() => setSlotIdx(i)}
                                   className={`rounded-lg border px-3 py-1.5 font-mono-v2 text-xs transition-colors ${
                                     selected
-                                      ? 'border-[#EA580C] bg-[#EA580C] font-semibold text-white'
+                                      ? 'border-[#C2410C] bg-[#C2410C] font-semibold text-white'
                                       : 'border-white/[0.08] bg-[#141417] text-[#D4D4D8] hover:border-white/[0.18]'
                                   }`}
                                 >
@@ -330,7 +323,7 @@ export const V2StickyShowcase: React.FC = () => {
                             className="cursor-pointer text-sm text-[#D4D4D8]"
                           >
                             {copy.bookingSim.addOnLabel}{' '}
-                            <span className="font-mono-v2 text-xs text-[#71717A]">
+                            <span className="font-mono-v2 text-xs text-[#8E8E98]">
                               +RM{copy.bookingSim.addOnPrice}
                             </span>
                           </label>
@@ -346,7 +339,7 @@ export const V2StickyShowcase: React.FC = () => {
                         <div className="flex flex-col justify-between gap-4 border-t border-white/[0.08] pt-5 sm:flex-row sm:items-end">
                           <div className="flex items-baseline gap-6">
                             <div>
-                              <p className="text-xs text-[#71717A]">
+                              <p className="text-xs text-[#8E8E98]">
                                 {copy.bookingSim.totalLabel}
                               </p>
                               <p className="font-mono-v2 text-2xl font-semibold text-white tabular-nums">
@@ -354,7 +347,7 @@ export const V2StickyShowcase: React.FC = () => {
                               </p>
                             </div>
                             <div>
-                              <p className="text-xs text-[#71717A]">
+                              <p className="text-xs text-[#8E8E98]">
                                 {copy.bookingSim.depositLabel}
                               </p>
                               <p className="font-mono-v2 text-lg font-medium text-[#FF8A5C] tabular-nums">
@@ -367,10 +360,10 @@ export const V2StickyShowcase: React.FC = () => {
                             href="https://studio-demo.sesifoto.my"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#EA580C] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#C2410C] sm:w-auto sm:py-2"
+                            className="group sf-btn-primary inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#C2410C] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#A93709] sm:w-auto sm:py-2"
                           >
                             <span>{copy.bookingSim.demoAction}</span>
-                            <ArrowUpRightIcon size={14} />
+                            <ArrowUpRightIcon size={14} className="sf-arrow-diag" />
                           </a>
                         </div>
                       </div>
@@ -417,7 +410,7 @@ export const V2StickyShowcase: React.FC = () => {
                                   onClick={() => setSplitId(rule.id)}
                                   className={`rounded-lg border px-4 py-2 text-xs font-medium transition-colors ${
                                     selected
-                                      ? 'border-[#EA580C] bg-[#EA580C] text-white'
+                                      ? 'border-[#C2410C] bg-[#C2410C] text-white'
                                       : 'border-white/[0.08] bg-[#141417] text-[#D4D4D8] hover:border-white/[0.18]'
                                   }`}
                                 >
@@ -430,7 +423,7 @@ export const V2StickyShowcase: React.FC = () => {
 
                         <div className="grid grid-cols-1 gap-4 border-t border-white/[0.08] pt-5 sm:grid-cols-2">
                           <div className="rounded-xl border border-white/[0.08] bg-[#141417] p-4">
-                            <p className="text-xs text-[#71717A]">
+                            <p className="text-xs text-[#8E8E98]">
                               {copy.crewSim.photographerPayLabel}
                             </p>
                             <p className="mt-1 font-mono-v2 text-2xl font-semibold text-[#FF8A5C] tabular-nums">
@@ -439,7 +432,7 @@ export const V2StickyShowcase: React.FC = () => {
                           </div>
 
                           <div className="rounded-xl border border-white/[0.08] bg-[#141417] p-4">
-                            <p className="text-xs text-[#71717A]">
+                            <p className="text-xs text-[#8E8E98]">
                               {copy.crewSim.studioNetLabel}
                             </p>
                             <p className="mt-1 font-mono-v2 text-2xl font-semibold text-white tabular-nums">
@@ -448,14 +441,13 @@ export const V2StickyShowcase: React.FC = () => {
                           </div>
                         </div>
 
-                        <p className="text-xs text-[#71717A]">{copy.crewSim.note}</p>
+                        <p className="text-xs text-[#8E8E98]">{copy.crewSim.note}</p>
                       </div>
                     </div>
                   )}
                 </div>
               </div>
-            </motion.div>
-          </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>

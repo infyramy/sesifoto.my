@@ -2,6 +2,7 @@ import React from 'react';
 import GlassCard from './ui/GlassCard';
 import Reveal from './ui/Reveal';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslations } from '../translations';
 import { LayoutDashboard, Calendar, CheckCircle2, ShieldCheck, FileSpreadsheet, Ticket, ArrowRight, Download, Search, Filter, Users, MessageCircle, PhoneCall } from 'lucide-react';
 import { sanitizeRichHtml } from '../utils/sanitizeHtml';
 import bookingFormImage from '../assets/feature-cards/booking-form.webp';
@@ -298,7 +299,8 @@ const BentoIllustration = ({ title, description, tier, bgClass, textClass, icon 
 };
 
 const Features: React.FC = () => {
-   const { t, isChanging } = useLanguage();
+   const { isChanging } = useLanguage();
+   const t = useTranslations();
 
    // Map bento icon by title so visual meaning stays correct even if card order changes
    const getBentoIcon = (title: string, tier?: string) => {

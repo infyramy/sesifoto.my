@@ -47,7 +47,8 @@ export const V2TaglineReveal: React.FC = () => {
       rafId = window.requestAnimationFrame(updateProgress);
     };
 
-    updateProgress();
+    // Defer initial DOM layout measurement to next animation frame to avoid synchronous forced reflow on mount
+    rafId = window.requestAnimationFrame(updateProgress);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);

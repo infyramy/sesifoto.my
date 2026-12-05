@@ -1,7 +1,7 @@
 {
-  "name": "Sesifoto — Sistem Tempahan Studio Fotografi Malaysia",
+  "name": "Sesifoto | Photography Studio Management System",
   "short_name": "Sesifoto",
-  "description": "Sistem tempahan studio fotografi 24/7 di Malaysia dengan bayaran FPX terus melalui CHIP, jadual jurugambar, dan check-in QR.",
+  "description": "Simplify your photography studio bookings with a 24/7 online booking system, FPX payments, schedule management, automated invoices, and QR check-ins.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#09090B",

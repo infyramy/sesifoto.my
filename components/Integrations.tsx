@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { ArrowRight, Banknote, RotateCw, Store, WalletCards } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslations } from '../translations';
 
 const Integrations = () => {
-    const { t, language } = useLanguage();
+    const { language } = useLanguage();
+    const t = useTranslations();
     const [replay, setReplay] = useState(0);
     const bm = language === 'bm';
 

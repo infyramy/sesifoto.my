@@ -85,6 +85,24 @@ export interface RedesignCopy {
       sourceUrl?: string;
     }[];
   };
+  gallery: {
+    heading: string;
+    subtitle: string;
+    inspectHint: string;
+    directoryCta: string;
+    closeLabel: string;
+    filters: { id: 'all' | 'bts' | 'sets'; label: string }[];
+    items: {
+      id: string;
+      studio: string;
+      location: string;
+      caption: string;
+      tag: string;
+      category: 'bts' | 'sets';
+      image: string;
+      imagePosition?: string;
+    }[];
+  };
   tagline: {
     lines: string[];
   };
@@ -142,6 +160,8 @@ export interface RedesignCopy {
     directoryLink: string;
     newsLink: string;
     supportLink: string;
+    privacyLink: string;
+    termsLink: string;
     rights: string;
   };
 }
@@ -349,14 +369,14 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
           owner: 'Faiz Firdaus · Semenyih',
           quote:
             'Borang tempahan lengkap semua butiran ada. Boleh ubah tarikh, agih jurugambar terus dikira, dan bangun pagi sudah ada tempahan masuk.',
-          image: '/previews/stitch.jpeg',
+          image: '/previews/stitch.webp',
         },
         {
           studio: 'Sedetik Studio',
           owner: 'Shahrul Hazmi · Johor Bahru',
           quote:
             'Dua musim berjaya bersama Sesifoto menguruskan ribuan tempahan. Sokongan teknikal pantas memberi maklum balas bila ada isu.',
-          image: '/previews/sedetik.jpeg',
+          image: '/previews/sedetik.webp',
           sourceUrl: 'https://www.threads.com/@shrlsbrdn/post/DWRjue_j5ZG',
         },
         {
@@ -372,7 +392,101 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
           owner: 'Visual Diaries Photography',
           quote:
             'Sesifoto bantu susun tempahan dengan lebih jelas. Pelanggan nampak slot, pasukan mudah semak jadual dan urusan jadi lebih kemas.',
-          image: '/previews/vd.jpeg',
+          image: '/previews/vd.webp',
+        },
+      ],
+    },
+    gallery: {
+      heading: 'Memories captured across studios.',
+      subtitle: 'Inside shoot days, behind-the-scenes counters, and custom storefronts built by Malaysian studios.',
+      inspectHint: 'Hover to spotlight · Click any frame to expand',
+      directoryCta: 'Explore studio directory',
+      closeLabel: 'Close gallery preview',
+      filters: [
+        { id: 'all', label: 'All moments' },
+        { id: 'bts', label: 'Behind the scenes' },
+        { id: 'sets', label: 'Studio sets' },
+      ],
+      items: [
+        {
+          id: 'sedetik',
+          studio: 'Sedetik Studio',
+          location: 'Johor Bahru, Johor',
+          caption: 'Reception laptop running live Sesifoto bookings right beside the shoot floor.',
+          tag: 'Live shoot floor',
+          category: 'bts',
+          image: '/previews/sedetik.webp',
+          imagePosition: 'object-[50%_46%]',
+        },
+        {
+          id: 'ofwg',
+          studio: 'OFWG × Rimbunan',
+          location: 'Johor Bahru, Johor',
+          caption: 'Warm family group portraits framed on shoot day.',
+          tag: 'Family portrait',
+          category: 'sets',
+          image: '/previews/ofwgxrimbunan.webp',
+          imagePosition: 'object-left-top',
+        },
+        {
+          id: 'stitch',
+          studio: 'Stitch & Shutter Studio',
+          location: 'Semenyih, Selangor',
+          caption: 'Monthly studio calendar tracking peak-season bookings across the desk.',
+          tag: 'Peak season desk',
+          category: 'bts',
+          image: '/previews/stitch.webp',
+          imagePosition: 'object-[50%_50%]',
+        },
+        {
+          id: 'filltheframe',
+          studio: 'Fill The Frame Studio',
+          location: 'Cyberjaya, Selangor',
+          caption: 'Clean, airy minimalist studio set built for family sessions.',
+          tag: 'Minimalist set',
+          category: 'sets',
+          image: '/previews/filltheframestudio.webp',
+          imagePosition: 'object-left-top',
+        },
+        {
+          id: 'vd',
+          studio: 'Visual Diaries',
+          location: 'Selangor',
+          caption: 'Family portrait session paired with real-time slot monitoring at reception.',
+          tag: 'Live day schedule',
+          category: 'bts',
+          image: '/previews/vd.webp',
+          imagePosition: 'object-[50%_48%]',
+        },
+        {
+          id: 'recce',
+          studio: 'Recce Studio',
+          location: 'Shah Alam, Selangor',
+          caption: 'Classic heritage room backdrop featured on their Sesifoto booking site.',
+          tag: 'Heritage set',
+          category: 'sets',
+          image: '/previews/reccestudio.webp',
+          imagePosition: 'object-top',
+        },
+        {
+          id: 'memora',
+          studio: 'Memora Studio',
+          location: 'Putrajaya',
+          caption: 'Editorial monochrome portrait aesthetic with streamlined self-booking.',
+          tag: 'Monochrome editorial',
+          category: 'sets',
+          image: '/previews/memorastudio.webp',
+          imagePosition: 'object-left-top',
+        },
+        {
+          id: 'ohsnap',
+          studio: 'Studio by Oh Snap',
+          location: 'Sepang, Selangor',
+          caption: 'Cozy kampung living-room backdrop styled for full family gatherings.',
+          tag: 'Classic kampung set',
+          category: 'sets',
+          image: '/previews/studiobyohsnappictures.webp',
+          imagePosition: 'object-top',
         },
       ],
     },
@@ -477,6 +591,8 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
       directoryLink: 'Directory',
       newsLink: 'News',
       supportLink: 'WhatsApp support',
+      privacyLink: 'Privacy Policy',
+      termsLink: 'Terms of Service',
       rights: 'Sesifoto Malaysia. All rights reserved.',
     },
   },
@@ -682,14 +798,14 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
           owner: 'Faiz Firdaus · Semenyih',
           quote:
             'Borang tempahan lengkap semua butiran ada. Boleh ubah tarikh, agih jurugambar terus dikira, dan bangun pagi sudah ada tempahan masuk.',
-          image: '/previews/stitch.jpeg',
+          image: '/previews/stitch.webp',
         },
         {
           studio: 'Sedetik Studio',
           owner: 'Shahrul Hazmi · Johor Bahru',
           quote:
             'Dua musim berjaya bersama Sesifoto menguruskan ribuan tempahan. Sokongan teknikal pantas memberi maklum balas bila ada isu.',
-          image: '/previews/sedetik.jpeg',
+          image: '/previews/sedetik.webp',
           sourceUrl: 'https://www.threads.com/@shrlsbrdn/post/DWRjue_j5ZG',
         },
         {
@@ -705,7 +821,101 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
           owner: 'Visual Diaries Photography',
           quote:
             'Sesifoto bantu susun tempahan dengan lebih jelas. Pelanggan nampak slot, pasukan mudah semak jadual dan urusan jadi lebih kemas.',
-          image: '/previews/vd.jpeg',
+          image: '/previews/vd.webp',
+        },
+      ],
+    },
+    gallery: {
+      heading: 'Kenangan dirakam di seluruh studio.',
+      subtitle: 'Suasana hari penggambaran, kaunter operasi sebenar, dan set studio milik pasukan fotografi tempatan.',
+      inspectHint: 'Arahkan kursor untuk sorotan · Klik gambar untuk paparan penuh',
+      directoryCta: 'Terokai direktori studio',
+      closeLabel: 'Tutup paparan galeri',
+      filters: [
+        { id: 'all', label: 'Semua momen' },
+        { id: 'bts', label: 'Di sebalik tabir' },
+        { id: 'sets', label: 'Set studio' },
+      ],
+      items: [
+        {
+          id: 'sedetik',
+          studio: 'Sedetik Studio',
+          location: 'Johor Bahru, Johor',
+          caption: 'Komputer kaunter memaparkan jadual tempahan Sesifoto di sisi ruang penggambaran.',
+          tag: 'Hari penggambaran',
+          category: 'bts',
+          image: '/previews/sedetik.webp',
+          imagePosition: 'object-[50%_46%]',
+        },
+        {
+          id: 'ofwg',
+          studio: 'OFWG × Rimbunan',
+          location: 'Johor Bahru, Johor',
+          caption: 'Potret keluarga penuh ceria dirakam dalam pencahayaan studio yang hangat.',
+          tag: 'Potret keluarga',
+          category: 'sets',
+          image: '/previews/ofwgxrimbunan.webp',
+          imagePosition: 'object-left-top',
+        },
+        {
+          id: 'stitch',
+          studio: 'Stitch & Shutter Studio',
+          location: 'Semenyih, Selangor',
+          caption: 'Paparan kalendar bulanan Sesifoto memantau tempahan musim puncak di kaunter.',
+          tag: 'Operasi puncak',
+          category: 'bts',
+          image: '/previews/stitch.webp',
+          imagePosition: 'object-[50%_50%]',
+        },
+        {
+          id: 'filltheframe',
+          studio: 'Fill The Frame Studio',
+          location: 'Cyberjaya, Selangor',
+          caption: 'Set studio minimalis cerah dan kemas untuk sesi potret keluarga.',
+          tag: 'Set minimalis',
+          category: 'sets',
+          image: '/previews/filltheframestudio.webp',
+          imagePosition: 'object-left-top',
+        },
+        {
+          id: 'vd',
+          studio: 'Visual Diaries',
+          location: 'Selangor',
+          caption: 'Sesi potret keluarga berlangsung lancar seiring semakan jadual slot harian.',
+          tag: 'Jadual langsung',
+          category: 'bts',
+          image: '/previews/vd.webp',
+          imagePosition: 'object-[50%_48%]',
+        },
+        {
+          id: 'recce',
+          studio: 'Recce Studio',
+          location: 'Shah Alam, Selangor',
+          caption: 'Latar klasik bilik warisan yang dipaparkan terus di laman tempahan mereka.',
+          tag: 'Set warisan',
+          category: 'sets',
+          image: '/previews/reccestudio.webp',
+          imagePosition: 'object-top',
+        },
+        {
+          id: 'memora',
+          studio: 'Memora Studio',
+          location: 'Putrajaya',
+          caption: 'Konsep potret editorial monokrom dengan laman tempahan layan diri yang kemas.',
+          tag: 'Editorial monokrom',
+          category: 'sets',
+          image: '/previews/memorastudio.webp',
+          imagePosition: 'object-left-top',
+        },
+        {
+          id: 'ohsnap',
+          studio: 'Studio by Oh Snap',
+          location: 'Sepang, Selangor',
+          caption: 'Latar ruang tamu klasik penuh nostalgia untuk himpunan seisi keluarga.',
+          tag: 'Set klasik',
+          category: 'sets',
+          image: '/previews/studiobyohsnappictures.webp',
+          imagePosition: 'object-top',
         },
       ],
     },
@@ -810,6 +1020,8 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
       directoryLink: 'Direktori',
       newsLink: 'Berita',
       supportLink: 'Bantuan WhatsApp',
+      privacyLink: 'Dasar Privasi',
+      termsLink: 'Terma Perkhidmatan',
       rights: 'Sesifoto Malaysia. Hak cipta terpelihara.',
     },
   },

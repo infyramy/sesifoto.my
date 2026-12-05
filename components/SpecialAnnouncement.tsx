@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslations } from '../translations';
 import { Sparkles, ArrowDown, CalendarClock, Info } from 'lucide-react';
 import Reveal from './ui/Reveal';
 
 const SpecialAnnouncement: React.FC = () => {
-    const { t } = useLanguage();
+    const t = useTranslations();
     const [isHovered, setIsHovered] = useState(false);
     const [displayText, setDisplayText] = useState('');
     const [isBadgeLogoFailed, setIsBadgeLogoFailed] = useState(false);

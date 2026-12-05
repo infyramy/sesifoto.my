@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, startTransition, useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useSeoMeta } from '../../utils/seo';
 import { HOME_SEO_COPY, SITE_URL } from '../../utils/seoRoutes';
@@ -15,6 +15,9 @@ const V2OperationsGrid = lazy(() =>
 const V2StudiosBand = lazy(() =>
   import('./V2StudiosBand').then((m) => ({ default: m.V2StudiosBand }))
 );
+const V2GallerySection = lazy(() =>
+  import('./V2GallerySection').then((m) => ({ default: m.V2GallerySection }))
+);
 const V2TaglineReveal = lazy(() =>
   import('./V2TaglineReveal').then((m) => ({ default: m.V2TaglineReveal }))
 );
@@ -30,6 +33,43 @@ const V2Footer = lazy(() =>
 
 const SectionPlaceholder = () => <div className="w-full" aria-hidden="true" />;
 
+const DeferredGallerySection: React.FC = () => {
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const [shouldRender, setShouldRender] = useState<boolean>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#v2-gallery'
+  );
+
+  useEffect(() => {
+    if (shouldRender) return;
+    const el = sentinelRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setShouldRender(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          startTransition(() => setShouldRender(true));
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '700px 0px', threshold: 0 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldRender]);
+
+  if (!shouldRender) {
+    return <div id="v2-gallery" ref={sentinelRef} className="min-h-[640px] w-full" aria-hidden="true" />;
+  }
+
+  return (
+    <Suspense fallback={<div className="min-h-[640px] w-full" aria-hidden="true" />}>
+      <V2GallerySection />
+    </Suspense>
+  );
+};
+
 const SectionDivider = () => (
   <div className="mx-auto max-w-6xl px-5 sm:px-6" aria-hidden="true">
     <div className="h-px w-full bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
@@ -38,6 +78,9 @@ const SectionDivider = () => (
 
 const RedesignLandingPage: React.FC = () => {
   const { language } = useLanguage();
+  const [mountBelowFold, setMountBelowFold] = useState<boolean>(() =>
+    typeof window !== 'undefined' && Boolean(window.location.hash)
+  );
   const seoCopy = HOME_SEO_COPY[language];
   const faqItems = redesignCopy[language].faq.items.map((item) => ({
     '@type': 'Question',
@@ -79,6 +122,26 @@ const RedesignLandingPage: React.FC = () => {
   });
 
   useEffect(() => {
+    if (mountBelowFold) return;
+    let cancelled = false;
+    const trigger = () => {
+      if (!cancelled) {
+        startTransition(() => setMountBelowFold(true));
+      }
+    };
+    const rafId = window.requestAnimationFrame(() => {
+      window.setTimeout(trigger, 60);
+    });
+    const onScroll = () => trigger();
+    window.addEventListener('scroll', onScroll, { passive: true, once: true });
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [mountBelowFold]);
+
+  useEffect(() => {
     const hash = window.location.hash.replace(/^#/, '');
     if (!hash) return;
     let attempts = 0;
@@ -101,41 +164,50 @@ const RedesignLandingPage: React.FC = () => {
 
       <main id="main-content" className="bg-transparent">
         <V2Hero />
-        <SectionDivider />
+        {mountBelowFold && (
+          <>
+            <SectionDivider />
 
-        <Suspense fallback={<SectionPlaceholder />}>
-          <V2StickyShowcase />
-        </Suspense>
-        <SectionDivider />
+            <Suspense fallback={<SectionPlaceholder />}>
+              <V2StickyShowcase />
+            </Suspense>
+            <SectionDivider />
 
-        <Suspense fallback={<SectionPlaceholder />}>
-          <V2OperationsGrid />
-        </Suspense>
-        <SectionDivider />
+            <Suspense fallback={<SectionPlaceholder />}>
+              <V2OperationsGrid />
+            </Suspense>
+            <SectionDivider />
 
-        <Suspense fallback={<SectionPlaceholder />}>
-          <V2StudiosBand />
-        </Suspense>
-        <SectionDivider />
+            <Suspense fallback={<SectionPlaceholder />}>
+              <V2StudiosBand />
+            </Suspense>
+            <SectionDivider />
 
-        <Suspense fallback={<SectionPlaceholder />}>
-          <V2TaglineReveal />
-        </Suspense>
-        <SectionDivider />
+            <DeferredGallerySection />
+            <SectionDivider />
 
-        <Suspense fallback={<SectionPlaceholder />}>
-          <V2Pricing />
-        </Suspense>
-        <SectionDivider />
+            <Suspense fallback={<SectionPlaceholder />}>
+              <V2TaglineReveal />
+            </Suspense>
+            <SectionDivider />
 
-        <Suspense fallback={<SectionPlaceholder />}>
-          <V2FAQ />
-        </Suspense>
+            <Suspense fallback={<SectionPlaceholder />}>
+              <V2Pricing />
+            </Suspense>
+            <SectionDivider />
+
+            <Suspense fallback={<SectionPlaceholder />}>
+              <V2FAQ />
+            </Suspense>
+          </>
+        )}
       </main>
 
-      <Suspense fallback={null}>
-        <V2Footer />
-      </Suspense>
+      {mountBelowFold && (
+        <Suspense fallback={null}>
+          <V2Footer />
+        </Suspense>
+      )}
     </div>
   );
 };

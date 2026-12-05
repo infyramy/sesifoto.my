@@ -1,10 +1,10 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BrowserRouter, Navigate, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { RouteTransitionProvider } from './contexts/RouteTransitionContext';
-import Navbar from './components/Navbar';
+
+const Navbar = lazy(() => import('./components/Navbar'));
 
 // ---------------------------------------------------------------------------
 // Route-level loading bar — thin top bar, only visible if chunk takes > 300ms
@@ -42,18 +42,13 @@ const RouteLoadingBar = () => {
 // Page transition wrapper — opacity-only for buttery GPU compositing
 // ---------------------------------------------------------------------------
 const PageTransition = ({ children }: { children: React.ReactNode }) => {
+  const { pathname } = useLocation();
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.08, ease: "easeIn" } }}
-      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full h-full"
-    >
+    <div key={pathname} className="w-full h-full animate-fade-in">
       <Suspense fallback={<RouteLoadingBar />}>
         {children}
       </Suspense>
-    </motion.div>
+    </div>
   );
 };
 
@@ -128,22 +123,23 @@ const AppRoutes: React.FC = () => {
         Skip to content
       </a>
       <ScrollToTop />
-      {!['/', '/directory', '/salespage', '/new', '/v2'].includes(location.pathname) && <Navbar />}
-      <AnimatePresence mode="wait">
-        {/* @ts-ignore - key is required for AnimatePresence to trigger exit animations */}
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<PageTransition><RedesignLandingPage /></PageTransition>} />
-          <Route path="/classic" element={<PageTransition><LandingPage /></PageTransition>} />
-          <Route path="/original" element={<PageTransition><LandingPage /></PageTransition>} />
-          <Route path="/new" element={<Navigate to="/" replace />} />
-          <Route path="/v2" element={<Navigate to="/" replace />} />
-          <Route path="/salespage" element={<PageTransition><SalesPage /></PageTransition>} />
-          <Route path="/news" element={<PageTransition><NewsPage /></PageTransition>} />
-          <Route path="/news/:slug" element={<PageTransition><NewsDetailPage /></PageTransition>} />
-          <Route path="/directory" element={<PageTransition><DirectoryPage /></PageTransition>} />
-          <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
-        </Routes>
-      </AnimatePresence>
+      {!['/', '/directory', '/salespage', '/new', '/v2'].includes(location.pathname) && (
+        <Suspense fallback={null}>
+          <Navbar />
+        </Suspense>
+      )}
+      <Routes location={location}>
+        <Route path="/" element={<PageTransition><RedesignLandingPage /></PageTransition>} />
+        <Route path="/classic" element={<PageTransition><LandingPage /></PageTransition>} />
+        <Route path="/original" element={<PageTransition><LandingPage /></PageTransition>} />
+        <Route path="/new" element={<Navigate to="/" replace />} />
+        <Route path="/v2" element={<Navigate to="/" replace />} />
+        <Route path="/salespage" element={<PageTransition><SalesPage /></PageTransition>} />
+        <Route path="/news" element={<PageTransition><NewsPage /></PageTransition>} />
+        <Route path="/news/:slug" element={<PageTransition><NewsDetailPage /></PageTransition>} />
+        <Route path="/directory" element={<PageTransition><DirectoryPage /></PageTransition>} />
+        <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
+      </Routes>
     </RouteTransitionProvider>
   );
 };

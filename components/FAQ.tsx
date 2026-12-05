@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import { Plus } from 'lucide-react';
 import Reveal from './ui/Reveal';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslations } from '../translations';
 import { sanitizeRichHtml } from '../utils/sanitizeHtml';
 
 const FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const { t, isChanging } = useLanguage();
+  const { isChanging } = useLanguage();
+  const t = useTranslations();
 
   return (
     <section id="faq" className="relative overflow-hidden bg-transparent py-16 md:py-20">

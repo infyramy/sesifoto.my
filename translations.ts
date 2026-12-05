@@ -11,6 +11,8 @@ import {
   CheckCircle2
 } from 'lucide-react';
 
+import { useLanguage } from './contexts/LanguageContext';
+
 export type Language = 'en' | 'bm';
 
 export const translations = {
@@ -750,4 +752,9 @@ export const translations = {
       empty: 'Tiada kemas kini dijumpai untuk kategori ini.'
     }
   }
+};
+
+export const useTranslations = () => {
+  const { language } = useLanguage();
+  return translations[language];
 };

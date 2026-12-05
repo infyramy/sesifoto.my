@@ -9,7 +9,9 @@ import { ArrowLeft, Calendar } from 'lucide-react';
 import NotFound from './NotFound';
 
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslations } from '../translations';
 import { useSeoMeta } from '../utils/seo';
+import { useClassicFont } from '../utils/useClassicFont';
 
 const toIsoDate = (dateText: string): string | undefined => {
     const parsed = new Date(`${dateText} UTC`);
@@ -17,8 +19,10 @@ const toIsoDate = (dateText: string): string | undefined => {
 };
 
 const NewsDetailPage: React.FC = () => {
+    useClassicFont();
     const { slug } = useParams<{ slug: string }>();
-    const { t, language } = useLanguage();
+    const { language } = useLanguage();
+    const t = useTranslations();
     const newsItem = VISIBLE_NEWS_DATA.find(item => item.slug === slug);
     const isoDate = newsItem ? toIsoDate(newsItem.date) : undefined;
 

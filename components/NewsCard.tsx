@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 import { Calendar, ArrowRight, Tag } from 'lucide-react';
 import { NewsItem } from '../data/news';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslations } from '../translations';
 
 const NewsCard: React.FC<NewsItem> = ({ id, title, date, category, summary, slug }) => {
-    const { t, language } = useLanguage();
+    const { language } = useLanguage();
+    const t = useTranslations();
 
     const getCategoryColor = (cat: string) => {
         switch (cat) {

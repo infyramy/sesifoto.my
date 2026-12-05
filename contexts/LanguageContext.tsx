@@ -1,10 +1,9 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { translations, Language } from '../translations';
+import type { Language } from '../translations';
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: typeof translations.en;
   isChanging: boolean;
 }
 
@@ -14,7 +13,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('app_language');
-      return (saved === 'en' || saved === 'bm') ? saved : 'bm';
+      return saved === 'en' || saved === 'bm' ? saved : 'bm';
     }
     return 'bm';
   });
@@ -29,11 +28,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const setLanguage = (lang: Language) => {
     if (lang === language) return;
     setIsChanging(true);
-    // Short delay for animation before switching text
     setTimeout(() => {
       setLanguageState(lang);
       localStorage.setItem('app_language', lang);
-      // Short delay for animation out
       setTimeout(() => {
         setIsChanging(false);
       }, 100);
@@ -41,12 +38,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   return (
-    <LanguageContext.Provider value={{
-      language,
-      setLanguage,
-      t: translations[language],
-      isChanging
-    }}>
+    <LanguageContext.Provider value={{ language, setLanguage, isChanging }}>
       {children}
     </LanguageContext.Provider>
   );

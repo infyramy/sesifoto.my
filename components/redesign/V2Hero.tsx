@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { redesignCopy } from './redesignCopy';
+import { redesignHeroCopy } from './redesignHeroCopy';
 import { ArrowRightIcon } from './Icons';
-import { V2DashboardPreview } from './V2DashboardPreview';
+
+const V2DashboardPreview = lazy(() =>
+  import('./V2DashboardPreview').then((m) => ({ default: m.V2DashboardPreview }))
+);
 
 const STUDIO_LOGOS = [
   {
@@ -12,20 +14,26 @@ const STUDIO_LOGOS = [
     src: '/img/stitch shutter.svg',
     link: 'https://stitchshutter.sesifoto.my',
     invert: true,
+    width: 140,
+    height: 89,
     sizeClass: 'max-h-9 sm:max-h-10 max-w-[140px]',
   },
   {
     name: 'Sedetik Studio',
-    src: '/img/sedetik.png',
+    src: '/img/sedetik.webp',
     link: 'https://www.instagram.com/sedetik.studio/',
     invert: false,
+    width: 146,
+    height: 80,
     sizeClass: 'max-h-10 sm:max-h-11 max-w-[145px]',
   },
   {
     name: 'Rangka Studio',
-    src: '/img/rangka.png',
+    src: '/img/rangka.webp',
     link: 'https://www.instagram.com/rangkastudio',
     invert: true,
+    width: 124,
+    height: 88,
     sizeClass: 'max-h-8 sm:max-h-9 max-w-[130px]',
   },
   {
@@ -33,13 +41,17 @@ const STUDIO_LOGOS = [
     src: '/img/vd.svg',
     link: 'https://www.instagram.com/the_visualdiaries/',
     invert: true,
+    width: 136,
+    height: 83,
     sizeClass: 'max-h-9 sm:max-h-10 max-w-[136px]',
   },
   {
     name: 'Golden Ring',
-    src: '/img/gr.png',
+    src: '/img/gr.webp',
     link: 'https://www.instagram.com/goldenring.studios/',
     invert: true,
+    width: 95,
+    height: 92,
     sizeClass: 'max-h-9 sm:max-h-10 max-w-[130px]',
   },
   {
@@ -47,6 +59,8 @@ const STUDIO_LOGOS = [
     src: '/img/studio deru.svg',
     link: 'https://studioderu.sesifoto.my',
     invert: true,
+    width: 132,
+    height: 29,
     sizeClass: 'max-h-8 sm:max-h-9 max-w-[132px]',
   },
   {
@@ -54,28 +68,26 @@ const STUDIO_LOGOS = [
     src: '/img/picxel.svg',
     link: 'https://picxelstudio.sesifoto.my',
     invert: true,
+    width: 132,
+    height: 51,
     sizeClass: 'max-h-9 sm:max-h-10 max-w-[132px]',
   },
 ];
 
 export const V2Hero: React.FC = () => {
   const { language } = useLanguage();
-  const copy = redesignCopy[language].hero;
-  const reduceMotion = useReducedMotion();
+  const copy = redesignHeroCopy[language];
   const headlineLines = copy.headline.split('\n');
+  const [isDesktop, setIsDesktop] = useState(false);
 
-  const itemAnim = (delay: number) =>
-    reduceMotion
-      ? {
-          initial: { opacity: 0 },
-          animate: { opacity: 1 },
-          transition: { duration: 0.25, delay },
-        }
-      : {
-          initial: { opacity: 0, y: 16 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] as const },
-        };
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, []);
 
   const scrollToStudios = () => {
     const el = document.getElementById('v2-studios');
@@ -88,52 +100,43 @@ export const V2Hero: React.FC = () => {
       className="sf-redesign-bg relative overflow-x-clip pt-12 pb-14 sm:pt-20 sm:pb-20 md:pt-28 md:pb-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        {/* Centered Editorial Hero Copy */}
+        {/* Centered Editorial Hero Copy — rendered immediately visible for zero LCP render delay */}
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <motion.h1
-            {...itemAnim(0)}
-            className="text-[36px] font-semibold leading-[1.06] tracking-[-0.04em] text-white sm:text-6xl md:text-[68px] md:leading-[1.04]"
-          >
+          <h1 className="sf-hero-rise text-[36px] font-semibold leading-[1.06] tracking-[-0.04em] text-white sm:text-6xl md:text-[68px] md:leading-[1.04]">
             {headlineLines.map((line, idx) => (
               <span key={idx} className="block">
                 {line}
               </span>
             ))}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            {...itemAnim(0.08)}
-            className="mt-4 max-w-[330px] text-[15px] leading-[1.6] text-[#A1A1AA] sm:mt-6 sm:max-w-[540px] sm:text-base"
-          >
+          <p className="sf-hero-rise mt-4 max-w-[330px] text-[15px] leading-[1.6] text-[#A1A1AA] sm:mt-6 sm:max-w-[540px] sm:text-base">
             {copy.subtitle}
-          </motion.p>
+          </p>
 
-          <motion.div
-            {...itemAnim(0.14)}
-            className="mt-7 flex w-full max-w-[290px] flex-col items-stretch justify-center gap-2.5 sm:mt-8 sm:max-w-none sm:w-auto sm:flex-row sm:items-center sm:gap-3"
-          >
+          <div className="sf-hero-rise mt-7 flex w-full max-w-[290px] flex-col items-stretch justify-center gap-2.5 sm:mt-8 sm:max-w-none sm:w-auto sm:flex-row sm:items-center sm:gap-3">
             <a
               href="https://office.sesifoto.my/register"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#EA580C] px-6 py-3 text-sm font-semibold text-white transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#C2410C] active:scale-[0.98] sm:py-2.5"
+              className="group sf-btn-primary inline-flex items-center justify-center gap-2 rounded-full bg-[#C2410C] px-6 py-3 text-sm font-semibold text-white hover:bg-[#A93709] sm:py-2.5"
             >
               <span>{copy.primaryCta}</span>
-              <ArrowRightIcon size={15} />
+              <ArrowRightIcon size={15} className="sf-arrow-right" />
             </a>
 
             <a
               href="https://studio-demo.sesifoto.my"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-white/[0.1] bg-[#141417] px-6 py-3 text-sm font-medium text-[#E4E4E7] transition-[background-color,border-color,color,transform] duration-200 hover:border-white/[0.18] hover:bg-[#1C1C21] hover:text-white active:scale-[0.98] sm:py-2.5"
+              className="sf-btn-secondary inline-flex items-center justify-center rounded-full border border-white/[0.1] bg-[#141417] px-6 py-3 text-sm font-medium text-[#E4E4E7] hover:border-white/[0.2] hover:bg-[#1C1C21] hover:text-white sm:py-2.5"
             >
               {copy.secondaryCta}
             </a>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Horizon Light Arc + Floating Volume Callout + Untouched Desktop Dashboard */}
+        {/* Horizon Light Arc + Floating Volume Callout + Desktop Dashboard */}
         <div className="relative mt-14 sm:mt-16 md:mt-24">
           <div
             aria-hidden="true"
@@ -154,7 +157,7 @@ export const V2Hero: React.FC = () => {
               }}
             />
 
-            {/* Soft luminous solar corona ring (smaller diameter on mobile for clear curvature) */}
+            {/* Soft luminous solar corona ring */}
             <div
               className="absolute left-1/2 top-[72px] h-[680px] w-[680px] -translate-x-1/2 rounded-full sm:top-[126px] sm:h-[2100px] sm:w-[2100px]"
               style={{
@@ -175,11 +178,11 @@ export const V2Hero: React.FC = () => {
             />
           </div>
 
-          <motion.div {...itemAnim(0.2)} className="relative z-10 flex justify-center">
+          <div className="relative z-10 flex justify-center">
             <button
               type="button"
               onClick={scrollToStudios}
-              className="group inline-flex max-w-full items-center gap-2 rounded-full border border-white/[0.12] bg-[#0B0B0E]/90 px-3 py-1.5 text-[11px] text-[#D4D4D8] shadow-[0_14px_38px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md transition-[border-color,background-color,color] duration-200 hover:border-[#EA580C]/40 hover:bg-[#101014] hover:text-white sm:gap-2.5 sm:px-4 sm:py-2 sm:text-[13px]"
+              className="group sf-btn-secondary inline-flex max-w-full items-center gap-2 rounded-full border border-white/[0.12] bg-[#0B0B0E]/90 px-3 py-1.5 text-[11px] text-[#D4D4D8] shadow-[0_14px_38px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md hover:border-[#EA580C]/45 hover:bg-[#101014] hover:text-white sm:gap-2.5 sm:px-4 sm:py-2 sm:text-[13px]"
             >
               <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#EA580C]/20 px-2 py-0.5 font-mono-v2 text-[10px] font-semibold tracking-wide text-[#FDBA74]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#FB923C]" aria-hidden="true" />
@@ -193,23 +196,28 @@ export const V2Hero: React.FC = () => {
               </span>
               <ArrowRightIcon
                 size={13}
-                className="shrink-0 text-[#71717A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#FDBA74]"
+                className="shrink-0 text-[#94949E] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#FDBA74]"
               />
             </button>
-          </motion.div>
+          </div>
 
-          {/* Crisp Interactive High-DPI Dashboard UI (hidden on mobile to keep hero clean) */}
-          <motion.div {...itemAnim(0.26)} data-nosnippet className="relative z-10 mt-10 hidden md:block">
-            <V2DashboardPreview />
-          </motion.div>
+          {/* Crisp Interactive High-DPI Dashboard UI (lazy-mounted only on md+ viewports) */}
+          {isDesktop && (
+            <div data-nosnippet className="relative z-10 mt-10 hidden md:block">
+              <Suspense
+                fallback={
+                  <div className="h-[520px] w-full rounded-2xl border border-white/[0.08] bg-[#0B0B0D]" />
+                }
+              >
+                <V2DashboardPreview />
+              </Suspense>
+            </div>
+          )}
         </div>
 
         {/* Continuous Moving Studio Logos Marquee */}
-        <motion.div
-          {...itemAnim(0.32)}
-          className="relative z-10 mt-12 flex flex-col items-center gap-5 text-center sm:gap-6 md:mt-14"
-        >
-          <p className="text-xs font-medium text-[#71717A]">{copy.studiosLabel}</p>
+        <div className="relative z-10 mt-12 flex flex-col items-center gap-5 text-center sm:gap-6 md:mt-14">
+          <p className="text-xs font-medium text-[#94949E]">{copy.studiosLabel}</p>
 
           <div
             data-nosnippet
@@ -238,6 +246,8 @@ export const V2Hero: React.FC = () => {
                     <img
                       src={studio.src}
                       alt={isDuplicate ? '' : studio.name}
+                      width={studio.width}
+                      height={studio.height}
                       loading="lazy"
                       decoding="async"
                       className={`${studio.sizeClass} w-auto object-contain opacity-70 transition-opacity duration-300 hover:opacity-100 ${
@@ -252,12 +262,12 @@ export const V2Hero: React.FC = () => {
 
           <Link
             to="/directory"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#FF8A5C] transition-colors hover:text-[#EA580C]"
+            className="group inline-flex items-center gap-1.5 text-xs font-medium text-[#FF8A5C] transition-colors hover:text-[#FDBA74]"
           >
             <span>{copy.directoryCta}</span>
-            <ArrowRightIcon size={13} />
+            <ArrowRightIcon size={13} className="sf-arrow-right" />
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,8 +1,8 @@
 export type SeoLanguage = 'en' | 'bm';
 
 export const SITE_URL = 'https://sesifoto.my';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/img/og_image.png`;
-export const DEFAULT_OG_IMAGE_ALT = 'Sesifoto — Sistem Tempahan Studio Fotografi Malaysia';
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/img/sesifoto-og.png`;
+export const DEFAULT_OG_IMAGE_ALT = 'Sesifoto | Photography Studio Management System';
 
 export interface PrerenderRouteMeta {
   path: string;
@@ -20,16 +20,16 @@ export const HOME_SEO_COPY: Record<
   { title: string; description: string; imageAlt: string }
 > = {
   bm: {
-    title: 'Sesifoto — Sistem Tempahan Studio Fotografi Malaysia',
+    title: 'Sesifoto | Photography Studio Management System',
     description:
-      'Sistem tempahan studio fotografi 24/7 di Malaysia dengan bayaran FPX terus melalui CHIP, jadual jurugambar, invois automatik, dan check-in QR.',
-    imageAlt: 'Sesifoto — Sistem Tempahan Studio Fotografi Malaysia',
+      'Simplify your photography studio bookings with a 24/7 online booking system, FPX payments, schedule management, automated invoices, and QR check-ins.',
+    imageAlt: 'Sesifoto | Photography Studio Management System',
   },
   en: {
-    title: 'Sesifoto — Booking & Studio Management System Malaysia',
+    title: 'Sesifoto | Photography Studio Management System',
     description:
-      'All-in-one photography studio booking & management system in Malaysia with 24/7 online booking, direct FPX payouts via CHIP, QR check-in, and crew pay.',
-    imageAlt: 'Sesifoto — Photography Studio Booking & Management System Malaysia',
+      'Simplify your photography studio bookings with a 24/7 online booking system, FPX payments, schedule management, automated invoices, and QR check-ins.',
+    imageAlt: 'Sesifoto | Photography Studio Management System',
   },
 };
 
@@ -107,9 +107,9 @@ export const BASE_WEBSITE_JSONLD = {
 export const PRERENDER_SEO_ROUTES: PrerenderRouteMeta[] = [
   {
     path: '/',
-    heading: 'Sistem tempahan & operasi untuk studio fotografi Malaysia',
-    title: HOME_SEO_COPY.bm.title,
-    description: HOME_SEO_COPY.bm.description,
+    heading: 'Sesifoto | Photography Studio Management System',
+    title: HOME_SEO_COPY.en.title,
+    description: HOME_SEO_COPY.en.description,
     canonicalPath: '/',
     robots: 'index, follow, max-image-preview:large',
     ogType: 'website',
@@ -120,7 +120,7 @@ export const PRERENDER_SEO_ROUTES: PrerenderRouteMeta[] = [
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web',
         url: `${SITE_URL}/`,
-        description: HOME_SEO_COPY.bm.description,
+        description: HOME_SEO_COPY.en.description,
         offers: {
           '@type': 'AggregateOffer',
           priceCurrency: 'MYR',

@@ -6,7 +6,7 @@ import { V2Reveal } from './V2Reveal';
 import { ArrowRightIcon, ArrowUpRightIcon } from './Icons';
 
 export const V2Footer: React.FC = () => {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, setLanguage } = useLanguage();
   const sectionCopy = redesignCopy[language];
   const copy = sectionCopy.footer;
   const [studioInput, setStudioInput] = useState('');
@@ -58,7 +58,7 @@ export const V2Footer: React.FC = () => {
                   <label htmlFor="v2-footer-studio-input" className="font-medium text-[#A1A1AA]">
                     {copy.linkPrompt}
                   </label>
-                  <span className="truncate font-mono-v2 text-[#71717A]">
+                  <span className="truncate font-mono-v2 text-[#8E8E98]">
                     {previewSlug}.sesifoto.my
                   </span>
                 </div>
@@ -75,7 +75,7 @@ export const V2Footer: React.FC = () => {
                       spellCheck={false}
                       className="w-full min-w-0 bg-transparent font-mono-v2 text-sm text-white placeholder:text-[#52525B] focus:outline-none"
                     />
-                    <span className="shrink-0 select-none font-mono-v2 text-sm text-[#71717A]">
+                    <span className="shrink-0 select-none font-mono-v2 text-sm text-[#8E8E98]">
                       .sesifoto.my
                     </span>
                   </div>
@@ -84,23 +84,23 @@ export const V2Footer: React.FC = () => {
                     href={registerUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#EA580C] px-5 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#C2410C] active:scale-[0.98] sm:rounded-full"
+                    className="group sf-btn-primary inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C2410C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#A93709] sm:rounded-full"
                   >
                     <span>{copy.ctaBtn}</span>
-                    <ArrowRightIcon size={15} />
+                    <ArrowRightIcon size={15} className="sf-arrow-right" />
                   </a>
                 </div>
 
-                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#71717A]">
+                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#8E8E98]">
                   <span>{copy.linkHelper}</span>
                   <a
                     href="https://studio-demo.sesifoto.my"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-[#D4D4D8] transition-colors hover:text-white"
+                    className="group inline-flex items-center gap-1 font-medium text-[#D4D4D8] transition-colors hover:text-white"
                   >
                     <span>{copy.demoBtn}</span>
-                    <ArrowUpRightIcon size={12} />
+                    <ArrowUpRightIcon size={12} className="sf-arrow-diag" />
                   </a>
                 </div>
               </form>
@@ -122,13 +122,13 @@ export const V2Footer: React.FC = () => {
                 className="h-6 w-auto object-contain"
               />
             </Link>
-            <p className="mt-4 max-w-[260px] text-sm leading-relaxed text-[#71717A]">
+            <p className="mt-4 max-w-[260px] text-sm leading-relaxed text-[#8E8E98]">
               {copy.tagline}
             </p>
           </div>
 
           <div className="col-span-1 sm:col-span-2">
-            <p className="text-xs font-medium text-[#71717A]">{copy.productCol}</p>
+            <p className="text-xs font-medium text-[#8E8E98]">{copy.productCol}</p>
             <ul className="mt-4 space-y-2.5">
               {sectionCopy.nav.links.map((item) => (
                 <li key={item.id}>
@@ -150,7 +150,7 @@ export const V2Footer: React.FC = () => {
           </div>
 
           <div className="col-span-1 sm:col-span-2">
-            <p className="text-xs font-medium text-[#71717A]">{copy.companyCol}</p>
+            <p className="text-xs font-medium text-[#8E8E98]">{copy.companyCol}</p>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <Link
@@ -191,7 +191,7 @@ export const V2Footer: React.FC = () => {
           </div>
 
           <div className="col-span-2 sm:col-span-3">
-            <p className="text-xs font-medium text-[#71717A]">{copy.supportCol}</p>
+            <p className="text-xs font-medium text-[#8E8E98]">{copy.supportCol}</p>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <a
@@ -220,7 +220,7 @@ export const V2Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="text-sm text-[#D4D4D8] transition-colors hover:text-white"
                 >
-                  {t.footer.links.privacy}
+                  {copy.privacyLink}
                 </a>
               </li>
               <li>
@@ -230,7 +230,7 @@ export const V2Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="text-sm text-[#D4D4D8] transition-colors hover:text-white"
                 >
-                  {t.footer.links.terms}
+                  {copy.termsLink}
                 </a>
               </li>
             </ul>
@@ -238,7 +238,7 @@ export const V2Footer: React.FC = () => {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] py-7 text-xs text-[#71717A]">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] py-7 text-xs text-[#8E8E98]">
           <span>© {new Date().getFullYear()} {copy.rights}</span>
 
           <div className="flex items-center gap-5">
@@ -256,7 +256,7 @@ export const V2Footer: React.FC = () => {
                     aria-pressed={selected}
                     onClick={() => setLanguage(code)}
                     className={`uppercase transition-colors ${
-                      selected ? 'font-medium text-white' : 'text-[#71717A] hover:text-[#D4D4D8]'
+                      selected ? 'font-medium text-white' : 'text-[#8E8E98] hover:text-[#D4D4D8]'
                     }`}
                   >
                     {code}
@@ -268,7 +268,7 @@ export const V2Footer: React.FC = () => {
             <button
               type="button"
               onClick={() => scrollTo('v2-top')}
-              className="text-xs font-medium text-[#71717A] transition-colors hover:text-white"
+              className="text-xs font-medium text-[#8E8E98] transition-colors hover:text-white"
             >
               {copy.backToTop}
             </button>

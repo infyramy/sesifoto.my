@@ -5,6 +5,7 @@ import {
     ChevronsUpDown, Plus, Search, Filter, MoreHorizontal, TrendingUp, ExternalLink, Lightbulb
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslations } from '../translations';
 import { useTheme } from '../contexts/ThemeContext';
 import StudioLogo from './StudioLogo';
 
@@ -33,7 +34,8 @@ const SVG_STUDIOS = [
 ];
 
 const Hero: React.FC = () => {
-    const { t, language, isChanging } = useLanguage();
+    const { language, isChanging } = useLanguage();
+    const t = useTranslations();
     const { theme } = useTheme();
     const [loaded, setLoaded] = useState(false);
     const [disableHeavyMotion, setDisableHeavyMotion] = useState(false);
