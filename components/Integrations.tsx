@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, RotateCw, Store, WalletCards } from 'lucide-react';
+import { ArrowRight, Banknote, RotateCw, Store, WalletCards } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const Integrations = () => {
@@ -21,43 +21,43 @@ const Integrations = () => {
 
                 <div className="max-w-5xl mx-auto">
                     {/* Standardized Card Container - Split Layout */}
-                    <div className="bg-[#090909] border border-white/10 rounded-[2.5rem] p-8 md:p-12 overflow-hidden relative">
+                    <div className="bg-[#141416] border border-white/10 rounded-[1.75rem] p-8 md:p-12 overflow-hidden relative">
 
                         <div className="relative grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
 
                             {/* Left Column: Content */}
                             <div className="text-left flex flex-col items-start relative z-10">
-                                <div className="bg-white/5 p-1.5 rounded-lg border border-white/10 mb-5 shadow-sm inline-block">
+                                <div className="bg-white/5 p-1.5 rounded-lg border border-white/10 mb-5 inline-block">
                                     <img src="/img/chip.svg" alt="CHIP Logo" width={104} height={20} className="h-5 w-auto opacity-90" />
                                 </div>
-                                <h2 className="text-3xl md:text-5xl font-medium text-white mb-6 font-serif leading-tight pb-1">
+                                <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-white mb-5 leading-tight">
                                     {t.integrations.title}
                                 </h2>
 
-                                <p className="text-lg text-slate-300 mb-8 leading-relaxed">
+                                <p className="text-base md:text-lg text-zinc-300 mb-8 leading-relaxed">
                                     {t.integrations.description}
                                 </p>
 
-                                <div className="flex flex-row gap-2 md:gap-4 w-full items-center">
+                                <div className="flex flex-row flex-wrap gap-3 w-full items-center">
                                     {/* Primary: Register */}
-                                    <a href="https://www.chip-in.asia/?ref=a9232883" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[#C2410C] hover:bg-[#9A3412] text-white px-3 py-3 md:px-8 md:py-3.5 text-sm md:text-base whitespace-nowrap rounded-xl font-bold transition-all duration-300 shadow-lg shadow-orange-900/20 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 group flex-1 md:flex-none min-w-[140px]">
+                                    <a href="https://www.chip-in.asia/?ref=a9232883" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[#C2410C] hover:bg-[#9A3412] text-white px-6 py-3.5 text-sm md:text-base whitespace-nowrap rounded-full font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500">
                                         <span>{t.integrations.cta}</span>
                                     </a>
 
-                                    {/* Secondary: Info (No BG, No Border) */}
-                                    <a href="https://chip-in.asia/features" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 text-slate-300 hover:text-white px-3 py-3 md:px-4 md:py-3.5 text-sm md:text-base whitespace-nowrap rounded-xl font-bold transition-all duration-300 group">
+                                    {/* Secondary: Info */}
+                                    <a href="https://chip-in.asia/features" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 text-zinc-300 hover:text-white px-3 py-3 text-sm md:text-base whitespace-nowrap rounded-full font-semibold transition-colors duration-300 group">
                                         <span>{t.integrations.moreInfo}</span>
-                                        <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                                        <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                                     </a>
                                 </div>
 
                                 {/* Footer Note */}
-                                <p className="text-[10px] text-slate-400 mt-6 italic">
+                                <p className="text-xs text-zinc-400 mt-6">
                                     {t.integrations.note}
                                 </p>
                             </div>
 
-                            <div className="payment-illustration relative rounded-[28px] border border-white/10 bg-[#101012] p-5 sm:p-7" aria-label={bm ? 'Ilustrasi aliran bayaran melalui CHIP' : 'Illustration of payment flow through CHIP'}>
+                            <div className="payment-illustration relative rounded-2xl border border-white/10 bg-[#1A1A1E] p-5 sm:p-7" aria-label={bm ? 'Ilustrasi aliran bayaran melalui CHIP' : 'Illustration of payment flow through CHIP'}>
                                 <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-5">
                                     <img src="/img/sesifoto-logo-dark.webp" alt="SesiFoto" className="h-6 w-auto" />
                                     <span className="text-xs text-slate-400">{bm ? 'Ilustrasi aliran bayaran' : 'Payment flow illustration'}</span>
@@ -70,7 +70,7 @@ const Integrations = () => {
                                     <div className="relative flex h-14 min-w-0 flex-1 items-center justify-center">
                                         <svg className="absolute inset-0 h-full w-full text-orange-400/70" preserveAspectRatio="none" viewBox="0 0 200 56" fill="none" aria-hidden="true"><path d="M0 28H200" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 6" className="payment-dash" /></svg>
                                         <span className="relative z-10 rounded-lg border border-white/10 bg-[#1b1b1d] px-3 py-2"><img src="/img/chip.svg" alt="CHIP" className="h-4 w-auto" /></span>
-                                        <span className="payment-token absolute left-1/2 top-[-12px] z-20 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border border-orange-400/30 bg-[#241910] text-base" aria-hidden="true">💸</span>
+                                        <span className="payment-token absolute left-1/2 top-[-12px] z-20 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border border-orange-400/30 bg-[#241910] text-orange-300" aria-hidden="true"><Banknote size={15} strokeWidth={1.8} /></span>
                                     </div>
                                     <div className="relative z-10 flex w-20 shrink-0 flex-col items-center gap-2 text-center">
                                         <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-slate-200"><Store size={23} strokeWidth={1.7} /></span>

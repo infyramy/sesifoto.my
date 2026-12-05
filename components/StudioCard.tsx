@@ -1,239 +1,288 @@
-import React, { useEffect, useRef } from 'react';
-import { MapPin, Phone, Star, Navigation, MessageCircle, ExternalLink, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight, ExternalLink, MapPin, MessageCircle, Navigation, Phone, X } from 'lucide-react';
 import { Studio } from '../data/studios';
+import { STATE_NAMES } from './MalaysiaMap';
 import { useLanguage } from '../contexts/LanguageContext';
 import { toSafeBookingUrl } from '../utils/safeUrl';
 
 interface StudioCardProps {
-    studio: Studio;
-    activeId: string | null;
-    onToggleAction: (id: string) => void;
+  studio: Studio;
+  activeId: string | null;
+  onToggleAction: (id: string) => void;
 }
 
+const getDisplayHost = (url: string, fallbackSlug: string): string => {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return `${fallbackSlug}.sesifoto.my`;
+  }
+};
+
 const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleAction }) => {
-    const { language } = useLanguage();
-    const cardRef = useRef<HTMLDivElement>(null);
-    const safeBookingUrl = toSafeBookingUrl(studio.bookingPageLink);
-    const dialPhone = studio.phone ? studio.phone.replace(/[^0-9+]/g, '') : '';
-    const waPhone = dialPhone.replace(/[^0-9]/g, '');
+  const { language } = useLanguage();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [logoError, setLogoError] = useState(false);
 
-    // Check if this card has an active action
-    const isAddressActive = activeId === `address-${studio.id}`;
-    const isContactActive = activeId === `contact-${studio.id}`;
+  const safeBookingUrl = toSafeBookingUrl(studio.bookingPageLink);
+  const displayHost = getDisplayHost(safeBookingUrl, studio.id);
+  const dialPhone = studio.phone ? studio.phone.replace(/[^0-9+]/g, '') : '';
+  const waPhone = dialPhone.replace(/[^0-9]/g, '');
+  const stateLabel = STATE_NAMES[studio.state] || studio.state;
 
-    const closeActions = () => onToggleAction('');
+  const isAddressActive = activeId === `address-${studio.id}`;
+  const isContactActive = activeId === `contact-${studio.id}`;
 
-    // Close popup when clicking outside
-    useEffect(() => {
-        if (!isAddressActive && !isContactActive) return;
+  const closeActions = () => onToggleAction('');
 
-        const handleClickOutside = (event: MouseEvent) => {
-            if (cardRef.current && !cardRef.current.contains(event.target as Node)) {
-                closeActions();
-            }
-        };
+  useEffect(() => {
+    setLogoError(false);
+  }, [studio.logo]);
 
-        // Add a small delay to prevent the opening click from immediately closing the popup
-        const timeoutId = setTimeout(() => {
-            document.addEventListener('mousedown', handleClickOutside);
-        }, 50);
+  useEffect(() => {
+    if (!isAddressActive && !isContactActive) return;
 
-        return () => {
-            clearTimeout(timeoutId);
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, [isAddressActive, isContactActive]);
+    const handleClickOutside = (event: MouseEvent) => {
+      if (cardRef.current && !cardRef.current.contains(event.target as Node)) {
+        closeActions();
+      }
+    };
 
-    return (
-        <>
-            {/* Backdrop overlay when popup is active */}
-            {(isAddressActive || isContactActive) && (
-                <div
-                    className="fixed inset-0 bg-black/10 dark:bg-black/30 z-[999] backdrop-blur-[1px]"
-                    onClick={closeActions}
-                />
+    const timeoutId = setTimeout(() => {
+      document.addEventListener('mousedown', handleClickOutside);
+    }, 50);
+
+    return () => {
+      clearTimeout(timeoutId);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isAddressActive, isContactActive]);
+
+  const isClosed = studio.bookingOpen === false;
+
+  return (
+    <article
+      ref={cardRef}
+      className={`group relative flex h-full flex-col overflow-visible rounded-2xl border border-white/[0.08] bg-[#111114] p-6 transition-colors duration-200 hover:border-white/[0.16] ${
+        isAddressActive || isContactActive ? 'z-40' : 'hover:z-20'
+      }`}
+    >
+      {/* Top Row: Studio Profile Image + Booking Status */}
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/[0.1] bg-[#09090B]">
+          {studio.logo && !logoError ? (
+            <img
+              src={studio.logo}
+              alt={`${studio.name} profile`}
+              loading="lazy"
+              decoding="async"
+              onError={() => setLogoError(true)}
+              className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+            />
+          ) : (
+            <img
+              src="/img/Asset 3.png"
+              alt="Sesifoto default studio profile"
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-contain p-2.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+            />
+          )}
+        </div>
+
+        {typeof studio.bookingOpen === 'boolean' && (
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
+              studio.bookingOpen
+                ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300'
+                : 'border-white/[0.08] bg-white/[0.03] text-[#71717A]'
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className={`h-1.5 w-1.5 rounded-full ${
+                studio.bookingOpen ? 'bg-emerald-400' : 'bg-[#52525B]'
+              }`}
+            />
+            {studio.bookingOpen
+              ? language === 'en'
+                ? 'Open for booking'
+                : 'Tempahan dibuka'
+              : language === 'en'
+                ? 'Booking closed'
+                : 'Tempahan ditutup'}
+          </span>
+        )}
+      </div>
+
+      {/* Studio Title, Location & Domain */}
+      <div className="mt-5">
+        <h3 className="truncate text-lg font-semibold tracking-tight text-[#F4F4F5] transition-colors group-hover:text-white">
+          {studio.name}
+        </h3>
+
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#A1A1AA]">
+          <span className="inline-flex items-center gap-1">
+            <MapPin size={12} className="shrink-0 text-[#EA580C]" />
+            <span>{stateLabel}</span>
+          </span>
+          <span className="text-[#3F3F46]" aria-hidden="true">
+            ·
+          </span>
+          <span className="truncate font-mono-v2 text-[11px] text-[#71717A]">
+            {displayHost}
+          </span>
+        </div>
+
+        <p className="mt-3 line-clamp-2 min-h-[2.4rem] text-xs leading-relaxed text-[#71717A]">
+          {studio.address || ''}
+        </p>
+      </div>
+
+      {/* Single Unified Bottom Action Strip */}
+      <div className="mt-auto pt-5">
+        <div className="flex items-center justify-between gap-2 border-t border-white/[0.06] pt-4">
+          <div className="flex items-center gap-1.5">
+            {studio.address && (
+              <div className="relative">
+                <button
+                  type="button"
+                  aria-expanded={isAddressActive}
+                  aria-label={language === 'en' ? 'Directions' : 'Lokasi'}
+                  onClick={() => onToggleAction(`address-${studio.id}`)}
+                  className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+                    isAddressActive
+                      ? 'border-white/25 bg-white text-[#09090B]'
+                      : 'border-white/[0.08] bg-white/[0.03] text-[#A1A1AA] hover:border-white/[0.16] hover:text-white'
+                  }`}
+                >
+                  <Navigation size={13} />
+                  <span>{language === 'en' ? 'Map' : 'Peta'}</span>
+                </button>
+
+                {isAddressActive && (
+                  <div className="absolute bottom-full left-0 z-50 mb-2 w-48 rounded-xl border border-white/[0.12] bg-[#16161B] p-1.5 shadow-xl">
+                    <div className="mb-1 flex items-center justify-between border-b border-white/[0.06] px-2 pb-1.5">
+                      <span className="text-[11px] font-medium text-[#71717A]">
+                        {language === 'en' ? 'Directions' : 'Buka peta'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={closeActions}
+                        aria-label="Close directions menu"
+                        className="text-[#71717A] hover:text-white"
+                      >
+                        <X size={12} />
+                      </button>
+                    </div>
+                    <a
+                      href={`https://waze.com/ul?q=${encodeURIComponent(studio.address)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium text-[#E4E4E7] transition-colors hover:bg-white/[0.06] hover:text-white"
+                    >
+                      <span>Waze</span>
+                      <ExternalLink size={11} className="text-[#71717A]" />
+                    </a>
+                    <a
+                      href={`https://maps.google.com/?q=${encodeURIComponent(studio.address)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium text-[#E4E4E7] transition-colors hover:bg-white/[0.06] hover:text-white"
+                    >
+                      <span>Google Maps</span>
+                      <ExternalLink size={11} className="text-[#71717A]" />
+                    </a>
+                  </div>
+                )}
+              </div>
             )}
 
-            <div
-                ref={cardRef}
-                className={`group relative bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-white/5 hover:border-orange-200 dark:hover:border-orange-900/30 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 overflow-visible h-full flex flex-col ${isAddressActive || isContactActive ? 'z-[1000]' : 'hover:z-50'}`}
-            >
-                {/* Preview Image Placeholder */}
-                <div className="w-full h-40 md:h-48 bg-slate-100 dark:bg-zinc-800 relative flex items-center justify-center border-b border-slate-200 dark:border-white/5 rounded-t-2xl overflow-hidden shrink-0">
-                    <img
-                        src={`/previews/${studio.id}.png`}
-                        alt={`${studio.name} Preview`}
-                        loading="lazy"
-                        decoding="async"
-                        className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                        onError={(e) => {
-                            e.currentTarget.style.display = 'none';
-                            if (e.currentTarget.nextElementSibling) {
-                                (e.currentTarget.nextElementSibling as HTMLElement).style.display = 'flex';
-                            }
-                        }}
-                    />
-                    <div className="hidden absolute inset-0 flex-col items-center justify-center text-slate-400 dark:text-slate-600 space-y-2">
-                        <ExternalLink size={24} />
-                        <span className="text-xs font-medium">{language === 'en' ? 'No Preview Available' : 'Tiada Pratonton'}</span>
+            {studio.phone && (
+              <div className="relative">
+                <button
+                  type="button"
+                  aria-expanded={isContactActive}
+                  aria-label={language === 'en' ? 'Contact' : 'Hubungi'}
+                  onClick={() => onToggleAction(`contact-${studio.id}`)}
+                  className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+                    isContactActive
+                      ? 'border-white/25 bg-white text-[#09090B]'
+                      : 'border-white/[0.08] bg-white/[0.03] text-[#A1A1AA] hover:border-white/[0.16] hover:text-white'
+                  }`}
+                >
+                  <Phone size={13} />
+                  <span>{language === 'en' ? 'Contact' : 'Hubungi'}</span>
+                </button>
+
+                {isContactActive && (
+                  <div className="absolute bottom-full left-0 z-50 mb-2 w-52 rounded-xl border border-white/[0.12] bg-[#16161B] p-1.5 shadow-xl">
+                    <div className="mb-1 flex items-center justify-between border-b border-white/[0.06] px-2 pb-1.5">
+                      <span className="text-[11px] font-medium text-[#71717A]">
+                        {language === 'en' ? 'Reach studio' : 'Hubungi studio'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={closeActions}
+                        aria-label="Close contact menu"
+                        className="text-[#71717A] hover:text-white"
+                      >
+                        <X size={12} />
+                      </button>
                     </div>
-                </div>
-
-                {/* Card Content */}
-                <div className="p-6 flex flex-col flex-1">
-                    {/* Studio Header */}
-                    <div className="flex items-start gap-4 mb-4">
-                        <div className="shrink-0 relative">
-                            <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-slate-100 dark:border-zinc-800 bg-white dark:bg-black shadow-sm group-hover:scale-105 transition-transform duration-300 relative flex items-center justify-center">
-                                {studio.logo ? (
-                                    <>
-                                        <img
-                                            src={studio.logo}
-                                            alt={studio.name}
-                                            loading="lazy"
-                                            decoding="async"
-                                            className="w-full h-full object-cover relative z-10"
-                                            onError={(e) => {
-                                                e.currentTarget.style.display = 'none';
-                                                if (e.currentTarget.nextElementSibling) {
-                                                    (e.currentTarget.nextElementSibling as HTMLElement).style.display = 'flex';
-                                                }
-                                            }}
-                                        />
-                                        <div className="absolute inset-0 hidden w-full h-full bg-slate-100 dark:bg-zinc-800 items-center justify-center text-slate-400 dark:text-slate-600 z-0">
-                                            <Star size={24} />
-                                        </div>
-                                    </>
-                                ) : (
-                                    <div className="w-full h-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-400 dark:text-slate-600">
-                                        <Star size={24} />
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-
-                        <div className="min-w-0 flex-1 pt-1">
-                            <h3 className="font-bold text-lg text-slate-900 dark:text-white leading-tight truncate pr-1 mb-1 group-hover:text-orange-600 dark:group-hover:text-orange-500 transition-colors">
-                                {studio.name}
-                            </h3>
-                            <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs">
-                                <MapPin size={12} className="shrink-0 text-orange-500" />
-                                <span className="truncate capitalize">{studio.state}, Malaysia</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Info Text */}
-                    <div className="mb-4 space-y-2 flex-1">
-                        {studio.address && (
-                            <div className="p-3 bg-slate-50 dark:bg-zinc-800/50 rounded-xl border border-slate-100 dark:border-white/5">
-                                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                                    <Navigation size={10} /> {language === 'en' ? 'Address' : 'Alamat'}
-                                </p>
-                                <p className="text-xs text-slate-700 dark:text-slate-300 leading-snug line-clamp-2">
-                                    {studio.address}
-                                </p>
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Actions Grid */}
-                    <div className={`grid gap-2 mt-auto ${studio.address && studio.phone ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                        {/* Navigate Action */}
-                        {studio.address && (
-                            <div className="relative">
-                                <button
-                                    onClick={() => onToggleAction(`address-${studio.id}`)}
-                                    className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-bold transition-all ${isAddressActive
-                                        ? 'bg-slate-900 text-white dark:bg-white dark:text-black shadow-lg scale-105 z-20'
-                                        : 'bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-600 dark:text-slate-300'
-                                        }`}
-                                >
-                                    <Navigation size={14} className={isAddressActive ? '' : 'text-blue-500'} />
-                                    <span>{language === 'en' ? 'Navigate' : 'Navigasi'}</span>
-                                </button>
-
-                                {/* Navigate Popup */}
-                                {isAddressActive && (
-                                    <div className="absolute bottom-full left-0 right-0 mb-2 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-xl p-2 shadow-2xl z-[9999] animate-in slide-in-from-bottom-2 fade-in md:w-[180%] md:-ml-[40%] origin-bottom">
-                                        <div className="flex items-center justify-between px-2 pb-2 mb-1 border-b border-slate-100 dark:border-white/5">
-                                            <span className="text-[10px] font-bold text-slate-400 uppercase">{language === 'en' ? 'Open In' : 'Buka Dalam'}</span>
-                                            <button onClick={closeActions}><X size={12} className="text-slate-400 hover:text-red-500" /></button>
-                                        </div>
-                                        <div className="grid gap-1.5">
-                                            <a href={`https://waze.com/ul?q=${encodeURIComponent(studio.address)}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 p-2 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors group/waze">
-                                                <div className="w-6 h-6 rounded bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">W</div>
-                                                <span>Waze</span>
-                                                <ExternalLink size={10} className="ml-auto opacity-0 group-hover/waze:opacity-50" />
-                                            </a>
-                                            <a href={`https://maps.google.com/?q=${encodeURIComponent(studio.address)}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 p-2 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/20 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors group/maps">
-                                                <div className="w-6 h-6 rounded bg-green-100 text-green-600 flex items-center justify-center shrink-0">G</div>
-                                                <span>Google Maps</span>
-                                                <ExternalLink size={10} className="ml-auto opacity-0 group-hover/maps:opacity-50" />
-                                            </a>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-                        )}
-
-                        {/* Contact Action */}
-                        {studio.phone && (
-                            <div className="relative">
-                                <button
-                                    onClick={() => onToggleAction(`contact-${studio.id}`)}
-                                    className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-bold transition-all ${isContactActive
-                                        ? 'bg-slate-900 text-white dark:bg-white dark:text-black shadow-lg scale-105 z-20'
-                                        : 'bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-600 dark:text-slate-300'
-                                        }`}
-                                >
-                                    <Phone size={14} className={isContactActive ? '' : 'text-green-500'} />
-                                    <span>{language === 'en' ? 'Contact' : 'Hubungi'}</span>
-                                </button>
-
-                                {/* Contact Popup */}
-                                {isContactActive && (
-                                    <div className="absolute bottom-full left-0 right-0 mb-2 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-xl p-2 shadow-2xl z-[9999] animate-in slide-in-from-bottom-2 fade-in md:w-[180%] md:-ml-[40%] origin-bottom">
-                                        <div className="flex items-center justify-between px-2 pb-2 mb-1 border-b border-slate-100 dark:border-white/5">
-                                            <span className="text-[10px] font-bold text-slate-400 uppercase">{language === 'en' ? 'Connect via' : 'Hubungi Guna'}</span>
-                                            <button onClick={closeActions}><X size={12} className="text-slate-400 hover:text-red-500" /></button>
-                                        </div>
-                                        <div className="grid gap-1.5">
-                                            <a href={`https://wa.me/${waPhone}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 p-2 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/20 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors group/wa">
-                                                <div className="w-6 h-6 rounded bg-green-100 text-green-600 flex items-center justify-center shrink-0">
-                                                    <MessageCircle size={14} />
-                                                </div>
-                                                <span>WhatsApp</span>
-                                                <ExternalLink size={10} className="ml-auto opacity-0 group-hover/wa:opacity-50" />
-                                            </a>
-                                            <a href={`tel:${dialPhone}`} className="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors group/call">
-                                                <div className="w-6 h-6 rounded bg-slate-200 text-slate-600 flex items-center justify-center shrink-0">
-                                                    <Phone size={14} />
-                                                </div>
-                                                <span>Call Now</span>
-                                                <span className="ml-auto text-[9px] font-mono opacity-50">{studio.phone}</span>
-                                            </a>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Primary CTA */}
                     <a
-                        href={safeBookingUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`mt-3 flex items-center justify-center w-full py-3 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold text-sm rounded-xl transition-all shadow-lg shadow-orange-200/50 dark:shadow-orange-900/30 active:scale-95 ${isAddressActive || isContactActive ? 'opacity-50 pointer-events-none blur-sm' : ''
-                            }`}
+                      href={`https://wa.me/${waPhone}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium text-[#E4E4E7] transition-colors hover:bg-white/[0.06] hover:text-white"
                     >
-                        {language === 'en' ? 'Visit Booking Page' : 'Pergi Ke Halaman Tempahan'}
+                      <span className="inline-flex items-center gap-2">
+                        <MessageCircle size={12} className="text-[#EA580C]" />
+                        WhatsApp
+                      </span>
+                      <ExternalLink size={11} className="text-[#71717A]" />
                     </a>
-                </div>
-            </div>
-        </>
-    );
+                    <a
+                      href={`tel:${dialPhone}`}
+                      className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium text-[#E4E4E7] transition-colors hover:bg-white/[0.06] hover:text-white"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <Phone size={12} className="text-[#A1A1AA]" />
+                        {language === 'en' ? 'Call' : 'Telefon'}
+                      </span>
+                      <span className="font-mono-v2 text-[10px] text-[#71717A]">{studio.phone}</span>
+                    </a>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          <a
+            href={safeBookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] ${
+              isClosed
+                ? 'border border-white/[0.1] bg-[#18181B] text-[#A1A1AA] hover:border-white/[0.18] hover:text-white'
+                : 'bg-[#EA580C] text-white hover:bg-[#C2410C]'
+            }`}
+          >
+            <span>
+              {isClosed
+                ? language === 'en'
+                  ? 'View studio'
+                  : 'Lihat laman'
+                : language === 'en'
+                  ? 'Book'
+                  : 'Tempah'}
+            </span>
+            <ArrowRight size={13} />
+          </a>
+        </div>
+      </div>
+    </article>
+  );
 };
 
 export default StudioCard;

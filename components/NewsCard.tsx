@@ -18,7 +18,7 @@ const NewsCard: React.FC<NewsItem> = ({ id, title, date, category, summary, slug
 
     return (
         <Link to={`/news/${slug}`} className="group block h-full">
-            <article className="flex flex-col h-full bg-white dark:bg-zinc-900/50 rounded-2xl border border-slate-200 dark:border-white/5 overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-orange-200 dark:hover:border-orange-900/30 hover:-translate-y-1">
+            <article className="flex flex-col h-full bg-white dark:bg-[#141416] rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden transition-colors duration-300 hover:border-orange-200 dark:hover:border-white/20">
                 <div className="p-6 md:p-8 flex flex-col flex-grow">
                     {/* Header */}
                     <div className="flex items-center justify-between mb-4">

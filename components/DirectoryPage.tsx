@@ -1,231 +1,343 @@
-import React, { useState, useEffect } from 'react';
-import Footer from './Footer';
-import StudioBackground from './StudioBackground';
-import Reveal from './ui/Reveal';
-import MalaysiaMap from './MalaysiaMap';
+import React, { useEffect, useState } from 'react';
+import { MapPin, Search } from 'lucide-react';
+import MalaysiaMap, { STATE_NAMES } from './MalaysiaMap';
 import StudioCard from './StudioCard';
 import { STUDIOS_DATA, Studio } from '../data/studios';
-import { MapPin, Search } from 'lucide-react';
 import { toSafeBookingUrl } from '../utils/safeUrl';
-
 import { useLanguage } from '../contexts/LanguageContext';
+import { useSeoMeta } from '../utils/seo';
+import { V2Navbar } from './redesign/V2Navbar';
+import { V2Footer } from './redesign/V2Footer';
+import { V2Reveal } from './redesign/V2Reveal';
 
-// Map API studio slugs/addresses to Malaysian states
 const deriveStateFromStudio = (apiStudio: any): Studio['state'] => {
-    const slug = apiStudio.slug?.toLowerCase() || '';
-    const address = apiStudio.address?.toLowerCase() || '';
+  const slug = apiStudio.slug?.toLowerCase() || '';
+  const known = STUDIOS_DATA.find((item) => item.id === slug);
+  if (known) return known.state;
 
-    if (slug.includes('perlis') || address.includes('perlis')) return 'perlis';
-    if (slug.includes('kedah') || address.includes('kedah')) return 'kedah';
-    if (slug.includes('penang') || slug.includes('pulau-pinang') || address.includes('penang') || address.includes('pulau pinang')) return 'pulau-pinang';
-    if (slug.includes('perak') || address.includes('perak') || address.includes('ipoh')) return 'perak';
-    if (slug.includes('selangor') || slug.includes('shahalam') || slug.includes('cyberjaya') || address.includes('selangor') || address.includes('shah alam') || address.includes('cyberjaya') || address.includes('ampang') || address.includes('sepang') || address.includes('kajang') || address.includes('semenyih') || address.includes('sungai buloh')) return 'selangor';
-    if (slug.includes('kl') || slug.includes('kuala-lumpur') || address.includes('kuala lumpur')) return 'kuala-lumpur';
-    if (slug.includes('putrajaya') || address.includes('putrajaya')) return 'putrajaya';
-    if (slug.includes('negeri-sembilan') || address.includes('negeri sembilan') || address.includes('pajam')) return 'negeri-sembilan';
-    if (slug.includes('melaka') || address.includes('melaka')) return 'melaka';
-    if (slug.includes('johor') || address.includes('johor') || address.includes('masai') || address.includes('pasir gudang')) return 'johor';
-    if (slug.includes('pahang') || slug.includes('kuantan') || address.includes('pahang') || address.includes('kuantan')) return 'pahang';
-    if (slug.includes('terengganu') || address.includes('terengganu') || address.includes('jerteh')) return 'terengganu';
-    if (slug.includes('kelantan') || address.includes('kelantan')) return 'kelantan';
-    if (slug.includes('sabah') || address.includes('sabah')) return 'sabah';
-    if (slug.includes('sarawak') || address.includes('sarawak')) return 'sarawak';
-    if (slug.includes('labuan') || address.includes('labuan')) return 'labuan';
+  const address = apiStudio.address?.toLowerCase() || '';
 
-    // Default to Selangor if we can't determine
-    return 'selangor';
+  if (slug.includes('perlis') || address.includes('perlis')) return 'perlis';
+  if (slug.includes('kedah') || address.includes('kedah')) return 'kedah';
+  if (slug.includes('penang') || slug.includes('pulau-pinang') || address.includes('penang') || address.includes('pulau pinang')) return 'pulau-pinang';
+  if (slug.includes('perak') || address.includes('perak') || address.includes('ipoh')) return 'perak';
+  if (slug.includes('selangor') || slug.includes('shahalam') || slug.includes('cyberjaya') || address.includes('selangor') || address.includes('shah alam') || address.includes('cyberjaya') || address.includes('ampang') || address.includes('sepang') || address.includes('kajang') || address.includes('semenyih') || address.includes('sungai buloh')) return 'selangor';
+  if (slug.includes('kl') || slug.includes('kuala-lumpur') || address.includes('kuala lumpur')) return 'kuala-lumpur';
+  if (slug.includes('putrajaya') || address.includes('putrajaya')) return 'putrajaya';
+  if (slug.includes('negeri-sembilan') || address.includes('negeri sembilan') || address.includes('pajam')) return 'negeri-sembilan';
+  if (slug.includes('melaka') || address.includes('melaka')) return 'melaka';
+  if (slug.includes('johor') || address.includes('johor') || address.includes('masai') || address.includes('pasir gudang')) return 'johor';
+  if (slug.includes('pahang') || slug.includes('kuantan') || address.includes('pahang') || address.includes('kuantan')) return 'pahang';
+  if (slug.includes('terengganu') || address.includes('terengganu') || address.includes('jerteh')) return 'terengganu';
+  if (slug.includes('kelantan') || address.includes('kelantan')) return 'kelantan';
+  if (slug.includes('sabah') || address.includes('sabah')) return 'sabah';
+  if (slug.includes('sarawak') || address.includes('sarawak')) return 'sarawak';
+  if (slug.includes('labuan') || address.includes('labuan')) return 'labuan';
+
+  return 'selangor';
 };
 
 const DirectoryPage: React.FC = () => {
-    const { language, t } = useLanguage();
-    const [selectedState, setSelectedState] = useState<string | null>(null);
-    const [searchQuery, setSearchQuery] = useState<string>('');
-    const [activeCardId, setActiveCardId] = useState<string | null>(null);
-    const [studios, setStudios] = useState<Studio[]>(STUDIOS_DATA);
-    const [isLoading, setIsLoading] = useState(true);
+  const { language } = useLanguage();
+  const [selectedState, setSelectedState] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [activeCardId, setActiveCardId] = useState<string | null>(null);
+  const [studios, setStudios] = useState<Studio[]>(STUDIOS_DATA);
+  const [isLoading, setIsLoading] = useState(true);
 
-    const handleCardAction = (id: string) => {
-        setActiveCardId(prev => prev === id ? null : id);
+  useSeoMeta({
+    title:
+      language === 'bm'
+        ? 'Direktori Studio Fotografi Malaysia | Sesifoto'
+        : 'Malaysian Photography Studio Directory | Sesifoto',
+    description:
+      language === 'bm'
+        ? `Terokai ${studios.length}+ studio fotografi berdaftar di seluruh Malaysia dan tempah slot penggambaran secara terus.`
+        : `Browse ${studios.length}+ photography studios across Malaysia and book your session slot online directly.`,
+    canonicalPath: '/directory',
+    language,
+    jsonLd: [
+      {
+        '@type': 'CollectionPage',
+        name: language === 'bm' ? 'Direktori Studio Fotografi Malaysia' : 'Malaysian Photography Studio Directory',
+        url: 'https://sesifoto.my/directory',
+        inLanguage: language === 'bm' ? 'ms-MY' : 'en-MY',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Sesifoto', item: 'https://sesifoto.my/' },
+          { '@type': 'ListItem', position: 2, name: language === 'bm' ? 'Direktori' : 'Directory', item: 'https://sesifoto.my/directory' },
+        ],
+      },
+    ],
+  });
+
+  const handleCardAction = (id: string) => {
+    setActiveCardId((prev) => (prev === id ? null : id));
+  };
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchStudios = async () => {
+      try {
+        setIsLoading(true);
+        const response = await fetch('https://api.sesifoto.my/public/studios', {
+          signal: controller.signal,
+          headers: { Accept: 'application/json' },
+        });
+
+        if (!response.ok) {
+          throw new Error(`API responded with status ${response.status}. Falling back to static data.`);
+        }
+
+        const apiStudios = await response.json();
+
+        const mappedStudios: Studio[] = apiStudios.map((apiStudio: any, index: number) => ({
+          id: typeof apiStudio.slug === 'string' ? apiStudio.slug : `studio-${index}`,
+          name: typeof apiStudio.studioName === 'string' ? apiStudio.studioName : 'Studio',
+          state: deriveStateFromStudio(apiStudio),
+          logo: typeof apiStudio.logo === 'string' ? apiStudio.logo : undefined,
+          address: typeof apiStudio.address === 'string' ? apiStudio.address : undefined,
+          bookingPageLink: toSafeBookingUrl(apiStudio.bookingPageLink),
+          phone: typeof apiStudio.phoneNumber === 'string' ? apiStudio.phoneNumber : undefined,
+          bookingOpen: typeof apiStudio.bookingOpen === 'boolean' ? apiStudio.bookingOpen : undefined,
+        }));
+
+        setStudios(mappedStudios);
+      } catch (error) {
+        if ((error as Error).name === 'AbortError') return;
+        console.error('Failed to fetch studios from API, using static data:', error);
+        setStudios(STUDIOS_DATA);
+      } finally {
+        setIsLoading(false);
+      }
     };
 
-    // Fetch studios from API on mount
-    useEffect(() => {
-        const controller = new AbortController();
+    fetchStudios();
+    return () => controller.abort();
+  }, []);
 
-        const fetchStudios = async () => {
-            try {
-                setIsLoading(true);
-                const response = await fetch('https://api.sesifoto.my/public/studios', {
-                    signal: controller.signal,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
+  const completeStudios = studios.filter(
+    (s) => s.address && s.phone && s.id !== 'rangkaraya'
+  );
 
-                if (!response.ok) {
-                    throw new Error(`API responded with status ${response.status}. Falling back to static data.`);
-                }
+  const availableStates = Array.from(
+    new Set<string>(completeStudios.map((studio) => studio.state))
+  ).sort((a, b) => (STATE_NAMES[a] || a).localeCompare(STATE_NAMES[b] || b));
 
-                const apiStudios = await response.json();
+  const filteredStudios = completeStudios.filter((studio) => {
+    const matchesState = selectedState ? studio.state === selectedState : true;
+    const query = searchQuery.trim().toLowerCase();
+    const stateLabel = (STATE_NAMES[studio.state] || studio.state).toLowerCase();
+    const matchesSearch =
+      query === ''
+        ? true
+        : studio.name.toLowerCase().includes(query) ||
+          (studio.address && studio.address.toLowerCase().includes(query)) ||
+          studio.state.toLowerCase().includes(query) ||
+          stateLabel.includes(query);
+    return matchesState && matchesSearch;
+  });
 
-                // Map API response to our Studio interface
-                const mappedStudios: Studio[] = apiStudios.map((apiStudio: any, index: number) => ({
-                    id: typeof apiStudio.slug === 'string' ? apiStudio.slug : `studio-${index}`,
-                    name: typeof apiStudio.studioName === 'string' ? apiStudio.studioName : 'Studio',
-                    state: deriveStateFromStudio(apiStudio),
-                    logo: typeof apiStudio.logo === 'string' ? apiStudio.logo : undefined,
-                    address: typeof apiStudio.address === 'string' ? apiStudio.address : undefined,
-                    bookingPageLink: toSafeBookingUrl(apiStudio.bookingPageLink),
-                    phone: typeof apiStudio.phoneNumber === 'string' ? apiStudio.phoneNumber : undefined,
-                }));
+  const activeStateName = selectedState ? STATE_NAMES[selectedState] || selectedState : null;
 
-                setStudios(mappedStudios);
-            } catch (error) {
-                if ((error as Error).name === 'AbortError') return;
-                console.error('Failed to fetch studios from API, using static data:', error);
-                // Actually use the static data as fallback
-                setStudios(STUDIOS_DATA);
-            } finally {
-                setIsLoading(false);
-            }
-        };
+  return (
+    <div id="v2-top" className="sf-redesign min-h-screen overflow-x-clip bg-[#09090B] text-[#F4F4F5]">
+      <V2Navbar />
 
-        fetchStudios();
-        return () => controller.abort();
-    }, []);
-
-
-    // Only show studios with complete production data and filter out rangkaraya
-    const completeStudios = studios.filter(s => s.logo && s.address && s.phone && s.id !== 'rangkaraya');
-
-    const filteredStudios = completeStudios.filter(studio => {
-        const matchesState = selectedState ? studio.state === selectedState : true;
-        const matchesSearch = searchQuery.trim() === '' ? true :
-            studio.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            (studio.address && studio.address.toLowerCase().includes(searchQuery.toLowerCase())) ||
-            studio.state.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchesState && matchesSearch;
-    });
-
-    return (
-        <div className="min-h-screen overflow-x-hidden font-sans bg-slate-50 dark:bg-black">
-            <StudioBackground />
-            <div className="relative z-10 flex flex-col min-h-screen">
-                <main className="flex-grow pt-24 pb-12 container mx-auto px-4 py-20 md:py-32">
-
-                    {/* Header */}
-                    <div className="max-w-3xl mx-auto text-center mb-8 md:mb-12">
-                        <Reveal width="100%">
-                            <span className="inline-block px-3 py-1 mb-4 text-xs font-bold tracking-widest text-orange-600 uppercase bg-orange-100 rounded-full dark:bg-orange-900/30 dark:text-orange-400">
-                                {language === 'en' ? 'Find A Photographer' : 'Cari Jurugambar'}
-                            </span>
-                            <h1 className="text-3xl md:text-5xl font-serif font-bold text-slate-900 dark:text-white mb-4 md:mb-6">
-                                {language === 'en' ? 'Studio Directory' : 'Direktori Studio'}
-                            </h1>
-                        </Reveal>
-                        <Reveal width="100%" delay={100}>
-                            <p className="text-sm md:text-lg text-slate-600 dark:text-slate-400">
-                                {language === 'en'
-                                    ? 'Discover talented photographers across Malaysia. Select a state on the map to find studios near you.'
-                                    : 'Temui jurugambar berbakat di seluruh Malaysia. Pilih negeri di peta untuk mencari studio berdekatan anda.'}
-                            </p>
-                        </Reveal>
-                    </div>
-
-                    {/* Interactive Map Section */}
-                    <Reveal width="100%" delay={200}>
-                        <div className="mb-8 md:mb-16">
-                            {isLoading ? (
-                                <div className="w-full relative bg-gradient-to-br from-slate-50 to-white dark:from-zinc-900/50 dark:to-black rounded-2xl md:rounded-3xl border border-slate-200 dark:border-white/5 overflow-hidden p-4 md:p-8 shadow-2xl shadow-slate-200/50 dark:shadow-none flex items-center justify-center" style={{ minHeight: '200px' }}>
-                                    <div className="text-center">
-                                        <div className="inline-block w-12 h-12 border-4 border-orange-200 dark:border-orange-900/30 border-t-orange-600 dark:border-t-orange-500 rounded-full animate-spin mb-4"></div>
-                                        <p className="text-sm text-slate-500 dark:text-slate-400">Loading studios...</p>
-                                    </div>
-                                </div>
-                            ) : (
-                                <MalaysiaMap
-                                    selectedState={selectedState}
-                                    onStateSelect={setSelectedState}
-                                    studios={completeStudios}
-                                />
-                            )}
-                        </div>
-                    </Reveal>
-
-
-
-                    {/* Results Section */}
-                    <div id="studios-grid">
-                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-4 mb-6 md:mb-8">
-                            <h2 className="text-lg md:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <MapPin className="text-orange-600 shrink-0" size={20} />
-                                <span className="truncate">
-                                    {selectedState
-                                        ? (language === 'en' ? `Studios in ${selectedState.charAt(0).toUpperCase() + selectedState.slice(1)}` : `Studio di ${selectedState.charAt(0).toUpperCase() + selectedState.slice(1)}`)
-                                        : (language === 'en' ? 'All Studios' : 'Semua Studio')}
-                                </span>
-                                <span className="text-xs md:text-sm font-medium text-slate-400 bg-slate-100 dark:bg-white/10 px-2 py-0.5 md:py-1 rounded-full shrink-0">
-                                    {filteredStudios.length}
-                                </span>
-                            </h2>
-
-                            {/* Search Bar - Inline with Header */}
-                            <div className="relative w-full md:w-96">
-                                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                                <input
-                                    type="text"
-                                    value={searchQuery}
-                                    onChange={(e) => setSearchQuery(e.target.value)}
-                                    placeholder={language === 'en' ? "Search studios..." : "Cari studio..."}
-                                    className="w-full pl-10 pr-4 py-2.5 text-sm bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 dark:focus:border-orange-500 transition-all placeholder:text-slate-400 text-slate-900 dark:text-white shadow-sm"
-                                />
-                                {searchQuery && (
-                                    <button
-                                        onClick={() => setSearchQuery('')}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-medium"
-                                    >
-                                        {language === 'en' ? 'Clear' : 'Padam'}
-                                    </button>
-                                )}
-                            </div>
-                        </div>
-
-                        {filteredStudios.length > 0 ? (
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                                {filteredStudios.map((studio, index) => (
-                                    <Reveal key={studio.id} width="100%" delay={index * 50} className="h-full">
-                                        <StudioCard
-                                            studio={studio}
-                                            activeId={activeCardId}
-                                            onToggleAction={handleCardAction}
-                                        />
-                                    </Reveal>
-                                ))}
-                            </div>
-                        ) : (
-                            <div className="text-center py-12 md:py-20 bg-white dark:bg-zinc-900/50 rounded-2xl md:rounded-3xl border border-dashed border-slate-300 dark:border-white/10">
-                                <Search className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-                                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                                    {language === 'en' ? 'No studios found' : 'Tiada studio dijumpai'}
-                                </h3>
-                                <p className="text-slate-500">
-                                    {language === 'en' ? "We currently don't have any listed studios in this area." : "Kami belum mempunyai senarai studio di kawasan ini."}
-                                </p>
-                                <button
-                                    onClick={() => setSelectedState(null)}
-                                    className="mt-4 text-orange-600 hover:text-orange-500 font-bold text-sm"
-                                >
-                                    {language === 'en' ? 'View all locations' : 'Lihat semua lokasi'}
-                                </button>
-                            </div>
-                        )}
-                    </div>
-
-                </main>
-                <Footer hideCtaBanner={true} />
+      <main id="main-content" className="mx-auto max-w-6xl px-5 pt-16 pb-20 sm:px-6 md:pt-24 md:pb-28">
+        {/* Clean Editorial Directory Header */}
+        <V2Reveal>
+          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <h1 className="text-4xl font-semibold leading-[1.04] tracking-[-0.04em] text-white sm:text-5xl md:text-6xl">
+                {language === 'en' ? 'Studio directory.' : 'Direktori studio.'}
+              </h1>
             </div>
+
+            <div className="lg:col-span-5 lg:pb-1">
+              <p className="text-base leading-relaxed text-[#A1A1AA]">
+                {language === 'en'
+                  ? 'Discover Malaysian photography studios powered by Sesifoto and book directly on their schedule.'
+                  : 'Temui studio fotografi berdaftar di seluruh Malaysia dan tempah slot sesi secara terus.'}
+              </p>
+              <p className="mt-3 font-mono-v2 text-xs text-[#71717A] tabular-nums">
+                {completeStudios.length}{' '}
+                {language === 'en' ? 'verified studios nationwide' : 'studio berdaftar seluruh Malaysia'}
+              </p>
+            </div>
+          </div>
+        </V2Reveal>
+
+        {/* Interactive State Map */}
+        <V2Reveal delayMs={60}>
+          <div className="mt-10 md:mt-12">
+            {isLoading ? (
+              <div className="w-full rounded-2xl border border-white/[0.08] bg-[#0D0D10] p-6 md:p-8">
+                <div className="h-56 w-full animate-pulse rounded-xl bg-white/[0.04] md:h-80" />
+              </div>
+            ) : (
+              <MalaysiaMap
+                selectedState={selectedState}
+                onStateSelect={setSelectedState}
+                studios={completeStudios}
+              />
+            )}
+          </div>
+        </V2Reveal>
+
+        {/* Filter Bar: State Pills + Search Input */}
+        <div id="studios-grid" className="mt-10 border-t border-white/[0.08] pt-8 md:mt-12">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex items-center gap-2.5">
+              <MapPin size={18} className="shrink-0 text-[#EA580C]" />
+              <h2 className="text-xl font-semibold tracking-tight text-[#F4F4F5] sm:text-2xl">
+                {activeStateName
+                  ? language === 'en'
+                    ? `Studios in ${activeStateName}`
+                    : `Studio di ${activeStateName}`
+                  : language === 'en'
+                    ? 'All studios'
+                    : 'Semua studio'}
+              </h2>
+              <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 font-mono-v2 text-xs text-[#A1A1AA] tabular-nums">
+                {filteredStudios.length}
+              </span>
+            </div>
+
+            <div className="relative w-full lg:w-80">
+              <Search
+                size={15}
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#71717A]"
+              />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={language === 'en' ? 'Search studio or city...' : 'Cari nama studio atau lokasi...'}
+                aria-label={language === 'en' ? 'Search studios' : 'Cari studio'}
+                className="w-full rounded-full border border-white/[0.1] bg-[#111114] py-2.5 pl-10 pr-14 text-sm text-white placeholder:text-[#52525B] transition-colors focus:border-[#EA580C]/70 focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-[#71717A] hover:text-white"
+                >
+                  {language === 'en' ? 'Clear' : 'Padam'}
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Horizontal State Filter Pills */}
+          {!isLoading && availableStates.length > 0 && (
+            <div className="mt-5 flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                aria-pressed={selectedState === null}
+                onClick={() => setSelectedState(null)}
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  selectedState === null
+                    ? 'border-[#EA580C] bg-[#EA580C] text-white'
+                    : 'border-white/[0.08] bg-[#111114] text-[#A1A1AA] hover:border-white/[0.18] hover:text-white'
+                }`}
+              >
+                {language === 'en' ? 'All states' : 'Semua'}
+              </button>
+              {availableStates.map((stateKey) => {
+                const isSelected = selectedState === stateKey;
+                return (
+                  <button
+                    key={stateKey}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedState(isSelected ? null : stateKey)}
+                    className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                      isSelected
+                        ? 'border-[#EA580C] bg-[#EA580C] text-white'
+                        : 'border-white/[0.08] bg-[#111114] text-[#A1A1AA] hover:border-white/[0.18] hover:text-white'
+                    }`}
+                  >
+                    {STATE_NAMES[stateKey] || stateKey}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Studios Grid */}
+          <div className="mt-8">
+            {isLoading ? (
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {Array.from({ length: 6 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-2xl border border-white/[0.08] bg-[#111114] p-6"
+                  >
+                    <div className="flex items-start justify-between">
+                      <div className="h-14 w-14 animate-pulse rounded-xl bg-white/[0.06]" />
+                      <div className="h-6 w-24 animate-pulse rounded-full bg-white/[0.04]" />
+                    </div>
+                    <div className="mt-5 space-y-2">
+                      <div className="h-5 w-2/3 animate-pulse rounded bg-white/[0.06]" />
+                      <div className="h-3.5 w-1/2 animate-pulse rounded bg-white/[0.04]" />
+                      <div className="h-8 w-full animate-pulse rounded bg-white/[0.03]" />
+                    </div>
+                    <div className="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-4">
+                      <div className="flex gap-1.5">
+                        <div className="h-9 w-16 animate-pulse rounded-lg bg-white/[0.04]" />
+                        <div className="h-9 w-20 animate-pulse rounded-lg bg-white/[0.04]" />
+                      </div>
+                      <div className="h-9 w-24 animate-pulse rounded-full bg-white/[0.06]" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : filteredStudios.length > 0 ? (
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {filteredStudios.map((studio, idx) => (
+                  <V2Reveal key={studio.id} delayMs={(idx % 3) * 50}>
+                    <StudioCard
+                      studio={studio}
+                      activeId={activeCardId}
+                      onToggleAction={handleCardAction}
+                    />
+                  </V2Reveal>
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-white/[0.08] bg-[#0D0D10] py-16 text-center">
+                <Search className="mx-auto mb-4 h-9 w-9 text-[#52525B]" />
+                <h3 className="text-base font-semibold text-[#F4F4F5]">
+                  {language === 'en' ? 'No matching studios' : 'Tiada studio sepadan'}
+                </h3>
+                <p className="mt-2 text-sm text-[#71717A]">
+                  {language === 'en'
+                    ? 'Try clearing your search keyword or switching to all states.'
+                    : 'Cuba padam carian atau pilih paparan semua negeri.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedState(null);
+                    setSearchQuery('');
+                  }}
+                  className="mt-6 rounded-full bg-[#EA580C] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#C2410C]"
+                >
+                  {language === 'en' ? 'Reset filters' : 'Tetapkan semula'}
+                </button>
+              </div>
+            )}
+          </div>
         </div>
-    );
+      </main>
+
+      <V2Footer />
+    </div>
+  );
 };
 
 export default DirectoryPage;

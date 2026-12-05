@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
     Zap, Calendar as CalendarIcon, LayoutDashboard, Users, CreditCard,
     FileText, Settings, ChevronRight, ChevronLeft, Bell, Moon, Sun,
-    ChevronsUpDown, CheckCircle2, MessageSquare, Plus, Search, Filter, MoreHorizontal, TrendingUp, ExternalLink, Lightbulb
+    ChevronsUpDown, Plus, Search, Filter, MoreHorizontal, TrendingUp, ExternalLink, Lightbulb
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
@@ -78,81 +78,58 @@ const Hero: React.FC = () => {
     return (
         <section className="relative pt-32 pb-12 lg:pt-48 lg:pb-0 overflow-hidden [perspective:2000px] transition-colors duration-500">
             {/* Background Ambience */}
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-                {/* 1. Warm hero ambience */}
-                <div
-                    className="absolute inset-0 bg-cover bg-center opacity-70 dark:opacity-90"
-                    style={{
-                        backgroundImage: "image-set(url('/media/backgrounds/hero-gradient.webp') type('image/webp'), url('/img/hero-gradient-bg.png') type('image/png'))"
-                    }}
-                ></div>
-
-                {/* 2. Content Legibility Overlay (Theme Aware) */}
-                <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-white/80 to-studio-paper dark:from-black/65 dark:via-black/50 dark:to-studio-black"></div>
-
-                <div className="absolute inset-0 bg-transparent dark:bg-zinc-950 transition-colors duration-500">
-                    <div
-                        className="absolute inset-0 opacity-[0.15] dark:opacity-[0.2] md:mix-blend-overlay mix-blend-normal dark:mix-blend-soft-light transform-gpu"
-                        style={{
-                            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-                            backgroundRepeat: 'repeat'
-                        }}
-                    ></div>
-                </div>
-            </div>
+            <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[radial-gradient(ellipse_at_top,rgba(194,65,12,0.10),transparent_52%)]" />
 
             <div className={`max-w-7xl mx-auto px-6 flex flex-col items-center text-center z-10 relative transition-all duration-500 ${isChanging ? 'opacity-0 blur-sm scale-[0.98]' : 'opacity-100 blur-0 scale-100'}`}>
 
-                {/* Badge */}
+                {/* Eyebrow */}
                 <div style={{ transitionDelay: '0ms' }} className={`${getDelayClass(0)} relative z-10`}>
-                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-studio-primary/10 dark:bg-studio-primary/20 border border-studio-primary/20 dark:border-studio-primary/30 text-studio-primary text-xs font-bold tracking-widest uppercase mb-8 backdrop-blur-md shadow-sm dark:shadow-none relative overflow-hidden group">
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-studio-primary/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-                        <Zap className="w-3.5 h-3.5 fill-current animate-pulse" />
-                        <span className="relative z-10">{t.hero.badge}</span>
-                    </div>
+                    <p className="mb-4 text-xs font-medium tracking-wide text-orange-400/90">
+                        {t.hero.badge}
+                    </p>
                 </div>
 
                 {/* Title */}
-                <div style={{ transitionDelay: '100ms' }} className={`${getDelayClass(100)} relative z-10`}>
-                    <h1 className="text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight leading-none md:leading-[1.3] mb-8 transform scale-y-105 relative">
-                        <span className="inline-block font-semibold bg-gradient-to-r from-orange-600 via-slate-800 to-slate-900 dark:from-[#ffffff] dark:to-[#e4e4e4] bg-clip-text text-transparent pb-0 md:pb-2">
-                            {t.hero.titleLine1}
-                        </span>
+                <div style={{ transitionDelay: '100ms' }} className={`${getDelayClass(100)} relative z-10 max-w-[680px]`}>
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.08] mb-6 text-slate-950 dark:text-white">
+                        {t.hero.titleLine1}
                         <br />
-                        <span className="relative inline-block bg-gradient-to-b from-slate-900 to-slate-600 dark:from-[#ffffff] dark:to-[#e4e4e4] bg-clip-text text-transparent">
-                            {t.hero.titleLine2}
-                        </span>
+                        {t.hero.titleLine2}
                     </h1>
                 </div>
 
                 {/* Subtitle */}
-                <div style={{ transitionDelay: '200ms' }} className={getDelayClass(200)}>
-                    <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed font-normal">
+                <div style={{ transitionDelay: '200ms' }} className={`${getDelayClass(200)} max-w-[680px]`}>
+                    <p className="text-base sm:text-lg md:text-xl text-slate-600 dark:text-zinc-300 mb-9 leading-relaxed font-normal">
                         {t.hero.subtitle}
                     </p>
                 </div>
 
                 {/* Buttons */}
-                <div style={{ transitionDelay: '300ms' }} className={`${getDelayClass(300)} relative z-10 mb-20`}>
-                    <div className="flex flex-col sm:flex-row items-center gap-4 justify-center w-full relative">
-                        <a href="https://office.sesifoto.my/register" target="_blank" rel="noopener noreferrer" className="relative group overflow-hidden w-[220px] sm:w-auto px-6 sm:px-10 py-3 sm:py-4 bg-[#C2410C] text-white rounded-full font-bold text-base sm:text-lg hover:bg-[#9A3412] transition-all hover:scale-105 active:scale-95 shadow-[0_10px_40px_-10px_rgba(154,52,18,0.45)] text-center flex items-center justify-center">
-                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
-                            <div className="relative z-10 flex items-center gap-2">
-                                <Zap className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
-                                {t.hero.startTrial}
-                            </div>
+                <div style={{ transitionDelay: '300ms' }} className={`${getDelayClass(300)} relative z-10 mb-14 md:mb-16`}>
+                    <div className="flex flex-col sm:flex-row items-center gap-3.5 justify-center w-full relative">
+                        <a
+                            href="https://office.sesifoto.my/register"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-[220px] sm:w-auto px-7 py-3.5 bg-[#C2410C] text-white rounded-full font-semibold text-base hover:bg-[#9A3412] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 text-center flex items-center justify-center"
+                        >
+                            {t.hero.startTrial}
                         </a>
-                        <a href="https://office.sesifoto.my/login" className="relative group w-[220px] sm:w-auto px-6 sm:px-10 py-3 sm:py-4 bg-white dark:bg-studio-card text-slate-700 dark:text-white rounded-full font-bold text-base sm:text-lg hover:bg-slate-50 dark:hover:bg-studio-base transition-all border border-slate-200 dark:border-studio-border shadow-sm hover:scale-105 active:scale-95 text-center flex items-center justify-center">
-                            <span className="relative z-10">{t.hero.viewShowreel}</span>
+                        <a
+                            href="https://office.sesifoto.my/login"
+                            className="w-[220px] sm:w-auto px-7 py-3.5 bg-white dark:bg-[#18181B] text-slate-800 dark:text-white rounded-full font-semibold text-base hover:bg-slate-50 dark:hover:bg-[#222226] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 border border-slate-200 dark:border-white/15 text-center flex items-center justify-center"
+                        >
+                            <span>{t.hero.viewShowreel}</span>
                         </a>
                     </div>
                 </div>
 
                 {/* TRUSTED BY MARQUEE - Full Width Seamless Scroll */}
                 <div className="relative w-screen max-w-none ml-[calc(50%-50vw)] mr-[calc(50%-50vw)] mb-6">
-                    <div className="relative z-[60] w-full pt-0 pb-8 overflow-x-clip overflow-y-visible [overscroll-behavior-x:none]">
+                    <div className="relative z-[60] w-full pt-0 pb-8 overflow-x-clip overflow-y-visible">
                         {/* Scrolling Content - Multiple Copies for Full Coverage */}
-                        <div className={`flex w-max items-center text-center gap-6 select-none will-change-transform ${disableHeavyMotion ? '' : 'hero-marquee-scroll hover:[animation-play-state:paused]'} ${disableHeavyMotion ? '[touch-action:auto]' : '[touch-action:none]'}`}>
+                        <div className={`flex w-max items-center text-center gap-6 select-none will-change-transform touch-pan-y ${disableHeavyMotion ? '' : 'hero-marquee-scroll hover:[animation-play-state:paused]'}`}>
                             {/* 2 copies for continuous scrolling coverage */}
                             {[...Array(disableHeavyMotion ? 1 : 2)].map((_, groupIndex) => (
                                 <div key={groupIndex} className="flex items-center gap-6 flex-shrink-0">
@@ -192,61 +169,17 @@ const Hero: React.FC = () => {
 
 
                 {/* DYNAMIC THEME-AWARE INTERFACE */}
-                <div className={`w-full max-w-6xl relative [perspective:2000px] ${getDelayClass(400)}`}>
-                    <div className="relative [transform:rotateX(12deg)] hover:[transform:rotateX(0deg)] transition-transform duration-1000 ease-out [transform-style:preserve-3d] group">
+                <div className={`w-full max-w-6xl relative ${getDelayClass(400)}`}>
+                    {/* Mockup Container */}
+                    <div className={`rounded-2xl shadow-2xl overflow-hidden ring-1 relative z-10 flex text-left font-sans antialiased w-full md:h-[680px] transition-colors duration-500 ${theme === 'dark' ? 'bg-[#050505] ring-white/10' : 'bg-white ring-black/5'}`}>
+                        {/* SIDEBAR */}
+                        <Sidebar theme={theme} />
 
-
-                        {/* DARK MODE: Orange Glowing Blobs - Behind Mockup */}
-                        <div className="hidden dark:block absolute top-[20%] -left-[10%] w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-orange-600/30 rounded-full blur-[100px] -z-20 pointer-events-none mix-blend-screen"></div>
-                        <div className="hidden dark:block absolute bottom-[10%] -right-[10%] w-[300px] md:w-[450px] h-[300px] md:h-[450px] bg-[#FF7D48]/20 rounded-full blur-[100px] -z-20 pointer-events-none mix-blend-screen"></div>
-
-                        {/* LIGHT MODE ONLY: Subtle Orange Accents */}
-                        <div className="block dark:hidden absolute -left-[15%] top-[10%] w-[500px] h-[500px] bg-orange-200/30 rounded-full blur-[100px] -z-20 pointer-events-none"></div>
-                        <div className="block dark:hidden absolute -right-[15%] bottom-[10%] w-[400px] h-[400px] bg-amber-100/40 rounded-full blur-[80px] -z-20 pointer-events-none"></div>
-
-                        {/* Shiny Frame Effect - Focused Orange Glow */}
-                        <div className="absolute -inset-[1px] rounded-xl bg-[radial-gradient(circle_at_top_left,rgba(255,107,44,0.4)_0%,rgba(255,107,44,0.15)_30%,transparent_60%)] dark:bg-[radial-gradient(circle_at_top_left,rgba(255,107,44,0.3)_0%,rgba(255,107,44,0.1)_30%,transparent_60%)] -z-10"></div>
-
-                        {/* Mockup Container */}
-                        <div className={`rounded-xl shadow-2xl overflow-hidden ring-1 relative z-10 flex text-left font-sans antialiased 
-                            h-[700px] md:h-[700px] 
-                            md:w-full w-[1000px] 
-                            origin-top-left md:origin-top 
-                            scale-[0.55] sm:scale-75 md:scale-100 
-                            transition-colors duration-500 
-                            md:ml-[50%] md:-translate-x-1/2
-                            ${theme === 'dark' ? 'bg-[#050505] ring-white/10' : 'bg-white ring-black/5'}`}
-                        >
-
-                            {/* SIDEBAR */}
-                            <Sidebar theme={theme} />
-
-                            {/* MAIN CONTENT AREA */}
-                            <div className={`flex-1 flex flex-col min-w-0 transition-colors duration-500 ${theme === 'dark' ? 'bg-[#0A0A0A]' : 'bg-[#FAFAFA]'}`}>
-                                <DashboardView theme={theme} />
-                            </div>
-
-
-                        </div>
-
-                        {/* Wrapper Correction for Mobile - Negative Margin to pull up following content because scale leaves space */}
-                        <div className="md:hidden -mt-[320px] sm:-mt-[150px] mb-20"></div>
-
-                        {/* Illustrative messages based on the booking flow */}
-                        <div className="absolute -right-4 top-24 z-30 hidden w-60 rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-xl dark:border-white/10 dark:bg-zinc-800 md:block">
-                            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400"><CalendarIcon size={15} className="text-studio-primary" />{language === 'bm' ? 'Tempahan baharu' : 'New booking'}</div>
-                            <p className="mt-3 text-sm font-semibold text-slate-900 dark:text-white">{language === 'bm' ? 'Sesi keluarga' : 'Family session'}</p>
-                            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{language === 'bm' ? 'Sabtu · 10:00 pagi' : 'Saturday · 10:00 AM'}</p>
-                            <div className="mt-3 flex items-center gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600 dark:border-white/10 dark:text-slate-300"><CheckCircle2 size={15} className="text-green-600 dark:text-green-400" />{language === 'bm' ? 'Slot disahkan selepas bayaran' : 'Slot confirmed after payment'}</div>
-                        </div>
-                        <div className="absolute -left-4 bottom-28 z-30 hidden w-64 rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-xl dark:border-white/10 dark:bg-zinc-800 md:block">
-                            <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300"><MessageSquare size={15} className="text-green-600 dark:text-green-400" />WhatsApp</div>
-                            <div className="mt-3 rounded-xl rounded-tl-sm bg-green-50 p-3 text-xs leading-relaxed text-slate-700 dark:bg-green-900/20 dark:text-slate-200">{language === 'bm' ? 'Hai! Tempahan anda dah disahkan. Jumpa nanti 😊' : 'Hi! Your booking is confirmed. See you soon 😊'}</div>
+                        {/* MAIN CONTENT AREA */}
+                        <div className={`flex-1 flex flex-col min-w-0 transition-colors duration-500 ${theme === 'dark' ? 'bg-[#0A0A0A]' : 'bg-[#FAFAFA]'}`}>
+                            <DashboardView theme={theme} />
                         </div>
                     </div>
-
-                    {/* Reflection/Shadow underneath */}
-                    <div className="absolute -bottom-10 left-10 right-10 h-20 bg-black/40 blur-3xl rounded-[100%] transform scale-y-50 opacity-50"></div>
                 </div>
 
 
@@ -259,31 +192,31 @@ const Hero: React.FC = () => {
 
                 {/* Stat 1 */}
                 <div className="flex flex-col items-center justify-center px-2 sm:px-4 md:px-8">
-                    <span className="text-xl sm:text-2xl md:text-5xl font-black text-slate-900 dark:text-white mb-1 md:mb-2 tracking-tight leading-none">
+                    <span className="text-xl sm:text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-1 md:mb-2 tracking-tight leading-none tabular-nums">
                         <span className="hidden md:inline">{t.hero.stats.studios.value}</span>
                         <span className="md:hidden">{t.hero.stats.studios.mobileValue ?? t.hero.stats.studios.value}</span>
                     </span>
-                    <p className="uppercase font-bold text-slate-400 dark:text-zinc-600 text-[8px] sm:text-[10px] md:text-xs tracking-wider text-center leading-tight">
+                    <p className="uppercase font-medium text-slate-500 dark:text-zinc-400 text-[11px] sm:text-xs tracking-wider text-center leading-snug">
                         {t.hero.stats.studios.label}<br className="hidden md:block" />
-                        <span className="opacity-70 block md:inline">{t.hero.stats.studios.subLabel}</span>
+                        <span className="text-slate-400 dark:text-zinc-500 block md:inline"> {t.hero.stats.studios.subLabel}</span>
                     </p>
                 </div>
 
                 {/* Stat 2 */}
                 <div className="flex flex-col items-center justify-center px-2 sm:px-4 md:px-8">
-                    <span className="text-xl sm:text-2xl md:text-5xl font-black text-slate-900 dark:text-white mb-1 md:mb-2 tracking-tight leading-none whitespace-nowrap">
+                    <span className="text-xl sm:text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-1 md:mb-2 tracking-tight leading-none whitespace-nowrap tabular-nums">
                         {t.hero.stats.sales.value}
                     </span>
-                    <p className="uppercase font-bold text-slate-400 dark:text-zinc-600 text-[8px] sm:text-[10px] md:text-xs tracking-wider leading-tight text-center">
+                    <p className="uppercase font-medium text-slate-500 dark:text-zinc-400 text-[11px] sm:text-xs tracking-wider leading-snug text-center">
                         {t.hero.stats.sales.label}<br className="hidden md:block" />
-                        <span className="opacity-70 block md:inline">{t.hero.stats.sales.subLabel}</span>
+                        <span className="text-slate-400 dark:text-zinc-500 block md:inline"> {t.hero.stats.sales.subLabel}</span>
                     </p>
                 </div>
 
                 {/* Stat 3 */}
                 <div className="flex flex-col items-center justify-center px-2 sm:px-4 md:px-8">
-                    <span className="text-xl sm:text-2xl md:text-5xl font-black text-slate-900 dark:text-white mb-1 md:mb-2 tracking-tight leading-none">{t.hero.stats.origin.value}</span>
-                    <p className="uppercase font-bold text-slate-400 dark:text-zinc-600 text-[8px] sm:text-[10px] md:text-xs tracking-wider text-center leading-tight">
+                    <span className="text-xl sm:text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-1 md:mb-2 tracking-tight leading-none tabular-nums">{t.hero.stats.origin.value}</span>
+                    <p className="uppercase font-medium text-slate-500 dark:text-zinc-400 text-[11px] sm:text-xs tracking-wider text-center leading-snug">
                         {t.hero.stats.origin.label}
                     </p>
                 </div>
@@ -303,7 +236,7 @@ const Sidebar = ({ theme }: { theme: string }) => {
     const isDark = theme === 'dark';
 
     return (
-        <div className={`w-64 border-r flex flex-col shrink-0 transition-colors duration-500 ${isDark ? 'border-white/5 bg-black' : 'border-slate-200 bg-white'}`}>
+        <div className={`hidden md:flex w-64 border-r flex-col shrink-0 transition-colors duration-500 ${isDark ? 'border-white/5 bg-black' : 'border-slate-200 bg-white'}`}>
             {/* Brand */}
             {/* <div className="h-16 flex items-center px-6">
                 <span className={`font-black text-xl tracking-wide ${isDark ? 'text-white' : 'text-slate-900'}`}>SESIFOTO.MY</span>
@@ -352,7 +285,7 @@ const Sidebar = ({ theme }: { theme: string }) => {
                         <div className="w-1.5 h-1.5 rounded-full bg-green-500"></div>
                     </div>
                     <div className="flex justify-between items-center mb-4">
-                        <span className="bg-[#FFB800] text-black text-[10px] font-bold px-2 py-0.5 rounded-full">Prime</span>
+                        <span className="bg-studio-primary/15 text-orange-300 border border-studio-primary/30 text-[10px] font-semibold px-2 py-0.5 rounded-full">Studio Plan</span>
                         <ChevronRight size={12} className={isDark ? 'text-zinc-600' : 'text-slate-400'} />
                     </div>
                     <div className={`flex items-center gap-3 pt-3 border-t ${isDark ? 'border-white/5' : 'border-slate-200'}`}>
@@ -412,12 +345,12 @@ const DashboardView = ({ theme }: { theme: string }) => {
     return (
         <div className={`flex flex-col h-full overflow-hidden font-sans ${isDark ? 'bg-black text-white' : 'bg-white text-slate-900'}`}>
             {/* Header */}
-            <div className={`p-6 md:p-8 pb-0 shrink-0 flex items-start justify-between`}>
+            <div className={`p-5 md:p-8 pb-0 shrink-0 flex flex-wrap items-start justify-between gap-3`}>
                 <div>
-                    <h2 className={`text-3xl font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>Overview</h2>
-                    <p className={`text-sm ${isDark ? 'text-zinc-500' : 'text-slate-500'}`}>Welcome back, Studio Owner. Here's your daily breakdown.</p>
+                    <h2 className={`text-xl md:text-3xl font-bold mb-1 ${isDark ? 'text-white' : 'text-slate-900'}`}>Overview</h2>
+                    <p className={`text-xs md:text-sm ${isDark ? 'text-zinc-400' : 'text-slate-500'}`}>Welcome back, Studio Owner. Here's your daily breakdown.</p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="hidden sm:flex items-center gap-3">
                     <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border ${isDark ? 'bg-zinc-900 border-white/10 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`}>
                         <LayoutDashboard size={14} />
                         <span className="text-sm font-medium">Overview</span>
@@ -433,37 +366,37 @@ const DashboardView = ({ theme }: { theme: string }) => {
             </div>
 
             {/* Main Content Grid */}
-            <div className={`flex-1 p-6 md:p-8 overflow-y-auto grid grid-cols-1 lg:grid-cols-3 gap-6 custom-scrollbar`}>
+            <div className={`flex-1 p-5 md:p-8 overflow-y-auto grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 custom-scrollbar`}>
 
                 {/* Left Column: Stats & Chart */}
-                <div className="lg:col-span-2 flex flex-col gap-6">
+                <div className="lg:col-span-2 flex flex-col gap-4 md:gap-6">
                     {/* Stats Row */}
-                    <div className="grid grid-cols-2 gap-6">
+                    <div className="grid grid-cols-2 gap-3 md:gap-6">
                         {/* Box 1: Total Sales */}
-                        <div className={`p-6 rounded-2xl border ${isDark ? 'bg-[#0A0A0A] border-white/5' : 'bg-slate-50 border-slate-200'}`}>
-                            <div className="flex justify-between items-start mb-6">
-                                <p className={`text-[10px] font-bold uppercase tracking-wider ${isDark ? 'text-zinc-500' : 'text-slate-500'}`}>TOTAL SALES</p>
-                                <div className={`w-8 h-8 rounded-full flex items-center justify-center ${isDark ? 'bg-orange-900/20 text-orange-500' : 'bg-orange-100 text-orange-600'}`}>
-                                    <span className="font-sans text-sm font-bold">$</span>
+                        <div className={`p-4 md:p-6 rounded-2xl border ${isDark ? 'bg-[#0A0A0A] border-white/5' : 'bg-slate-50 border-slate-200'}`}>
+                            <div className="flex justify-between items-start mb-3 md:mb-6">
+                                <p className={`text-[10px] font-bold uppercase tracking-wider ${isDark ? 'text-zinc-400' : 'text-slate-500'}`}>TOTAL SALES</p>
+                                <div className={`w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center ${isDark ? 'bg-orange-900/20 text-orange-500' : 'bg-orange-100 text-orange-600'}`}>
+                                    <span className="font-sans text-[11px] font-bold">RM</span>
                                 </div>
                             </div>
-                            <h3 className={`text-3xl font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>RM 730.00</h3>
-                            <p className="text-xs font-semibold text-green-500 flex items-center gap-1">
-                                <TrendingUp size={12} /> +24.8% <span className={`font-normal ${isDark ? 'text-zinc-600' : 'text-slate-400'}`}>vs last period</span>
+                            <h3 className={`text-xl md:text-3xl font-bold mb-1 md:mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>RM 730.00</h3>
+                            <p className="text-[11px] md:text-xs font-semibold text-green-500 flex items-center gap-1">
+                                <TrendingUp size={12} /> +24.8% <span className={`hidden sm:inline font-normal ${isDark ? 'text-zinc-500' : 'text-slate-400'}`}>vs last period</span>
                             </p>
                         </div>
 
                         {/* Box 2: Total Bookings */}
-                        <div className={`p-6 rounded-2xl border ${isDark ? 'bg-[#0A0A0A] border-white/5' : 'bg-slate-50 border-slate-200'}`}>
-                            <div className="flex justify-between items-start mb-6">
-                                <p className={`text-[10px] font-bold uppercase tracking-wider ${isDark ? 'text-zinc-500' : 'text-slate-500'}`}>TOTAL BOOKINGS</p>
-                                <div className={`w-8 h-8 rounded-full flex items-center justify-center ${isDark ? 'bg-blue-900/20 text-blue-500' : 'bg-blue-100 text-blue-600'}`}>
+                        <div className={`p-4 md:p-6 rounded-2xl border ${isDark ? 'bg-[#0A0A0A] border-white/5' : 'bg-slate-50 border-slate-200'}`}>
+                            <div className="flex justify-between items-start mb-3 md:mb-6">
+                                <p className={`text-[10px] font-bold uppercase tracking-wider ${isDark ? 'text-zinc-400' : 'text-slate-500'}`}>TOTAL BOOKINGS</p>
+                                <div className={`w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center ${isDark ? 'bg-blue-900/20 text-blue-500' : 'bg-blue-100 text-blue-600'}`}>
                                     <CalendarIcon size={14} />
                                 </div>
                             </div>
-                            <h3 className={`text-3xl font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>3</h3>
-                            <p className="text-xs font-semibold text-green-500 flex items-center gap-1">
-                                <TrendingUp size={12} /> +12.5% <span className={`font-normal ${isDark ? 'text-zinc-600' : 'text-slate-400'}`}>vs last period</span>
+                            <h3 className={`text-xl md:text-3xl font-bold mb-1 md:mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>3</h3>
+                            <p className="text-[11px] md:text-xs font-semibold text-green-500 flex items-center gap-1">
+                                <TrendingUp size={12} /> +12.5% <span className={`hidden sm:inline font-normal ${isDark ? 'text-zinc-500' : 'text-slate-400'}`}>vs last period</span>
                             </p>
                         </div>
                     </div>
@@ -560,7 +493,7 @@ const DashboardView = ({ theme }: { theme: string }) => {
                             <div className={`w-full h-1.5 rounded-full overflow-hidden ${isDark ? 'bg-zinc-800' : 'bg-slate-200'}`}>
                                 <div className="h-full bg-[#f97316] w-[33%] rounded-full"></div>
                             </div>
-                            <p className={`text-[10px] text-right mt-1 ${isDark ? 'text-zinc-600' : 'text-slate-400'}`}>1 bookings</p>
+                            <p className={`text-[10px] text-right mt-1 ${isDark ? 'text-zinc-600' : 'text-slate-400'}`}>1 booking</p>
                         </div>
                     </div>
 

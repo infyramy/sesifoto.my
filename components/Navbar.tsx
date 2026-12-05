@@ -4,8 +4,6 @@ import {
   Menu,
   X,
   Globe,
-  Moon,
-  Sun,
   MessageCircle,
   ExternalLink,
   ChevronRight
@@ -22,17 +20,29 @@ const Navbar: React.FC = () => {
   const [isSupportPromptOpen, setIsSupportPromptOpen] = useState(false);
   const [isLogoLoadFailed, setIsLogoLoadFailed] = useState(false);
   const location = useLocation();
-  const isLandingPage = location.pathname === '/';
-  const landingBasePath = '/';
+  const isClassicLanding = location.pathname === '/classic' || location.pathname === '/original';
+  const isLandingPage = isClassicLanding;
+  const landingBasePath = isClassicLanding ? location.pathname : '/';
   const landingSectionKeys = new Set(['features', 'pricing', 'faq']);
   const landingSectionLinks = NAV_LINKS.filter((link) => landingSectionKeys.has(link.key));
   const primaryNavLinks = NAV_LINKS.filter((link) => !landingSectionKeys.has(link.key) && link.key !== 'directory' && link.key !== 'news');
   const supportLink = NAV_LINKS.find((link) => link.key === 'support');
   const supportHref = supportLink?.href || 'https://wa.link/rxj90f';
-  const getLandingHref = (href: string) => `${landingBasePath}${href.slice(1)}`;
+  const getLandingHref = (href: string) => {
+    const rawHash = href.startsWith('/#') ? href.slice(2) : href.replace(/^#/, '');
+    if (isClassicLanding) {
+      return `${landingBasePath}#${rawHash}`;
+    }
+    const homeHashMap: Record<string, string> = {
+      features: 'v2-features',
+      pricing: 'v2-pricing',
+      faq: 'v2-faq',
+    };
+    return `/#${homeHashMap[rawHash] ?? rawHash}`;
+  };
 
   const { language, setLanguage, t } = useLanguage();
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
   const { startHomeToNewsTransition } = useRouteTransition();
 
   const supportPromptCopy = language === 'bm'
@@ -176,7 +186,7 @@ const Navbar: React.FC = () => {
           <div className="flex items-center justify-between h-12">
 
             {/* Logo */}
-            <Link to={landingBasePath} className="flex items-center gap-2.5 shrink-0 group">
+            <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
               <div className="h-8 flex items-center justify-center">
                 {isLogoLoadFailed ? (
                   <Globe className="w-7 h-7 text-studio-primary" aria-hidden="true" />
@@ -229,15 +239,6 @@ const Navbar: React.FC = () => {
 
             {/* Actions */}
             <div className="flex items-center gap-2 sm:gap-3">
-
-              {/* Theme Toggle - Hidden */}
-              <button
-                onClick={toggleTheme}
-                className="p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors hidden"
-              >
-                {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-              </button>
-
               {/* Language Toggle */}
               <button
                 onClick={toggleLanguage}

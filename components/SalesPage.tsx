@@ -1,9 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import StudioBackground from './StudioBackground';
+import { useSeoMeta } from '../utils/seo';
 import { CheckCircle2, XCircle, Play, Calendar, CreditCard, MessageCircle, Clock, Gift, ShieldCheck, MessageSquare, TrendingUp, AlertTriangle } from 'lucide-react';
 
 const SalesPage: React.FC = () => {
     const [timeLeft, setTimeLeft] = useState({ minutes: 14, seconds: 59 });
+
+    useSeoMeta({
+        title: 'Sesifoto — Promosi Khas Studio Fotografi',
+        description: 'Tawaran khas pengurusan tempahan studio fotografi Sesifoto.',
+        canonicalPath: '/',
+        robots: 'noindex, nofollow',
+        language: 'bm',
+    });
 
     // Fake countdown timer for urgency
     useEffect(() => {

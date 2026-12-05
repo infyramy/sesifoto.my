@@ -6,6 +6,7 @@ export interface Studio {
     address?: string;
     bookingPageLink: string;
     phone?: string;
+    bookingOpen?: boolean;
 }
 
 export const STUDIOS_DATA: Studio[] = [

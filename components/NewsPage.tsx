@@ -7,11 +7,45 @@ import Reveal from './ui/Reveal';
 import { VISIBLE_NEWS_DATA } from '../data/news';
 
 import { useLanguage } from '../contexts/LanguageContext';
+import { useSeoMeta } from '../utils/seo';
 import { Filter as FilterIcon } from 'lucide-react';
 
 const NewsPage: React.FC = () => {
   const [filter, setFilter] = useState<'all' | 'announcement' | 'feature' | 'article'>('all');
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+
+  useSeoMeta({
+    title:
+      language === 'bm'
+        ? 'Berita & Kemas Kini Studio | Sesifoto'
+        : 'News & Product Updates | Sesifoto',
+    description:
+      language === 'bm'
+        ? 'Ikuti pengumuman produk, panduan musim puncak dan kemas kini platform tempahan studio Sesifoto.'
+        : 'Read product announcements, seasonal studio operations guides, and updates from Sesifoto.',
+    canonicalPath: '/news',
+    language,
+    jsonLd: [
+      {
+        '@type': 'Blog',
+        name: language === 'bm' ? 'Berita Sesifoto' : 'Sesifoto News',
+        url: 'https://sesifoto.my/news',
+        blogPost: VISIBLE_NEWS_DATA.map((item) => ({
+          '@type': 'BlogPosting',
+          headline: item.title[language],
+          url: `https://sesifoto.my/news/${item.slug}`,
+          description: item.summary[language],
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Sesifoto', item: 'https://sesifoto.my/' },
+          { '@type': 'ListItem', position: 2, name: language === 'bm' ? 'Berita' : 'News', item: 'https://sesifoto.my/news' },
+        ],
+      },
+    ],
+  });
 
   const filteredNews = filter === 'all'
     ? VISIBLE_NEWS_DATA
@@ -21,13 +55,13 @@ const NewsPage: React.FC = () => {
     <div className="min-h-screen overflow-x-hidden font-sans bg-slate-50 dark:bg-black">
       <StudioBackground />
       <div className="relative z-10 flex flex-col min-h-screen">
-        <main className="flex-grow container mx-auto px-4 py-24 md:py-32">
+        <main id="main-content" className="flex-grow container mx-auto px-4 py-24 md:py-32">
 
           {/* Header Section */}
           <div className="max-w-4xl mx-auto text-center mb-16">
             <Reveal width="100%">
-              <h1 className="text-4xl md:text-6xl font-serif font-medium text-slate-900 dark:text-white mb-6">
-                {t.news.title.split('&')[0] || "News"} & <span className="text-orange-600 dark:text-orange-500">{t.news.title.split('&')[1] || "Updates"}</span>
+              <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-slate-900 dark:text-white mb-6">
+                {t.news.title.split('&')[0] || "News"} & <span className="text-orange-400">{t.news.title.split('&')[1] || "Updates"}</span>
               </h1>
             </Reveal>
             <Reveal width="100%" delay={100}>
@@ -40,14 +74,14 @@ const NewsPage: React.FC = () => {
           {/* Filter Tabs */}
           <Reveal width="100%" delay={200}>
             <div className="flex justify-center mb-12">
-              <div className="inline-flex bg-white dark:bg-zinc-900/80 p-1.5 rounded-full border border-slate-200 dark:border-white/10 shadow-sm overflow-x-auto max-w-full">
+              <div className="inline-flex bg-white dark:bg-[#141416] p-1.5 rounded-full border border-slate-200 dark:border-white/10 overflow-x-auto max-w-full">
                 {['all', 'announcement', 'feature', 'article'].map((item) => (
                   <button
                     key={item}
                     onClick={() => setFilter(item as any)}
-                    className={`px-4 py-2 rounded-full text-sm font-bold capitalize transition-all duration-300 ${filter === item
-                      ? 'bg-orange-600 text-white shadow-md'
-                      : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5'
+                    className={`px-4 py-2 rounded-full text-sm font-semibold capitalize transition-colors duration-300 ${filter === item
+                      ? 'bg-[#C2410C] text-white'
+                      : 'text-slate-500 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-white/5'
                       }`}
                   >
                     {t.news.categories[item as keyof typeof t.news.categories]}

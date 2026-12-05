@@ -55,7 +55,7 @@ export const translations = {
       badge: 'Trusted by photography studios',
       titleLine1: 'Simplify Booking Management',
       titleLine2: 'For Your Photo Studio.',
-      subtitle: 'Manage bookings, payments, and customers in one system—customers book and pay themselves, you simply monitor the dashboard.',
+      subtitle: 'Manage bookings, payments, and customers in one system. Clients book and pay online while you track everything from the dashboard.',
       startTrial: 'Start Using',
       viewShowreel: 'Login →',
       noCard: 'No credit card',
@@ -91,35 +91,30 @@ export const translations = {
       list: [
         {
           title: "24/7 Booking Site",
-          description: "Your studio runs non-stop. Accept bookings and deposits automatically even when you're closed. Customers choose their own slots and pay instantly—no need to wait for an admin to reply.",
-          image: "https://placehold.co/800x500/e2e8f0/1e293b?text=Booking+Site+UI&font=roboto",
-          checkpoints: ["Real-Time Slot Updates", "Online Payment Integration", "Professional Booking Website"],
+          description: "Your studio stays open online. Accept bookings, multi-theme packages, and deposit or full payments automatically even when you are closed.",
+          checkpoints: ["Live Slot Updates", "Deposit or Full Payment Options", "Custom Studio Booking Page"],
           demoLabel: "View Live Demo",
-          demoLink: "https://studio-demo2.sesifoto.my"
+          demoLink: "https://studio-demo.sesifoto.my"
         },
         {
           title: "Manage Bookings In One View",
-          description: "Monitor bookings via list or calendar. Check or update details quickly without the headache.",
-          image: "https://placehold.co/800x500/e2e8f0/1e293b?text=Dashboard+UI&font=roboto",
-          checkpoints: ["View Customer Booking Details", "Full Access to Customer Data", "Manage Status & Add-ons Easily"]
+          description: "Monitor bookings via list or calendar, verify arrivals with QR check-in, and update session details quickly without messy spreadsheets.",
+          checkpoints: ["Instant QR Check-in Verification", "Full Customer & Session History", "Manage Status & Add-ons Easily"]
         },
         {
-          title: "WhatsApp Notifications to Customers",
-          description: "Official receipts and session reminders (24 hours prior) sent directly to customer's WhatsApp. Avoid 'no-shows' and look more professional.",
-          image: "https://placehold.co/800x500/e2e8f0/1e293b?text=WhatsApp+Automation&font=roboto",
-          checkpoints: ["Auto-Send Details to WhatsApp", "1-Day Prior Session Reminder", "Direct Sync to Google Calendar"]
+          title: "Automated Notifications & Reminders",
+          description: "Official email receipts with QR check-in passes and WhatsApp reminders (24 hours prior) keep clients on time and reduce missed sessions.",
+          checkpoints: ["Email Receipt & Check-in QR Pass", "1-Day Prior WhatsApp Reminder", "Direct Sync to Google Calendar"]
         },
         {
           title: "Schedule & Price Control",
-          description: "Set blackout dates, break times (like Buka Puasa), or 'Peak Season' prices easily. The system follows your settings automatically.",
-          image: "https://placehold.co/800x500/e2e8f0/1e293b?text=Scheduling+Settings&font=roboto",
-          checkpoints: ["Specific Non-Operating Day Settings", "Special Pricing Settings (Discount/Peak)", "Dynamic Operating Schedule Settings", "Specific Break Time Settings"]
+          description: "Set blackout dates, break times (like Buka Puasa), or peak season rates easily. Availability and pricing update automatically across your booking page.",
+          checkpoints: ["Specific Non-Operating Day Settings", "Special Pricing Rules (Discount or Peak)", "Dynamic Operating Schedule Settings", "Specific Break Time Settings"]
         },
         {
           title: "Analyze Your Studio Performance",
-          description: "Make business decisions based on data, not guesswork. Track sales graphs and booking volume by month or week. Know your actual performance to grow your business.",
-          image: "https://placehold.co/800x500/e2e8f0/1e293b?text=Reporting+Dashboard&font=roboto",
-          checkpoints: ["Sales Reports by Period", "Quick Filter (7/30 Days)", "Easy-to-Understand Trend Graphs"]
+          description: "Make business decisions based on live data, not guesswork. Track sales graphs and booking volume by month or week to see what performs best.",
+          checkpoints: ["Sales Reports by Period", "Quick Filter (7 / 30 Days)", "Clear Revenue & Theme Trends"]
         }
       ],
       bentoGrid: {
@@ -151,9 +146,9 @@ export const translations = {
           title: "For Customers",
           description: "A fast, easy, and transparent booking experience without waiting for WhatsApp replies.",
           points: [
-            { title: "Book & Pay Instantly", desc: "Select a slot, pay deposit via FPX/Card, and get an instant receipt." },
-            { title: "Real-time Availability", desc: "Check latest slot availability on the calendar without asking." },
-            { title: "Automatic Receipt", desc: "Receive booking details and session reminders directly via WhatsApp." }
+            { title: "Book & Pay Instantly", desc: "Select a slot, pay deposit or full amount via FPX/Card, and confirm immediately." },
+            { title: "Live Slot Availability", desc: "Check remaining slots on the calendar without waiting for manual replies." },
+            { title: "Digital Receipt & QR Pass", desc: "Receive an instant email receipt with a QR code for fast check-in at the studio." }
           ],
           badge: "Advantage",
           mockup: {
@@ -317,7 +312,7 @@ export const translations = {
           answer: "Create an account, add your studio details and packages, then connect a verified <strong>CHIP</strong> account. Once setup is complete, share your booking link and customers can start booking."
         },
         {
-          question: "Can customers book and pay without WhatsApp back-and-forth?",
+          question: "Can customers book and pay without waiting for WhatsApp replies?",
           answer: "<strong>Yes.</strong> Customers choose a slot, fill in their details, and pay online. After payment is confirmed, SesiFoto locks the slot automatically."
         },
         {
@@ -344,7 +339,7 @@ export const translations = {
     },
     footer: {
       ctaBanner: {
-        badge: 'Unlock Full Automation',
+        badge: 'Built for photo studios',
         titleLine1: 'Run your studio in one place.',
         titleLine2: 'Bookings, payments, and schedules stay clear from start to finish.',
         primaryCta: 'Register or Login'
@@ -427,7 +422,7 @@ export const translations = {
       badge: 'Dipercayai studio fotografi',
       titleLine1: 'Mudahkan Urusan Tempahan',
       titleLine2: 'Studio Foto Anda.',
-      subtitle: 'Urus tempahan, bayaran dan pelanggan dalam satu sistem — pelanggan tempah dan bayar sendiri, anda cuma pantau dashboard.',
+      subtitle: 'Urus tempahan, bayaran dan pelanggan dalam satu sistem. Pelanggan tempah dan bayar sendiri, anda cuma pantau di dashboard.',
       startTrial: 'Daftar Sekarang',
       viewShowreel: 'Log Masuk →',
       noCard: 'Tiada kad kredit',
@@ -463,35 +458,30 @@ export const translations = {
       list: [
         {
           title: "Laman Tempahan 24/7",
-          description: "Studio anda beroperasi tanpa henti. Terima tempahan dan bayaran deposit secara automatik walaupun studio tutup. Pelanggan boleh pilih slot sendiri dan terus bayar tanpa perlu tunggu admin *reply* mesej.",
-          image: "https://placehold.co/800x500/e2e8f0/1e293b?text=Booking+Site+UI&font=roboto",
-          checkpoints: ["Kemas kini Slot *Real-Time*", "Integrasi Bayaran *Online*", "*Website* Tempahan Profesional"],
+          description: "Studio anda kekal beroperasi secara online. Terima tempahan, pakej gabungan tema, serta bayaran deposit atau penuh secara automatik tanpa perlu tunggu admin membalas mesej.",
+          checkpoints: ["Kemas kini Slot Secara Langsung", "Pilihan Bayaran Deposit atau Penuh", "Laman Tempahan Jenama Studio Sendiri"],
           demoLabel: "Lihat Demo Live",
-          demoLink: "https://studio-demo2.sesifoto.my"
+          demoLink: "https://studio-demo.sesifoto.my"
         },
         {
           title: "Urus Tempahan Dalam Satu Paparan",
-          description: "Pantau tempahan dalam bentuk senarai atau kalendar. Semak atau kemaskini booking details dengan pantas tanpa pening kepala.",
-          image: "https://placehold.co/800x500/e2e8f0/1e293b?text=Dashboard+UI&font=roboto",
-          checkpoints: ["Lihat Booking Details Pelanggan", "Akses Penuh Data Pelanggan", "Urus Status & *Add-on* Mudah"]
+          description: "Pantau tempahan dalam bentuk senarai atau kalendar, sahkan ketibaan dengan imbasan QR check-in, dan kemaskini maklumat sesi dengan pantas.",
+          checkpoints: ["Pengesahan QR Check-in Pantas", "Rekod Penuh Pelanggan & Sesi", "Urus Status & *Add-on* Mudah"]
         },
         {
-          title: "Notifikasi WhatsApp ke Pelanggan",
-          description: "Resit rasmi dan peringatan sesi (24 jam sebelum) dihantar terus ke WhatsApp pelanggan. Elak kes 'no-show' dan nampak lebih profesional di mata pelanggan.",
-          image: "https://placehold.co/800x500/e2e8f0/1e293b?text=WhatsApp+Automation&font=roboto",
-          checkpoints: ["Auto-Hantar Butiran ke WhatsApp", "Peringatan Sesi 1 Hari Sebelum", "*Sync* Terus ke Google Calendar"]
+          title: "Notifikasi & Peringatan Automatik",
+          description: "Resit rasmi bersama pas QR check-in dihantar melalui e-mel dan peringatan sesi (24 jam sebelum) melalui WhatsApp untuk bantu kurangkan kes pelanggan terlepas sesi.",
+          checkpoints: ["Resit E-mel & Pas QR Check-in", "Peringatan WhatsApp 1 Hari Sebelum", "*Sync* Terus ke Google Calendar"]
         },
         {
           title: "Kawalan Jadual & Harga",
-          description: "Tetapkan tarikh tutup (Blackout), waktu rehat khas (seperti Buka Puasa), atau harga 'Peak Season' dengan mudah. Sistem akan ikut tetapan anda secara automatik.",
-          image: "https://placehold.co/800x500/e2e8f0/1e293b?text=Scheduling+Settings&font=roboto",
+          description: "Tetapkan tarikh tutup (Blackout), waktu rehat khas (seperti Buka Puasa), atau kadar harga musim puncak dengan mudah. Sistem mengikut tetapan anda secara automatik.",
           checkpoints: ["Tetapan Hari Tak Beroperasi Spesifik", "Tetapan Harga Khas (Diskaun/Puncak)", "Tetapan Jadual Waktu Operasi Dinamik", "Tetapan Masa Rehat Spesifik"]
         },
         {
           title: "Analisa Prestasi Studio Anda",
-          description: "Buat keputusan bisnes berdasarkan data, bukan agak-agak. Pantau graf jualan dan jumlah tempahan mengikut bulan atau minggu. Tahu prestasi sebenar untuk kembangkan lagi bisnes anda.",
-          image: "https://placehold.co/800x500/e2e8f0/1e293b?text=Reporting+Dashboard&font=roboto",
-          checkpoints: ["Laporan Jualan Ikut Tempoh", "Filter Pantas (7/30 Hari)", "Graf <i>Trend</i> Mudah Faham"]
+          description: "Buat keputusan bisnes berdasarkan data sebenar. Pantau graf jualan dan jumlah tempahan mengikut minggu atau bulan untuk tahu prestasi sebenar studio anda.",
+          checkpoints: ["Laporan Jualan Ikut Tempoh", "Tapisan Pantas (7 / 30 Hari)", "Graf Prestasi & Tema Popular"]
         }
       ],
       bentoGrid: {
@@ -523,9 +513,9 @@ export const translations = {
           title: "Untuk Pelanggan",
           description: "Pengalaman tempahan yang pantas, mudah, dan telus tanpa perlu menunggu balasan WhatsApp.",
           points: [
-            { title: "Tempah & Bayar Terus", desc: "Pilih slot, bayar deposit via FPX/Card, dan dapat resit serta-merta." },
-            { title: "Real-time Availability", desc: "Lihat kekosongan slot terkini di kalendar tanpa perlu bertanya." },
-            { title: "Resit Automatik", desc: "Terima butiran tempahan dan peringatan sesi terus ke WhatsApp." }
+            { title: "Tempah & Bayar Terus", desc: "Pilih slot, bayar deposit atau bayaran penuh melalui FPX/Kad, dan sahkan serta-merta." },
+            { title: "Kekosongan Slot Semasa", desc: "Lihat baki slot terkini terus di kalendar tanpa perlu tunggu admin membalas mesej." },
+            { title: "Resit Digital & Pas QR", desc: "Terima resit e-mel lengkap bersama kod QR untuk pengesahan pantas di kaunter studio." }
           ],
           badge: "Kelebihan",
           mockup: {
@@ -717,7 +707,7 @@ export const translations = {
     },
     footer: {
       ctaBanner: {
-        badge: 'Urus Studio Tanpa Stress',
+        badge: 'Dibina untuk studio fotografi',
         titleLine1: 'Urus studio dalam satu tempat.',
         titleLine2: 'Tempahan, bayaran, dan jadual bergerak lebih lancar.',
         primaryCta: 'Daftar atau Login'

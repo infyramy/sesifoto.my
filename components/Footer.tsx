@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Sparkles, MessageCircle, Calendar, CreditCard, CheckCircle2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
 
@@ -17,59 +17,30 @@ const Footer: React.FC<FooterProps> = ({ hideCtaBanner = false }) => {
       {/* PRE-FOOTER CTA CARD */}
       {!hideCtaBanner && (
         <div className="relative z-10 mb-12 px-4 sm:mb-14 sm:px-6 md:mb-20">
-          <div className="max-w-7xl mx-auto">
-            <div className="relative overflow-hidden rounded-[24px] border border-slate-200/80 bg-white shadow-xl dark:border-white/10 dark:bg-[#111111] dark:shadow-[0_30px_90px_-55px_rgba(255,107,44,0.55)] sm:rounded-[32px]">
-              {/* Graphic Element Background Composition inside Card */}
-              <div className="absolute inset-0 overflow-hidden pointer-events-none flex justify-center items-center">
-                {/* Grid overlay for texture */}
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-50 dark:opacity-30" />
+          <div className="mx-auto max-w-5xl">
+            <div className="rounded-[1.75rem] border border-slate-200/80 bg-white px-6 py-12 text-center shadow-sm dark:border-white/10 dark:bg-[#141416] sm:px-10 sm:py-16">
+              <p className="text-xs font-medium tracking-wide text-orange-400/90">
+                {t.footer.ctaBanner.badge}
+              </p>
 
-                {/* Floating UI Elements (Graphics) - Removed inner shadows as requested */}
-                <div className="absolute top-[15%] left-[8%] hidden h-14 w-14 -rotate-6 animate-float items-center justify-center rounded-2xl border border-slate-100 bg-white text-green-500 opacity-70 [animation-delay:-1s] dark:border-white/10 dark:bg-zinc-800 sm:flex md:left-[15%] md:h-16 md:w-16 md:opacity-100">
-                    <MessageCircle className="w-6 h-6 md:w-7 md:h-7" />
-                </div>
-                <div className="absolute bottom-[18%] left-[12%] hidden h-12 w-12 rotate-12 animate-float-slow items-center justify-center rounded-2xl border border-slate-100 bg-white text-orange-500 opacity-60 [animation-delay:-2s] dark:border-white/10 dark:bg-zinc-800 sm:flex md:left-[22%] md:h-14 md:w-14 md:opacity-100">
-                    <Calendar className="w-5 h-5 md:w-6 md:h-6" />
-                </div>
-                <div className="absolute top-[24%] right-[8%] hidden h-14 w-14 rotate-6 animate-float items-center justify-center rounded-2xl border border-slate-100 bg-white text-blue-500 opacity-70 [animation-delay:-0.5s] dark:border-white/10 dark:bg-zinc-800 sm:flex md:right-[15%] md:h-20 md:w-20 md:opacity-100">
-                    <CreditCard className="w-7 h-7 md:w-9 md:h-9" />
-                </div>
-                <div className="absolute bottom-[22%] right-[12%] hidden h-10 w-10 -rotate-12 animate-bounce-slow items-center justify-center rounded-full border border-slate-100 bg-white text-emerald-500 opacity-60 [animation-delay:-1.5s] dark:border-white/10 dark:bg-zinc-800 sm:flex md:right-[20%] md:h-12 md:w-12 md:opacity-100">
-                    <CheckCircle2 className="w-4 h-4 md:w-5 md:h-5" />
-                </div>
-              </div>
+              <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-semibold leading-tight tracking-tight text-slate-950 dark:text-white sm:text-4xl md:text-5xl">
+                {t.footer.ctaBanner.titleLine1}
+              </h2>
 
-              <div className="relative flex flex-col items-center px-5 py-12 text-center sm:px-6 sm:py-16 md:py-24">
-                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-studio-primary/20 bg-studio-primary/10 px-3 py-1 text-studio-primary dark:border-studio-primary/25 dark:bg-studio-primary/10 sm:mb-6 sm:px-4 sm:py-1.5">
-                  <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
-                  <span className="text-[0.75rem] font-bold uppercase tracking-[0.15em]">
-                    {t.footer.ctaBanner.badge}
-                  </span>
-                </div>
+              <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-400 md:text-lg">
+                {t.footer.ctaBanner.titleLine2}
+              </p>
 
-                <h2 className="mb-5 max-w-3xl text-3xl font-semibold leading-[1.15] tracking-tight text-slate-950 dark:text-white sm:mb-6 sm:text-4xl md:text-5xl lg:text-6xl">
-                  {t.footer.ctaBanner.titleLine1}
-                </h2>
-
-                <p className="mb-8 max-w-2xl text-base font-medium leading-relaxed text-slate-600 dark:text-slate-400 sm:mb-10 sm:text-lg md:text-xl">
-                  {t.footer.ctaBanner.titleLine2}
-                </p>
-
-                <div className="relative z-20 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
-                  <a
-                    href="https://office.sesifoto.my"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="relative group overflow-hidden w-full rounded-xl bg-[#C2410C] px-6 py-3.5 text-center text-base font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#9A3412] active:translate-y-0 sm:w-auto sm:px-8 sm:py-4 flex items-center justify-center"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-shimmer" />
-                    <div className="relative z-10 flex items-center gap-2">
-                      <Sparkles className="w-5 h-5 fill-current opacity-70" aria-hidden="true" />
-                      {t.footer.ctaBanner.primaryCta}
-                      <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-                    </div>
-                  </a>
-                </div>
+              <div className="mt-8 flex justify-center">
+                <a
+                  href="https://office.sesifoto.my/register"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#C2410C] px-7 py-3.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-[#9A3412] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500"
+                >
+                  <span>{t.footer.ctaBanner.primaryCta}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>
@@ -101,19 +72,19 @@ const Footer: React.FC<FooterProps> = ({ hideCtaBanner = false }) => {
 
           {/* Footer Links */}
           <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 mb-6 text-sm font-medium">
-            <a href="https://office.sesifoto.my/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 transition-colors">
-              Privacy Policy
+            <a href="https://office.sesifoto.my/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors">
+              {t.footer.links.privacy}
             </a>
             <div className="hidden sm:block w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-700"></div>
-            <a href="https://office.sesifoto.my/terms-of-service" target="_blank" rel="noopener noreferrer" className="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 transition-colors">
-              Terms of Service
+            <a href="https://office.sesifoto.my/terms-of-service" target="_blank" rel="noopener noreferrer" className="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors">
+              {t.footer.links.terms}
             </a>
           </div>
 
           {/* Copyright & Builder Info */}
-          <div className="border-t border-slate-200 dark:border-white/5 pt-8 w-full flex flex-col items-center gap-3 text-sm text-slate-500 dark:text-slate-600">
-            <p>© {year} sesifoto by Infyra Ventures. Hak cipta terpelihara.</p>
-            <p className="text-xs opacity-70">SSM-202503136836</p>
+          <div className="border-t border-slate-200 dark:border-white/5 pt-8 w-full flex flex-col items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+            <p>© {year} SesiFoto by Infyra Ventures. {t.footer.rights}</p>
+            <p className="text-xs text-slate-500">SSM 202503136836</p>
           </div>
         </div>
       </div>

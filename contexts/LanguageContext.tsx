@@ -20,6 +20,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   });
   const [isChanging, setIsChanging] = useState(false);
 
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = language === 'bm' ? 'ms' : 'en';
+    }
+  }, [language]);
+
   const setLanguage = (lang: Language) => {
     if (lang === language) return;
     setIsChanging(true);

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Play, Twitter, Instagram, Facebook, MessageCircle, AtSign, Quote, MapPin } from 'lucide-react';
+import { ArrowUpRight, Play, Twitter, Instagram, Facebook, MessageCircle, AtSign, MapPin } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const SourceIcon = ({ source }: { source: string }) => {
@@ -25,6 +25,7 @@ const Testimonials: React.FC = () => {
   const offsetRef = useRef(0);
   const loopWidthRef = useRef(0);
   const clickBlockedRef = useRef(false);
+  const pausedRef = useRef(false);
   const dragRef = useRef({ active: false, lastX: 0, travel: 0, pointerId: -1 });
   const [isDragging, setIsDragging] = useState(false);
 
@@ -75,7 +76,7 @@ const Testimonials: React.FC = () => {
       const delta = Math.min(timestamp - previous, 64);
       lastFrameRef.current = timestamp;
 
-      if (!dragRef.current.active && loopWidthRef.current > 0) {
+      if (!dragRef.current.active && !pausedRef.current && loopWidthRef.current > 0) {
         setMarqueeOffset(offsetRef.current + (speed * delta) / 1000);
       }
 
@@ -201,30 +202,29 @@ const Testimonials: React.FC = () => {
         aria-label={`Open testimonial source from ${item.name}`}
         tabIndex={isDuplicate ? -1 : undefined}
         onClick={preventDraggedClick}
-        className="testimonial-source-badge testimonial-source-link relative z-40 flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 text-white shadow-[0_12px_30px_-16px_rgba(0,0,0,0.9)] backdrop-blur-md transition-colors hover:bg-black/75 focus:outline-none focus:ring-2 focus:ring-studio-primary/80 focus:ring-offset-2 focus:ring-offset-black"
+        className="group/link relative z-40 flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-black/60 px-2.5 text-white backdrop-blur-md transition-colors hover:border-white/30 hover:bg-black/80 focus:outline-none focus:ring-2 focus:ring-studio-primary/80 focus:ring-offset-2 focus:ring-offset-black"
       >
         <SourceIcon source={item.source} />
-        <ArrowUpRight className="testimonial-link-arrow h-3.5 w-3.5 text-white/90" />
+        <ArrowUpRight className="h-3.5 w-3.5 text-white/90 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
       </a>
     ) : (
-      <div className="testimonial-source-badge relative z-40 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-black/55 shadow-[0_12px_30px_-16px_rgba(0,0,0,0.9)] backdrop-blur-md">
+      <div className="relative z-40 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-black/60 backdrop-blur-md">
         <SourceIcon source={item.source} />
       </div>
     );
 
     const TestimonyText = ({ tone = 'dark' }: { tone?: 'dark' | 'light' }) => (
       <p
-        className={`max-w-[92%] font-serif text-[17px] leading-[1.36] ${tone === 'dark' ? 'text-white' : 'text-slate-900 dark:text-white'}`}
-        style={tone === 'dark' ? { textShadow: '0 3px 24px rgba(0,0,0,0.78)' } : undefined}
+        className={`max-w-[92%] text-[17px] leading-[1.4] ${tone === 'dark' ? 'text-white' : 'text-slate-900 dark:text-white'}`}
+        style={tone === 'dark' ? { textShadow: '0 2px 18px rgba(0,0,0,0.75)' } : undefined}
       >
-        <span className="font-medium">"{first} </span>
-        <span className={tone === 'dark' ? 'text-white/86' : 'text-slate-500 dark:text-slate-300'}>{rest}"</span>
+        <span className="font-semibold">"{first} </span>
+        <span className={tone === 'dark' ? 'text-white/85' : 'text-slate-500 dark:text-zinc-300'}>{rest}"</span>
       </p>
     );
 
     const ImageLogoFrame = (
-      <div className="relative flex min-h-10 items-center rounded-2xl border border-white/12 bg-black/35 px-3 py-1.5 shadow-[0_0_34px_-12px_rgba(255,107,44,0.95)] backdrop-blur-md">
-        <div className="pointer-events-none absolute -inset-4 rounded-[28px] bg-[radial-gradient(circle_at_top_left,rgba(255,107,44,0.36)_0%,rgba(255,107,44,0.13)_34%,rgba(255,107,44,0)_70%)]" />
+      <div className="relative flex min-h-10 items-center rounded-xl border border-white/15 bg-black/50 px-3 py-1.5 backdrop-blur-sm">
         <div className="relative flex h-8 items-center">{Logo}</div>
       </div>
     );
@@ -283,9 +283,9 @@ const Testimonials: React.FC = () => {
 
     const textOnlyQuote = (
       <div className="absolute inset-0 z-10 flex items-center px-5 pb-24 pt-20 text-left">
-        <p className="font-serif text-[21px] leading-[1.28] text-slate-900 dark:text-white">
-          <span className="font-medium">"{first} </span>
-          <span className="text-slate-500 dark:text-slate-300">{rest}"</span>
+        <p className="text-xl leading-snug text-slate-900 dark:text-white">
+          <span className="font-semibold">"{first} </span>
+          <span className="text-slate-500 dark:text-zinc-300">{rest}"</span>
         </p>
       </div>
     );
@@ -293,7 +293,7 @@ const Testimonials: React.FC = () => {
     return (
       <article
         key={idx}
-        className={`testimonial-card group relative h-[420px] w-[min(calc(100vw-24px),340px)] shrink-0 select-none overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md dark:border-white/5 dark:bg-zinc-900 md:w-[340px] ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+        className={`testimonial-card group relative h-[420px] w-[min(calc(100vw-24px),340px)] shrink-0 select-none overflow-hidden rounded-3xl border border-slate-200 bg-white transition-colors duration-300 hover:border-slate-300 dark:border-white/10 dark:bg-[#141416] dark:hover:border-white/20 md:w-[340px] ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
       >
         {item.type === 'video' && (
           <div className="absolute inset-0 bg-slate-900">
@@ -312,7 +312,7 @@ const Testimonials: React.FC = () => {
               <div className="flex h-8 items-center">{Logo}</div>
               {SourceBadge}
             </div>
-            <div className="absolute left-1/2 top-1/2 z-10 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-[0_0_30px_rgba(255,255,255,0.3)]">
+            <div className="absolute left-1/2 top-1/2 z-10 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-lg">
               <Play className="ml-0.5 h-5 w-5 fill-black text-black" />
             </div>
             {darkFooter}
@@ -341,7 +341,7 @@ const Testimonials: React.FC = () => {
         )}
 
         {item.type === 'text' && (
-          <div className="absolute inset-0 bg-white transition-colors hover:bg-slate-50 dark:bg-[#111111] dark:hover:bg-[#161616]">
+          <div className="absolute inset-0 bg-white transition-colors hover:bg-slate-50 dark:bg-[#141416] dark:hover:bg-[#18181B]">
             <div className="absolute left-0 right-0 top-0 z-10 flex items-start justify-between p-5">
               <div className="flex h-8 items-center">{TransparentLogo}</div>
               {SourceBadge}
@@ -360,16 +360,15 @@ const Testimonials: React.FC = () => {
       <div className={`relative z-10 mx-auto max-w-6xl transition-opacity duration-500 ${isChanging ? 'opacity-0 blur-sm' : 'opacity-100 blur-0'}`}>
         <div className="mb-10 flex flex-col items-center px-6 text-center md:mb-14">
           <div className="max-w-4xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-studio-primary/20 bg-studio-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-studio-primary shadow-sm backdrop-blur-md dark:border-studio-primary/30 dark:bg-studio-primary/20">
-              <Quote className="h-3.5 w-3.5 fill-current" />
-              <span>{t.testimonials.subtitle || 'Testimonial'}</span>
-            </div>
+            <p className="mb-3 text-xs font-medium tracking-wide text-orange-400/90">
+              {t.testimonials.subtitle || 'Testimonial'}
+            </p>
 
-            <h2 className="font-serif text-[1.55rem] font-medium leading-tight text-slate-900 dark:text-white sm:text-3xl md:text-5xl">
+            <h2 className="text-3xl font-semibold tracking-tight leading-tight text-slate-900 dark:text-white sm:text-4xl md:text-5xl">
               {t.testimonials.title}
             </h2>
             {t.testimonials.description && (
-              <p className="mx-auto mt-4 max-w-[calc(100vw-2rem)] overflow-hidden text-ellipsis whitespace-nowrap text-sm leading-6 text-slate-500 dark:text-slate-400 md:max-w-2xl md:text-base">
+              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-zinc-400 md:text-base">
                 {t.testimonials.description}
               </p>
             )}
@@ -379,8 +378,10 @@ const Testimonials: React.FC = () => {
         <div className="px-3 md:px-6">
           <div
             ref={viewportRef}
-            className={`hide-scrollbar overflow-hidden py-2 ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+            className={`hide-scrollbar overflow-hidden py-2 touch-pan-y ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
             aria-label="Customer testimonials"
+            onMouseEnter={() => { pausedRef.current = true; }}
+            onMouseLeave={() => { pausedRef.current = false; }}
             onPointerDown={startDrag}
             onPointerMove={moveDrag}
             onPointerUp={endDrag}
@@ -402,32 +403,6 @@ const Testimonials: React.FC = () => {
       <style>{`
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .testimonial-marquee-track { transform: translate3d(0, 0, 0); }
-        .testimonial-source-badge {
-          animation: testimonialSourceBadge 2.8s ease-in-out infinite;
-        }
-        .testimonial-source-link .testimonial-link-arrow {
-          animation: testimonialArrowNudge 1.55s ease-in-out infinite;
-        }
-        @keyframes testimonialSourceBadge {
-          0%, 100% {
-            transform: translateY(0) scale(1);
-            box-shadow: 0 12px 30px -16px rgba(0,0,0,0.9), 0 0 0 0 rgba(255,107,44,0);
-          }
-          50% {
-            transform: translateY(-1px) scale(1.035);
-            box-shadow: 0 16px 34px -16px rgba(0,0,0,0.9), 0 0 0 6px rgba(255,107,44,0.08);
-          }
-        }
-        @keyframes testimonialArrowNudge {
-          0%, 100% { transform: translate3d(0, 0, 0); }
-          50% { transform: translate3d(2px, -2px, 0); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .testimonial-source-badge,
-          .testimonial-source-link .testimonial-link-arrow {
-            animation: none;
-          }
-        }
       `}</style>
     </section>
   );

@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { ThemeProvider } from './contexts/ThemeContext';
@@ -61,6 +61,7 @@ const PageTransition = ({ children }: { children: React.ReactNode }) => {
 // Lazy routes
 // ---------------------------------------------------------------------------
 const LandingPage = lazy(() => import('./components/LandingPage'));
+const RedesignLandingPage = lazy(() => import('./components/redesign/RedesignLandingPage'));
 const SalesPage = lazy(() => import('./components/SalesPage'));
 const NewsPage = lazy(() => import('./components/NewsPage'));
 const NewsDetailPage = lazy(() => import('./components/NewsDetailPage'));
@@ -68,7 +69,8 @@ const DirectoryPage = lazy(() => import('./components/DirectoryPage'));
 const NotFound = lazy(() => import('./components/NotFound'));
 
 export const preloadRoute = (path: string) => {
-  if (path === '/') void import('./components/LandingPage');
+  if (path === '/') void import('./components/redesign/RedesignLandingPage');
+  else if (path === '/classic' || path === '/original') void import('./components/LandingPage');
   else if (path.startsWith('/news')) void import('./components/NewsPage');
   else if (path.startsWith('/directory')) void import('./components/DirectoryPage');
   else if (path.startsWith('/salespage')) void import('./components/SalesPage');
@@ -99,44 +101,6 @@ const ScrollToTop = () => {
   return null;
 };
 
-const hasProtectedMedia = (target: EventTarget | null) => {
-  if (!(target instanceof Element)) return false;
-
-  const mediaSelector = 'img, video, picture, canvas, source, [data-protected-media]';
-  if (target.closest(mediaSelector)) return true;
-
-  let node: Element | null = target;
-  while (node && node !== document.body) {
-    const backgroundImage = window.getComputedStyle(node).backgroundImage;
-    if (backgroundImage && backgroundImage !== 'none' && backgroundImage.includes('url(')) {
-      return true;
-    }
-    node = node.parentElement;
-  }
-
-  return false;
-};
-
-const MediaProtection = () => {
-  useEffect(() => {
-    const preventMediaAction = (event: Event) => {
-      if (hasProtectedMedia(event.target)) {
-        event.preventDefault();
-      }
-    };
-
-    document.addEventListener('contextmenu', preventMediaAction, { capture: true });
-    document.addEventListener('dragstart', preventMediaAction, { capture: true });
-
-    return () => {
-      document.removeEventListener('contextmenu', preventMediaAction, { capture: true });
-      document.removeEventListener('dragstart', preventMediaAction, { capture: true });
-    };
-  }, []);
-
-  return null;
-};
-
 const AppRoutes: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -157,13 +121,22 @@ const AppRoutes: React.FC = () => {
 
   return (
     <RouteTransitionProvider value={transitionContextValue}>
-      <MediaProtection />
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#C2410C] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:outline-none"
+      >
+        Skip to content
+      </a>
       <ScrollToTop />
-      {location.pathname !== '/salespage' && <Navbar />}
+      {!['/', '/directory', '/salespage', '/new', '/v2'].includes(location.pathname) && <Navbar />}
       <AnimatePresence mode="wait">
         {/* @ts-ignore - key is required for AnimatePresence to trigger exit animations */}
         <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<PageTransition><LandingPage /></PageTransition>} />
+          <Route path="/" element={<PageTransition><RedesignLandingPage /></PageTransition>} />
+          <Route path="/classic" element={<PageTransition><LandingPage /></PageTransition>} />
+          <Route path="/original" element={<PageTransition><LandingPage /></PageTransition>} />
+          <Route path="/new" element={<Navigate to="/" replace />} />
+          <Route path="/v2" element={<Navigate to="/" replace />} />
           <Route path="/salespage" element={<PageTransition><SalesPage /></PageTransition>} />
           <Route path="/news" element={<PageTransition><NewsPage /></PageTransition>} />
           <Route path="/news/:slug" element={<PageTransition><NewsDetailPage /></PageTransition>} />

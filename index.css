@@ -3,8 +3,12 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    font-size: 90%;
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
@@ -88,13 +92,8 @@ html {
 
 img,
 video,
-picture,
-canvas,
-svg,
-[data-protected-media] {
-  -webkit-touch-callout: none;
+picture {
   -webkit-user-drag: none;
-  user-select: none;
 }
 
 
@@ -123,6 +122,26 @@ svg,
   animation-play-state: paused;
 }
 
+@keyframes v2StudiosMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(-50% - 0.75rem), 0, 0);
+  }
+}
+
+.v2-studios-marquee {
+  animation: v2StudiosMarquee 38s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.v2-studios-marquee:hover,
+.v2-studios-marquee:focus-within {
+  animation-play-state: paused;
+}
+
 /* Route-level loading bar — shown only if lazy chunk takes > 300ms */
 @keyframes sfRouteBar {
   0%   { width: 0%; opacity: 0; }
@@ -145,7 +164,8 @@ svg,
     scroll-behavior: auto !important;
   }
 
-  .hero-marquee-scroll {
+  .hero-marquee-scroll,
+  .v2-studios-marquee {
     animation: none !important;
     transform: none !important;
   }
@@ -159,4 +179,115 @@ svg,
 #faq {
   content-visibility: auto;
   contain-intrinsic-size: auto 600px;
+}
+
+/* ---------------------------------------------------------------------------
+   Redesigned landing route (.sf-redesign) — Geist + Geist Mono tokens
+   --------------------------------------------------------------------------- */
+.sf-redesign {
+  font-family: 'Geist', sans-serif;
+  background-color: #09090B;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: #F4F4F5;
+  color-scheme: dark;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sf-redesign-bg {
+  background: linear-gradient(180deg, #050507 0%, #070709 65%, #09090B 100%);
+}
+
+.sf-redesign-footer-bg {
+  background: linear-gradient(180deg, #09090B 0%, #050507 100%);
+}
+
+.sf-redesign * {
+  font-style: normal;
+}
+
+.sf-redesign .font-mono-v2 {
+  font-family: 'Geist Mono', monospace;
+}
+
+@layer components {
+  .heading-1 {
+    @apply text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight;
+  }
+  .heading-2 {
+    @apply text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight;
+  }
+  .heading-3 {
+    @apply text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight;
+  }
+  .heading-4 {
+    @apply text-2xl sm:text-3xl font-semibold tracking-tight;
+  }
+  .heading-5 {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+  .heading-6 {
+    @apply text-xl font-semibold tracking-tight;
+  }
+  .title-1 {
+    @apply text-xl font-medium;
+  }
+  .title-2 {
+    @apply text-lg font-medium;
+  }
+  .title-3 {
+    @apply text-base font-medium;
+  }
+  .title-4 {
+    @apply text-sm font-medium;
+  }
+  .title-5 {
+    @apply text-xs font-medium;
+  }
+  .body-1 {
+    @apply text-base font-semibold;
+  }
+  .body-2 {
+    @apply text-base font-medium;
+  }
+  .body-3 {
+    @apply text-base font-normal;
+  }
+  .body-4 {
+    @apply text-sm font-semibold;
+  }
+  .body-5 {
+    @apply text-sm font-medium;
+  }
+  .body-6 {
+    @apply text-sm font-normal;
+  }
+  .button-lg {
+    @apply text-lg font-semibold;
+  }
+  .button-md {
+    @apply text-base font-semibold;
+  }
+  .button-sm {
+    @apply text-sm font-semibold;
+  }
+  .button-xsm {
+    @apply text-xs font-semibold;
+  }
+  .caption-1 {
+    @apply text-sm font-medium;
+  }
+  .caption-2 {
+    @apply text-sm font-normal;
+  }
+  .caption-3 {
+    @apply text-xs font-semibold;
+  }
+  .caption-4 {
+    @apply text-xs font-medium;
+  }
+  .caption-5 {
+    @apply text-xs font-normal;
+  }
 }

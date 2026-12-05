@@ -19,8 +19,8 @@ const UserBenefits = () => {
         <section id="user-benefits" className="relative overflow-hidden bg-transparent py-16 md:py-24">
             <div className="container relative mx-auto px-4">
                 <div className="mx-auto max-w-3xl text-center">
-                    <h2 className="font-serif text-3xl font-medium leading-tight text-slate-900 dark:text-white md:text-5xl">{t.userBenefits.title} {t.userBenefits.highlight}</h2>
-                    <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-400 md:text-lg">{t.userBenefits.description}</p>
+                    <h2 className="text-3xl font-semibold tracking-tight leading-tight text-slate-900 dark:text-white md:text-5xl">{t.userBenefits.title} {t.userBenefits.highlight}</h2>
+                    <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-zinc-400 md:text-lg">{t.userBenefits.description}</p>
                 </div>
 
                 <div role="group" aria-label={bm ? 'Pilih peranan' : 'Choose a role'} className="mx-auto mt-9 grid w-full max-w-lg grid-cols-3 gap-1 rounded-full border border-slate-200 bg-slate-100 p-1 dark:border-white/10 dark:bg-white/5">
@@ -49,7 +49,7 @@ const UserBenefits = () => {
                         </motion.div>
                     </AnimatePresence>
 
-                    <div className="relative flex min-h-[410px] items-center justify-center overflow-hidden rounded-[1.5rem] border border-slate-200 bg-slate-50 p-6 dark:border-white/10 dark:bg-[#141416] sm:min-h-[470px] sm:p-10">
+                    <div className="relative flex min-h-[410px] items-center justify-center overflow-hidden rounded-[1.75rem] border border-slate-200 bg-slate-50 p-6 dark:border-white/10 dark:bg-[#141416] sm:min-h-[470px] sm:p-10">
                         <div className="absolute inset-x-8 top-8 flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400"><span>SesiFoto</span><span>{bm ? 'Paparan contoh' : 'Example view'}</span></div>
                         <AnimatePresence mode="wait" initial={false}>
                             <motion.div key={`visual-${activeTab}`} initial={reduceMotion ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={reduceMotion ? {} : { opacity: 0, x: -12 }} transition={transition} className="flex w-full items-center justify-center pt-8">

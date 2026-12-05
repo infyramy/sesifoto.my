@@ -1,25 +1,68 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth" style="color-scheme: dark;">
+<html lang="ms" class="dark scroll-smooth" style="color-scheme: dark;">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sesifoto - Sistem Tempahan Studio Raya</title>
-  <meta name="description" content="Urus booking studio dengan mudah!">
+  <title>Sesifoto — Sistem Tempahan &amp; Pengurusan Studio Fotografi Malaysia</title>
+  <meta name="description" content="Urus tempahan studio fotografi 24/7, bayaran FPX terus melalui CHIP, jadual jurugambar, dan check-in QR dalam satu sistem." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Sesifoto Malaysia" />
+  <meta name="geo.region" content="MY" />
+  <link rel="canonical" href="https://sesifoto.my/" />
 
   <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sesifoto.my/">
-  <meta property="og:title" content="sesifoto - Sistem Tempahan Studio Raya">
-  <meta property="og:description" content="Urus booking studio dengan mudah!">
-  <meta property="og:image" content="/img/og_image.png">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sesifoto" />
+  <meta property="og:locale" content="ms_MY" />
+  <meta property="og:locale:alternate" content="en_MY" />
+  <meta property="og:url" content="https://sesifoto.my/" />
+  <meta property="og:title" content="Sesifoto — Sistem Tempahan &amp; Pengurusan Studio Fotografi Malaysia" />
+  <meta property="og:description" content="Urus tempahan studio fotografi 24/7, bayaran FPX terus melalui CHIP, jadual jurugambar, dan check-in QR dalam satu sistem." />
+  <meta property="og:image" content="https://sesifoto.my/img/og_image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sesifoto — Sistem Tempahan Studio Fotografi" />
 
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://sesifoto.my/">
-  <meta property="twitter:title" content="sesifoto - Sistem Tempahan Studio Raya">
-  <meta property="twitter:description" content="Urus booking studio dengan mudah!">
-  <meta property="twitter:image" content="/img/og_image.png">
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://sesifoto.my/" />
+  <meta name="twitter:title" content="Sesifoto — Sistem Tempahan &amp; Pengurusan Studio Fotografi Malaysia" />
+  <meta name="twitter:description" content="Urus tempahan studio fotografi 24/7, bayaran FPX terus melalui CHIP, jadual jurugambar, dan check-in QR dalam satu sistem." />
+  <meta name="twitter:image" content="https://sesifoto.my/img/og_image.png" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://sesifoto.my/#organization",
+          "name": "Sesifoto",
+          "url": "https://sesifoto.my/",
+          "logo": "https://sesifoto.my/img/og_image.png",
+          "areaServed": {
+            "@type": "Country",
+            "name": "Malaysia"
+          },
+          "sameAs": [
+            "https://studio-demo.sesifoto.my",
+            "https://office.sesifoto.my"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://sesifoto.my/#website",
+          "url": "https://sesifoto.my/",
+          "name": "Sesifoto",
+          "publisher": {
+            "@id": "https://sesifoto.my/#organization"
+          },
+          "inLanguage": ["ms-MY", "en-MY"]
+        }
+      ]
+    }
+  </script>
 
   <link rel="icon" type="image/png" href="/img/Asset 3.png">
   <!-- ==================== LIGHT MODE DISABLED ==================== -->
@@ -40,91 +83,14 @@
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <!-- Satoshi Font -->
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
-
-  <!-- Inline critical loading styles — renders before JS bundle arrives -->
-  <style>
-    /* Loading screen — shown until React hydrates and removes it */
-    #sf-loader {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #0A0A0A;
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s;
-    }
-    #sf-loader.sf-loader--hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    #sf-loader-logo {
-      width: 120px;
-      height: auto;
-      opacity: 0;
-      transform: translateY(8px) scale(0.97);
-      animation: sfLogoIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
-    }
-    #sf-loader-bar-track {
-      width: 140px;
-      height: 3px;
-      border-radius: 3px;
-      background: rgba(255,255,255,0.06);
-      margin-top: 28px;
-      overflow: hidden;
-      opacity: 0;
-      animation: sfBarFadeIn 0.4s ease-out 0.35s forwards;
-    }
-    #sf-loader-bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 3px;
-      background: linear-gradient(90deg, #FF6B2C, #FF8A5C);
-      animation: sfBarProgress 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
-    }
-    #sf-loader-help {
-      margin-top: 22px;
-      padding: 0 24px;
-      text-align: center;
-      color: #cbd5e1;
-      font: 14px/1.5 system-ui, sans-serif;
-      opacity: 0;
-      visibility: hidden;
-      animation: sfHelpIn 0s 12s forwards;
-    }
-    #sf-loader-help a { color: #ff9a6e; }
-    @keyframes sfHelpIn { to { opacity: 1; visibility: visible; } }
-    @keyframes sfLogoIn {
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes sfBarFadeIn {
-      to { opacity: 1; }
-    }
-    @keyframes sfBarProgress {
-      0%   { width: 0%; }
-      30%  { width: 45%; }
-      60%  { width: 70%; }
-      85%  { width: 88%; }
-      100% { width: 95%; }
-    }
-  </style>
+  <!-- Redesign Fonts: Geist + Geist Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body
   class="bg-studio-paper dark:bg-studio-black text-slate-900 dark:text-slate-100 antialiased font-sans selection:bg-studio-primary/30 selection:text-studio-primary dark:selection:text-white transition-colors duration-500">
-
-  <!-- Branded loading screen — pure HTML/CSS, zero JS, visible before React mounts -->
-  <div id="sf-loader" aria-live="polite" aria-label="Loading sesifoto">
-    <img id="sf-loader-logo" src="/img/sesifoto-logo-dark.webp" alt="sesifoto" width="160" height="40" />
-    <div id="sf-loader-bar-track">
-      <div id="sf-loader-bar-fill"></div>
-    </div>
-    <div id="sf-loader-help" role="status">
-      Halaman mengambil masa lebih lama untuk dimuatkan. <a href="/">Muat semula</a>
-    </div>
-  </div>
 
   <div id="root"></div>
   <script type="module" src="/index.tsx"></script>
