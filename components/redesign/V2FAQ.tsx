@@ -10,19 +10,19 @@ export const V2FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="v2-faq" className="bg-transparent py-20 md:py-28">
+    <section id="v2-faq" className="bg-transparent py-14 md:py-28">
       <div className="mx-auto max-w-3xl px-5 sm:px-6">
         <V2Reveal>
           <div className="text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#F4F4F5] sm:text-4xl">
               {copy.heading}
             </h2>
-            <p className="mt-4 text-base text-[#A1A1AA]">{copy.subtitle}</p>
+            <p className="mt-3 text-sm text-[#A1A1AA] sm:mt-4 sm:text-base">{copy.subtitle}</p>
           </div>
         </V2Reveal>
 
         <V2Reveal delayMs={80}>
-          <div className="mt-12 divide-y divide-white/[0.08]">
+          <div className="mt-9 divide-y divide-white/[0.08] md:mt-12">
             {copy.items.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (

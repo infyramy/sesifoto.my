@@ -63,7 +63,7 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
   return (
     <article
       ref={cardRef}
-      className={`group relative flex h-full flex-col overflow-visible rounded-2xl border border-white/[0.08] bg-[#111114] p-6 transition-colors duration-200 hover:border-white/[0.16] ${
+      className={`group relative flex h-full flex-col overflow-visible rounded-2xl border border-white/[0.08] bg-[#111114] p-5 transition-colors duration-200 hover:border-white/[0.16] sm:p-6 ${
         isAddressActive || isContactActive ? 'z-40' : 'hover:z-20'
       }`}
     >
@@ -140,8 +140,8 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
       </div>
 
       {/* Single Unified Bottom Action Strip */}
-      <div className="mt-auto pt-5">
-        <div className="flex items-center justify-between gap-2 border-t border-white/[0.06] pt-4">
+      <div data-nosnippet className="mt-auto pt-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-4 sm:flex-nowrap">
           <div className="flex items-center gap-1.5">
             {studio.address && (
               <div className="relative">
@@ -161,7 +161,7 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
                 </button>
 
                 {isAddressActive && (
-                  <div className="absolute bottom-full left-0 z-50 mb-2 w-48 rounded-xl border border-white/[0.12] bg-[#16161B] p-1.5 shadow-xl">
+                  <div className="absolute bottom-full left-0 z-50 mb-2 w-48 max-w-[calc(100vw-3rem)] rounded-xl border border-white/[0.12] bg-[#16161B] p-1.5 shadow-xl">
                     <div className="mb-1 flex items-center justify-between border-b border-white/[0.06] px-2 pb-1.5">
                       <span className="text-[11px] font-medium text-[#71717A]">
                         {language === 'en' ? 'Directions' : 'Buka peta'}
@@ -216,7 +216,7 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
                 </button>
 
                 {isContactActive && (
-                  <div className="absolute bottom-full left-0 z-50 mb-2 w-52 rounded-xl border border-white/[0.12] bg-[#16161B] p-1.5 shadow-xl">
+                  <div className="absolute bottom-full left-0 z-50 mb-2 w-52 max-w-[calc(100vw-3rem)] rounded-xl border border-white/[0.12] bg-[#16161B] p-1.5 shadow-xl">
                     <div className="mb-1 flex items-center justify-between border-b border-white/[0.06] px-2 pb-1.5">
                       <span className="text-[11px] font-medium text-[#71717A]">
                         {language === 'en' ? 'Reach studio' : 'Hubungi studio'}

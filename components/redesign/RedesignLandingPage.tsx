@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useSeoMeta } from '../../utils/seo';
+import { HOME_SEO_COPY, SITE_URL } from '../../utils/seoRoutes';
 import { redesignCopy } from './redesignCopy';
 import { V2Navbar } from './V2Navbar';
 import { V2Hero } from './V2Hero';
@@ -37,6 +38,7 @@ const SectionDivider = () => (
 
 const RedesignLandingPage: React.FC = () => {
   const { language } = useLanguage();
+  const seoCopy = HOME_SEO_COPY[language];
   const faqItems = redesignCopy[language].faq.items.map((item) => ({
     '@type': 'Question',
     name: item.q,
@@ -47,14 +49,9 @@ const RedesignLandingPage: React.FC = () => {
   }));
 
   useSeoMeta({
-    title:
-      language === 'bm'
-        ? 'Sesifoto · Sistem Tempahan & Pengurusan Studio Fotografi Malaysia'
-        : 'Sesifoto · Booking & Studio Management System for Photography Studios',
-    description:
-      language === 'bm'
-        ? 'Urus tempahan studio fotografi 24/7, bayaran FPX terus melalui CHIP, jadual jurugambar, dan check-in QR dalam satu sistem.'
-        : 'Booking system built for photography studios with 24/7 online booking, direct FPX payouts via CHIP, QR check in, and automated crew pay.',
+    title: seoCopy.title,
+    description: seoCopy.description,
+    ogImageAlt: seoCopy.imageAlt,
     canonicalPath: '/',
     robots: 'index, follow, max-image-preview:large',
     language,
@@ -64,7 +61,8 @@ const RedesignLandingPage: React.FC = () => {
         name: 'Sesifoto',
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web',
-        url: 'https://sesifoto.my/',
+        url: `${SITE_URL}/`,
+        description: seoCopy.description,
         offers: {
           '@type': 'AggregateOffer',
           priceCurrency: 'MYR',

@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { MapPin, Search } from 'lucide-react';
+import { AlertCircle, MapPin, RefreshCw, Search } from 'lucide-react';
 import MalaysiaMap, { STATE_NAMES } from './MalaysiaMap';
 import StudioCard from './StudioCard';
 import { STUDIOS_DATA, Studio } from '../data/studios';
 import { toSafeBookingUrl } from '../utils/safeUrl';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useSeoMeta } from '../utils/seo';
+import { DIRECTORY_SEO_COPY, SITE_URL } from '../utils/seoRoutes';
 import { V2Navbar } from './redesign/V2Navbar';
 import { V2Footer } from './redesign/V2Footer';
 import { V2Reveal } from './redesign/V2Reveal';
@@ -42,32 +43,36 @@ const DirectoryPage: React.FC = () => {
   const [selectedState, setSelectedState] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
-  const [studios, setStudios] = useState<Studio[]>(STUDIOS_DATA);
+  const [studios, setStudios] = useState<Studio[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [fetchError, setFetchError] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const seoCopy = DIRECTORY_SEO_COPY[language];
 
   useSeoMeta({
-    title:
-      language === 'bm'
-        ? 'Direktori Studio Fotografi Malaysia | Sesifoto'
-        : 'Malaysian Photography Studio Directory | Sesifoto',
+    title: seoCopy.title,
     description:
-      language === 'bm'
-        ? `Terokai ${studios.length}+ studio fotografi berdaftar di seluruh Malaysia dan tempah slot penggambaran secara terus.`
-        : `Browse ${studios.length}+ photography studios across Malaysia and book your session slot online directly.`,
+      studios.length > 0
+        ? language === 'bm'
+          ? `Terokai ${studios.length}+ studio fotografi berdaftar di seluruh Malaysia, semak lokasi mengikut negeri, dan tempah slot penggambaran secara terus.`
+          : `Browse ${studios.length}+ registered photography studios across Malaysia by state and book your session slot online directly.`
+        : seoCopy.description,
     canonicalPath: '/directory',
     language,
     jsonLd: [
       {
         '@type': 'CollectionPage',
-        name: language === 'bm' ? 'Direktori Studio Fotografi Malaysia' : 'Malaysian Photography Studio Directory',
-        url: 'https://sesifoto.my/directory',
+        name: seoCopy.collectionName,
+        url: `${SITE_URL}/directory`,
+        description: seoCopy.description,
         inLanguage: language === 'bm' ? 'ms-MY' : 'en-MY',
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Sesifoto', item: 'https://sesifoto.my/' },
-          { '@type': 'ListItem', position: 2, name: language === 'bm' ? 'Direktori' : 'Directory', item: 'https://sesifoto.my/directory' },
+          { '@type': 'ListItem', position: 1, name: 'Sesifoto', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: seoCopy.breadcrumbLabel, item: `${SITE_URL}/directory` },
         ],
       },
     ],
@@ -83,16 +88,20 @@ const DirectoryPage: React.FC = () => {
     const fetchStudios = async () => {
       try {
         setIsLoading(true);
+        setFetchError(false);
         const response = await fetch('https://api.sesifoto.my/public/studios', {
           signal: controller.signal,
           headers: { Accept: 'application/json' },
         });
 
         if (!response.ok) {
-          throw new Error(`API responded with status ${response.status}. Falling back to static data.`);
+          throw new Error(`API responded with status ${response.status}.`);
         }
 
         const apiStudios = await response.json();
+        if (!Array.isArray(apiStudios)) {
+          throw new Error('Unexpected response format from studios API.');
+        }
 
         const mappedStudios: Studio[] = apiStudios.map((apiStudio: any, index: number) => ({
           id: typeof apiStudio.slug === 'string' ? apiStudio.slug : `studio-${index}`,
@@ -108,16 +117,19 @@ const DirectoryPage: React.FC = () => {
         setStudios(mappedStudios);
       } catch (error) {
         if ((error as Error).name === 'AbortError') return;
-        console.error('Failed to fetch studios from API, using static data:', error);
-        setStudios(STUDIOS_DATA);
+        console.error('Failed to fetch studios from API:', error);
+        setFetchError(true);
+        setStudios([]);
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     };
 
     fetchStudios();
     return () => controller.abort();
-  }, []);
+  }, [reloadKey]);
 
   const completeStudios = studios.filter(
     (s) => s.address && s.phone && s.id !== 'rangkaraya'
@@ -147,12 +159,12 @@ const DirectoryPage: React.FC = () => {
     <div id="v2-top" className="sf-redesign min-h-screen overflow-x-clip bg-[#09090B] text-[#F4F4F5]">
       <V2Navbar />
 
-      <main id="main-content" className="mx-auto max-w-6xl px-5 pt-16 pb-20 sm:px-6 md:pt-24 md:pb-28">
+      <main id="main-content" className="mx-auto max-w-6xl px-5 pt-12 pb-16 sm:px-6 sm:pt-16 md:pt-24 md:pb-28">
         {/* Clean Editorial Directory Header */}
         <V2Reveal>
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <h1 className="text-4xl font-semibold leading-[1.04] tracking-[-0.04em] text-white sm:text-5xl md:text-6xl">
+              <h1 className="text-[34px] font-semibold leading-[1.06] tracking-[-0.04em] text-white sm:text-5xl md:text-6xl">
                 {language === 'en' ? 'Studio directory.' : 'Direktori studio.'}
               </h1>
             </div>
@@ -163,17 +175,19 @@ const DirectoryPage: React.FC = () => {
                   ? 'Discover Malaysian photography studios powered by Sesifoto and book directly on their schedule.'
                   : 'Temui studio fotografi berdaftar di seluruh Malaysia dan tempah slot sesi secara terus.'}
               </p>
-              <p className="mt-3 font-mono-v2 text-xs text-[#71717A] tabular-nums">
-                {completeStudios.length}{' '}
-                {language === 'en' ? 'verified studios nationwide' : 'studio berdaftar seluruh Malaysia'}
-              </p>
+              {!isLoading && !fetchError && completeStudios.length > 0 && (
+                <p className="mt-3 font-mono-v2 text-xs text-[#71717A] tabular-nums">
+                  {completeStudios.length}{' '}
+                  {language === 'en' ? 'verified studios nationwide' : 'studio berdaftar seluruh Malaysia'}
+                </p>
+              )}
             </div>
           </div>
         </V2Reveal>
 
-        {/* Interactive State Map */}
+        {/* Interactive State Map (hidden on tiny viewports where horizontal state chips work faster) */}
         <V2Reveal delayMs={60}>
-          <div className="mt-10 md:mt-12">
+          <div data-nosnippet className="mt-10 hidden sm:block md:mt-12">
             {isLoading ? (
               <div className="w-full rounded-2xl border border-white/[0.08] bg-[#0D0D10] p-6 md:p-8">
                 <div className="h-56 w-full animate-pulse rounded-xl bg-white/[0.04] md:h-80" />
@@ -202,7 +216,11 @@ const DirectoryPage: React.FC = () => {
                     ? 'All studios'
                     : 'Semua studio'}
               </h2>
-              <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 font-mono-v2 text-xs text-[#A1A1AA] tabular-nums">
+              <span
+                data-nosnippet
+                aria-hidden="true"
+                className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 font-mono-v2 text-xs text-[#A1A1AA] tabular-nums"
+              >
                 {filteredStudios.length}
               </span>
             </div>
@@ -232,14 +250,24 @@ const DirectoryPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Horizontal State Filter Pills */}
+          {/* Horizontal State Filter Pills (single scrollable row on mobile) */}
           {!isLoading && availableStates.length > 0 && (
-            <div className="mt-5 flex flex-wrap gap-1.5">
+            <div
+              data-nosnippet
+              className="no-scrollbar mt-5 flex flex-nowrap gap-1.5 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0"
+            >
               <button
                 type="button"
                 aria-pressed={selectedState === null}
-                onClick={() => setSelectedState(null)}
-                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                onClick={(e) => {
+                  e.currentTarget.scrollIntoView({
+                    behavior: 'smooth',
+                    inline: 'center',
+                    block: 'nearest',
+                  });
+                  setSelectedState(null);
+                }}
+                className={`shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   selectedState === null
                     ? 'border-[#EA580C] bg-[#EA580C] text-white'
                     : 'border-white/[0.08] bg-[#111114] text-[#A1A1AA] hover:border-white/[0.18] hover:text-white'
@@ -254,8 +282,15 @@ const DirectoryPage: React.FC = () => {
                     key={stateKey}
                     type="button"
                     aria-pressed={isSelected}
-                    onClick={() => setSelectedState(isSelected ? null : stateKey)}
-                    className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                    onClick={(e) => {
+                      e.currentTarget.scrollIntoView({
+                        behavior: 'smooth',
+                        inline: 'center',
+                        block: 'nearest',
+                      });
+                      setSelectedState(isSelected ? null : stateKey);
+                    }}
+                    className={`shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                       isSelected
                         ? 'border-[#EA580C] bg-[#EA580C] text-white'
                         : 'border-white/[0.08] bg-[#111114] text-[#A1A1AA] hover:border-white/[0.18] hover:text-white'
@@ -307,6 +342,42 @@ const DirectoryPage: React.FC = () => {
                     />
                   </V2Reveal>
                 ))}
+              </div>
+            ) : fetchError ? (
+              <div className="rounded-2xl border border-white/[0.08] bg-[#0D0D10] px-6 py-16 text-center">
+                <AlertCircle className="mx-auto mb-4 h-9 w-9 text-[#FB923C]" />
+                <h3 className="text-base font-semibold text-[#F4F4F5]">
+                  {language === 'en'
+                    ? 'Unable to fetch studios right now'
+                    : 'Tidak dapat memuatkan senarai studio buat masa ini'}
+                </h3>
+                <p className="mx-auto mt-2 max-w-md text-sm text-[#71717A]">
+                  {language === 'en'
+                    ? 'Our studio directory service is temporarily unavailable. Please try again in a moment.'
+                    : 'Perkhidmatan direktori studio tidak dapat dicapai buat sementara waktu. Sila cuba sebentar lagi.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setReloadKey((prev) => prev + 1)}
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#EA580C] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#C2410C]"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  {language === 'en' ? 'Try again' : 'Cuba lagi'}
+                </button>
+              </div>
+            ) : completeStudios.length === 0 ? (
+              <div className="rounded-2xl border border-white/[0.08] bg-[#0D0D10] px-6 py-16 text-center">
+                <MapPin className="mx-auto mb-4 h-9 w-9 text-[#52525B]" />
+                <h3 className="text-base font-semibold text-[#F4F4F5]">
+                  {language === 'en'
+                    ? 'No studios available at the moment'
+                    : 'Tiada studio tersedia buat masa ini'}
+                </h3>
+                <p className="mx-auto mt-2 max-w-md text-sm text-[#71717A]">
+                  {language === 'en'
+                    ? 'Registered studios will appear here as soon as their public directory listing is ready.'
+                    : 'Studio berdaftar akan dipaparkan di sini sebaik sahaja penyenaraian awam mereka tersedia.'}
+                </p>
               </div>
             ) : (
               <div className="rounded-2xl border border-white/[0.08] bg-[#0D0D10] py-16 text-center">

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -12,6 +12,7 @@ export const V2Navbar: React.FC = () => {
   const copy = redesignCopy[language];
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>('');
+  const pendingScrollIdRef = useRef<string | null>(null);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -43,21 +44,61 @@ export const V2Navbar: React.FC = () => {
 
   useEffect(() => {
     if (!menuOpen) return;
+
+    const scrollY = window.scrollY;
+    const htmlStyle = document.documentElement.style;
+    const bodyStyle = document.body.style;
+    const prevHtmlOverflow = htmlStyle.overflow;
+    const prevBodyOverflow = bodyStyle.overflow;
+    const prevBodyPosition = bodyStyle.position;
+    const prevBodyTop = bodyStyle.top;
+    const prevBodyLeft = bodyStyle.left;
+    const prevBodyRight = bodyStyle.right;
+    const prevBodyWidth = bodyStyle.width;
+
+    htmlStyle.overflow = 'hidden';
+    bodyStyle.overflow = 'hidden';
+    bodyStyle.position = 'fixed';
+    bodyStyle.top = `-${scrollY}px`;
+    bodyStyle.left = '0';
+    bodyStyle.right = '0';
+    bodyStyle.width = '100%';
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
+
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
+      htmlStyle.overflow = prevHtmlOverflow;
+      bodyStyle.overflow = prevBodyOverflow;
+      bodyStyle.position = prevBodyPosition;
+      bodyStyle.top = prevBodyTop;
+      bodyStyle.left = prevBodyLeft;
+      bodyStyle.right = prevBodyRight;
+      bodyStyle.width = prevBodyWidth;
+      window.scrollTo(0, scrollY);
+
+      const pendingId = pendingScrollIdRef.current;
+      if (pendingId) {
+        pendingScrollIdRef.current = null;
+        window.requestAnimationFrame(() => {
+          document.getElementById(pendingId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
     };
   }, [menuOpen]);
 
   const scrollTo = (id: string) => {
-    setMenuOpen(false);
     if (location.pathname !== '/') {
+      setMenuOpen(false);
       navigate(`/#${id}`);
+      return;
+    }
+    if (menuOpen) {
+      pendingScrollIdRef.current = id;
+      setMenuOpen(false);
       return;
     }
     const el = document.getElementById(id);
@@ -66,9 +107,14 @@ export const V2Navbar: React.FC = () => {
 
   const handleBrandClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    setMenuOpen(false);
     if (location.pathname !== '/') {
+      setMenuOpen(false);
       navigate('/');
+      return;
+    }
+    if (menuOpen) {
+      pendingScrollIdRef.current = 'v2-top';
+      setMenuOpen(false);
       return;
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -197,29 +243,33 @@ export const V2Navbar: React.FC = () => {
       <div
         id="v2-mobile-menu"
         aria-hidden={!menuOpen}
-        className={`fixed inset-0 z-40 md:hidden bg-[#09090B]/98 backdrop-blur-xl text-[#F4F4F5] transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        inert={!menuOpen ? true : undefined}
+        className={`fixed inset-0 z-40 h-[100dvh] touch-none overscroll-none overflow-hidden bg-[#09090B]/98 backdrop-blur-xl text-[#F4F4F5] transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
           menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
-        <div className="flex h-full flex-col justify-between px-6 pb-10 pt-24">
-          <div className="flex flex-col gap-4">
+        <div className="flex h-full flex-col items-center justify-between px-6 pt-20 pb-8 text-center">
+          <nav
+            aria-label="Mobile navigation"
+            className="flex flex-1 flex-col items-center justify-center gap-4"
+          >
             {copy.nav.links.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => scrollTo(item.id)}
-                style={{ transitionDelay: menuOpen ? `${Math.min(idx * 60, 300)}ms` : '0ms' }}
-                className={`py-1.5 text-left text-2xl font-semibold text-[#F4F4F5] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                style={{ transitionDelay: menuOpen ? `${Math.min(idx * 50, 250)}ms` : '0ms' }}
+                className={`py-1.5 text-center text-2xl font-semibold text-[#F4F4F5] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   menuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
                 }`}
               >
                 {item.label}
               </button>
             ))}
-          </div>
+          </nav>
 
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
+          <div className="w-full max-w-xs shrink-0 space-y-4 border-t border-white/[0.06] pt-6">
+            <div className="flex items-center justify-center gap-2">
               {(['bm', 'en'] as const).map((code) => (
                 <button
                   key={code}

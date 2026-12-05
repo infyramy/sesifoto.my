@@ -50,6 +50,12 @@ export const V2StickyShowcase: React.FC = () => {
   };
 
   const handleSelect = (nextIdx: number) => {
+    const tabEl = tabRefs.current[nextIdx];
+    tabEl?.scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    });
     if (nextIdx === activeIndex) return;
     setDirection(nextIdx > activeIndex ? 1 : -1);
     setActiveIndex(nextIdx);
@@ -90,57 +96,59 @@ export const V2StickyShowcase: React.FC = () => {
     : { duration: 0.36, ease: [0.22, 1, 0.36, 1] as const };
 
   return (
-    <section id="v2-flow" className="bg-transparent py-20 md:py-28">
+    <section id="v2-flow" className="bg-transparent py-14 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <V2Reveal>
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#F4F4F5] sm:text-4xl">
               {copy.heading}
             </h2>
-            <p className="mt-4 text-base text-[#A1A1AA]">{copy.subtitle}</p>
+            <p className="mt-3 text-sm text-[#A1A1AA] sm:mt-4 sm:text-base">{copy.subtitle}</p>
 
-            {/* Sliding Primary Tab Trigger with Keyboard & ARIA Support */}
-            <div
-              role="tablist"
-              aria-label={copy.heading}
-              className="mt-8 inline-flex flex-wrap justify-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] p-1"
-            >
-              {copy.steps.map((step, idx) => {
-                const selected = idx === activeIndex;
-                return (
-                  <button
-                    key={step.id}
-                    ref={(el) => {
-                      tabRefs.current[idx] = el;
-                    }}
-                    id={`v2-flow-tab-${step.id}`}
-                    type="button"
-                    role="tab"
-                    tabIndex={selected ? 0 : -1}
-                    aria-selected={selected}
-                    aria-controls={`v2-flow-panel-${step.id}`}
-                    onClick={() => handleSelect(idx)}
-                    onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                    className={`relative isolate rounded-full px-4 py-2 text-xs font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] sm:text-sm ${
-                      selected ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
-                    }`}
-                  >
-                    {selected && (
-                      <motion.span
-                        layoutId={reduceMotion ? undefined : 'v2-flow-active-pill'}
-                        transition={pillTransition}
-                        className="absolute inset-0 -z-10 rounded-full bg-[#EA580C]"
-                      />
-                    )}
-                    <span>{step.tabLabel}</span>
-                  </button>
-                );
-              })}
+            {/* Sliding Primary Tab Trigger with Horizontal Mobile Scroll & Keyboard Support */}
+            <div className="mt-7 flex justify-center sm:mt-8">
+              <div
+                role="tablist"
+                aria-label={copy.heading}
+                className="no-scrollbar flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-white/[0.08] bg-white/[0.03] p-1 sm:inline-flex"
+              >
+                {copy.steps.map((step, idx) => {
+                  const selected = idx === activeIndex;
+                  return (
+                    <button
+                      key={step.id}
+                      ref={(el) => {
+                        tabRefs.current[idx] = el;
+                      }}
+                      id={`v2-flow-tab-${step.id}`}
+                      type="button"
+                      role="tab"
+                      tabIndex={selected ? 0 : -1}
+                      aria-selected={selected}
+                      aria-controls={`v2-flow-panel-${step.id}`}
+                      onClick={() => handleSelect(idx)}
+                      onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                      className={`relative isolate shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] sm:px-4 sm:text-sm ${
+                        selected ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
+                      }`}
+                    >
+                      {selected && (
+                        <motion.span
+                          layoutId={reduceMotion ? undefined : 'v2-flow-active-pill'}
+                          transition={pillTransition}
+                          className="absolute inset-0 -z-10 rounded-full bg-[#EA580C]"
+                        />
+                      )}
+                      <span>{step.tabLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </V2Reveal>
 
-        <div className="mt-14 overflow-hidden">
+        <div className="mt-10 overflow-hidden md:mt-14">
           <AnimatePresence mode="wait" initial={false} custom={direction}>
             <motion.div
               key={activeStep.id}
@@ -164,7 +172,7 @@ export const V2StickyShowcase: React.FC = () => {
                   : { opacity: 0, x: direction * -32 }
               }
               transition={slideTransition}
-              className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12"
+              className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
             >
               {/* Open Typographic Narrative */}
               <div className="lg:col-span-5">
@@ -189,14 +197,14 @@ export const V2StickyShowcase: React.FC = () => {
 
               {/* Framed Stage (Video Walkthrough or Interactive Live Calculator) */}
               <div className="lg:col-span-7">
-                <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0D0D10]">
+                <div data-nosnippet className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0D0D10]">
                   {/* Clean Control Bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] bg-[#111114] px-4 py-2.5">
-                    <span className="font-mono-v2 text-xs text-[#71717A]">
+                  <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] bg-[#111114] px-4 py-2.5">
+                    <span className="hidden font-mono-v2 text-xs text-[#71717A] sm:inline">
                       {activeStep.id === 'booking' ? 'studio-demo.sesifoto.my' : activeStep.tabLabel}
                     </span>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
                       {hasInteractive && (
                         <div className="inline-flex rounded-full border border-white/[0.08] bg-[#09090B] p-0.5 text-xs">
                           <button
@@ -359,7 +367,7 @@ export const V2StickyShowcase: React.FC = () => {
                             href="https://studio-demo.sesifoto.my"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#EA580C] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#C2410C]"
+                            className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#EA580C] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#C2410C] sm:w-auto sm:py-2"
                           >
                             <span>{copy.bookingSim.demoAction}</span>
                             <ArrowUpRightIcon size={14} />

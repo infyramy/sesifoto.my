@@ -58,9 +58,9 @@ export const V2TaglineReveal: React.FC = () => {
   let runningIndex = 0;
 
   return (
-    <section ref={sectionRef} className="bg-transparent py-24 md:py-32">
+    <section ref={sectionRef} className="bg-transparent py-16 md:py-32">
       <div className="mx-auto max-w-[680px] px-5 text-center sm:px-6">
-        <p className="text-3xl font-semibold leading-tight tracking-tight text-[#F4F4F5] sm:text-4xl md:text-5xl">
+        <p className="text-[28px] font-semibold leading-tight tracking-tight text-[#F4F4F5] sm:text-4xl md:text-5xl">
           {lines.map((line, lineIdx) => {
             const words = line.split(' ');
             return (

@@ -34,20 +34,20 @@ export const V2Pricing: React.FC = () => {
     : { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const };
 
   return (
-    <section id="v2-pricing" className="bg-transparent py-20 md:py-28">
+    <section id="v2-pricing" className="bg-transparent py-14 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <V2Reveal>
           <div className="mx-auto max-w-xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#F4F4F5] sm:text-4xl">
               {copy.heading}
             </h2>
-            <p className="mt-4 text-base text-[#A1A1AA]">{copy.subtitle}</p>
+            <p className="mt-3 text-sm text-[#A1A1AA] sm:mt-4 sm:text-base">{copy.subtitle}</p>
 
             {/* Sliding Primary Interval Tabs */}
             <div
               role="group"
               aria-label={copy.heading}
-              className="mt-8 inline-flex rounded-full border border-white/[0.08] bg-white/[0.03] p-1"
+              className="mt-7 inline-flex max-w-full rounded-full border border-white/[0.08] bg-white/[0.03] p-1 sm:mt-8"
             >
               {copy.intervals.map((interval, idx) => {
                 const isSelected = idx === selectedIdx;
@@ -57,7 +57,7 @@ export const V2Pricing: React.FC = () => {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handleSelect(idx)}
-                    className={`relative isolate rounded-full px-4 py-2 text-xs font-medium transition-colors duration-200 sm:text-sm ${
+                    className={`relative isolate whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-200 sm:px-4 sm:text-sm ${
                       isSelected ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
                     }`}
                   >
@@ -76,10 +76,10 @@ export const V2Pricing: React.FC = () => {
           </div>
         </V2Reveal>
 
-        <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-6 md:mt-14 lg:grid-cols-12">
           {/* Main Studio Plan Card */}
           <V2Reveal delayMs={60} className="lg:col-span-7">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#111114] p-8 sm:p-10 transition-colors duration-300 hover:border-white/[0.15]">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#111114] p-6 transition-colors duration-300 hover:border-white/[0.15] sm:p-10">
               <div>
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="text-lg font-semibold text-[#F4F4F5]">{copy.planName}</h3>
@@ -159,7 +159,7 @@ export const V2Pricing: React.FC = () => {
 
           {/* Custom / Multi Branch Plan */}
           <V2Reveal delayMs={120} className="lg:col-span-5">
-            <aside className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0D0D10] p-8 sm:p-10 transition-colors duration-300 hover:border-white/[0.15]">
+            <aside className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0D0D10] p-6 transition-colors duration-300 hover:border-white/[0.15] sm:p-10">
               <div>
                 <h3 className="text-lg font-semibold text-[#F4F4F5]">{copy.customTitle}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">{copy.customDesc}</p>
@@ -193,8 +193,8 @@ export const V2Pricing: React.FC = () => {
 
         {/* Interactive Seasonal Fee Savings Strip */}
         <V2Reveal delayMs={140}>
-          <div className="mx-auto mt-8 max-w-5xl rounded-2xl border border-white/[0.08] bg-[#0D0D10] p-6 sm:p-8">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mx-auto mt-6 max-w-5xl rounded-2xl border border-white/[0.08] bg-[#0D0D10] p-5 sm:mt-8 sm:p-8">
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
               <div className="max-w-md">
                 <h3 className="text-base font-semibold text-[#F4F4F5]">{copy.roi.heading}</h3>
                 <p className="mt-1.5 text-sm text-[#A1A1AA]">{copy.roi.subtitle}</p>
@@ -223,7 +223,7 @@ export const V2Pricing: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-4 border-t border-white/[0.08] pt-6 sm:grid-cols-3">
+            <div className="mt-5 grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-5 sm:mt-6 sm:grid-cols-3 sm:pt-6">
               <div>
                 <p className="text-xs text-[#71717A]">{copy.roi.grossLabel}</p>
                 <p className="mt-1 font-mono-v2 text-xl font-semibold text-[#F4F4F5] tabular-nums">
@@ -238,7 +238,7 @@ export const V2Pricing: React.FC = () => {
                 </p>
               </div>
 
-              <div>
+              <div className="col-span-2 border-t border-white/[0.06] pt-3 sm:col-span-1 sm:border-t-0 sm:pt-0">
                 <p className="text-xs text-[#71717A]">{copy.roi.commissionLabel}</p>
                 <p className="mt-1 font-mono-v2 text-xl font-semibold text-[#F4F4F5] tabular-nums">
                   RM0

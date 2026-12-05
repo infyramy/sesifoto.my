@@ -52,6 +52,15 @@
   background: rgba(255, 255, 255, 0.12);
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .text-gradient-creative {
   background-clip: text;
   -webkit-background-clip: text;
@@ -142,6 +151,33 @@ picture {
   animation-play-state: paused;
 }
 
+@keyframes v2LogoMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(-50% - var(--v2-logo-half-gap, 1.25rem)), 0, 0);
+  }
+}
+
+.v2-logo-marquee {
+  --v2-logo-half-gap: 1.25rem;
+  animation: v2LogoMarquee 28s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@media (min-width: 640px) {
+  .v2-logo-marquee {
+    --v2-logo-half-gap: 1.75rem;
+  }
+}
+
+.v2-logo-marquee:hover,
+.v2-logo-marquee:focus-within {
+  animation-play-state: paused;
+}
+
 /* Route-level loading bar — shown only if lazy chunk takes > 300ms */
 @keyframes sfRouteBar {
   0%   { width: 0%; opacity: 0; }
@@ -165,7 +201,8 @@ picture {
   }
 
   .hero-marquee-scroll,
-  .v2-studios-marquee {
+  .v2-studios-marquee,
+  .v2-logo-marquee {
     animation: none !important;
     transform: none !important;
   }

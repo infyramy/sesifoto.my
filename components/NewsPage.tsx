@@ -8,40 +8,38 @@ import { VISIBLE_NEWS_DATA } from '../data/news';
 
 import { useLanguage } from '../contexts/LanguageContext';
 import { useSeoMeta } from '../utils/seo';
+import { NEWS_SEO_COPY, SITE_URL } from '../utils/seoRoutes';
 import { Filter as FilterIcon } from 'lucide-react';
 
 const NewsPage: React.FC = () => {
   const [filter, setFilter] = useState<'all' | 'announcement' | 'feature' | 'article'>('all');
   const { language, t } = useLanguage();
 
+  const seoCopy = NEWS_SEO_COPY[language];
+
   useSeoMeta({
-    title:
-      language === 'bm'
-        ? 'Berita & Kemas Kini Studio | Sesifoto'
-        : 'News & Product Updates | Sesifoto',
-    description:
-      language === 'bm'
-        ? 'Ikuti pengumuman produk, panduan musim puncak dan kemas kini platform tempahan studio Sesifoto.'
-        : 'Read product announcements, seasonal studio operations guides, and updates from Sesifoto.',
+    title: seoCopy.title,
+    description: seoCopy.description,
     canonicalPath: '/news',
     language,
     jsonLd: [
       {
         '@type': 'Blog',
-        name: language === 'bm' ? 'Berita Sesifoto' : 'Sesifoto News',
-        url: 'https://sesifoto.my/news',
+        name: seoCopy.blogName,
+        url: `${SITE_URL}/news`,
+        description: seoCopy.description,
         blogPost: VISIBLE_NEWS_DATA.map((item) => ({
           '@type': 'BlogPosting',
           headline: item.title[language],
-          url: `https://sesifoto.my/news/${item.slug}`,
+          url: `${SITE_URL}/news/${item.slug}`,
           description: item.summary[language],
         })),
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Sesifoto', item: 'https://sesifoto.my/' },
-          { '@type': 'ListItem', position: 2, name: language === 'bm' ? 'Berita' : 'News', item: 'https://sesifoto.my/news' },
+          { '@type': 'ListItem', position: 1, name: 'Sesifoto', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: seoCopy.breadcrumbLabel, item: `${SITE_URL}/news` },
         ],
       },
     ],

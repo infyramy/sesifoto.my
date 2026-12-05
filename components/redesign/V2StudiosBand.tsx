@@ -10,26 +10,27 @@ export const V2StudiosBand: React.FC = () => {
   const marqueeCards = [...copy.cards, ...copy.cards];
 
   return (
-    <section id="v2-studios" className="overflow-x-clip bg-transparent py-20 md:py-28">
+    <section id="v2-studios" className="overflow-x-clip bg-transparent py-14 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <V2Reveal>
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#F4F4F5] sm:text-4xl">
               {copy.heading}
             </h2>
-            <p className="mt-4 text-base text-[#A1A1AA]">{copy.subtitle}</p>
+            <p className="mt-3 text-sm text-[#A1A1AA] sm:mt-4 sm:text-base">{copy.subtitle}</p>
           </div>
         </V2Reveal>
       </div>
 
       {/* Single-Row Continuous Moving Marquee */}
       <div
-        className="mx-auto mt-14 max-w-[1440px] overflow-x-auto sm:overflow-hidden"
+        data-nosnippet
+        className="mx-auto mt-10 max-w-[1440px] touch-pan-y overflow-hidden md:mt-14"
         style={{
           maskImage:
-            'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+            'linear-gradient(to right, transparent, black 4%, black 96%, transparent)',
           WebkitMaskImage:
-            'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+            'linear-gradient(to right, transparent, black 4%, black 96%, transparent)',
         }}
       >
         <div className="v2-studios-marquee flex w-max items-stretch gap-6">
@@ -39,7 +40,7 @@ export const V2StudiosBand: React.FC = () => {
               <article
                 key={`${item.studio}-${idx}`}
                 aria-hidden={isDuplicate}
-                className="flex w-[300px] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111114] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.16] sm:w-[360px]"
+                className="flex w-[280px] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111114] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.16] sm:w-[360px]"
               >
                 <div className="aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#18181B]">
                   <img

@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import type { Language } from '../translations';
+import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT, SITE_URL } from './seoRoutes';
 
-export const SITE_URL = 'https://sesifoto.my';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/img/og_image.png`;
+export { SITE_URL, DEFAULT_OG_IMAGE };
 
 export interface SeoConfig {
   title: string;
@@ -11,6 +11,7 @@ export interface SeoConfig {
   robots?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
+  ogImageAlt?: string;
   language?: Language;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
@@ -42,6 +43,7 @@ export const useSeoMeta = ({
   robots = 'index, follow, max-image-preview:large',
   ogType = 'website',
   ogImage = DEFAULT_OG_IMAGE,
+  ogImageAlt = DEFAULT_OG_IMAGE_ALT,
   language = 'bm',
   jsonLd,
 }: SeoConfig) => {
@@ -64,16 +66,21 @@ export const useSeoMeta = ({
     upsertMeta('name', 'robots', robots);
 
     upsertMeta('property', 'og:type', ogType);
+    upsertMeta('property', 'og:site_name', 'Sesifoto');
     upsertMeta('property', 'og:url', canonicalUrl);
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:image', ogImage);
+    upsertMeta('property', 'og:image:alt', ogImageAlt);
     upsertMeta('property', 'og:locale', language === 'bm' ? 'ms_MY' : 'en_MY');
+    upsertMeta('property', 'og:locale:alternate', language === 'bm' ? 'en_MY' : 'ms_MY');
 
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:url', canonicalUrl);
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
     upsertMeta('name', 'twitter:image', ogImage);
+    upsertMeta('name', 'twitter:image:alt', ogImageAlt);
 
     const scriptId = 'sesifoto-route-jsonld';
     let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;
@@ -96,5 +103,5 @@ export const useSeoMeta = ({
         activeScript.parentNode.removeChild(activeScript);
       }
     };
-  }, [title, description, canonicalPath, robots, ogType, ogImage, language, jsonLdString]);
+  }, [title, description, canonicalPath, robots, ogType, ogImage, ogImageAlt, language, jsonLdString]);
 };

@@ -33,16 +33,16 @@ export const V2Footer: React.FC = () => {
 
         {/* Architectural Closing CTA + Unified Studio Handle Bar */}
         <V2Reveal>
-          <div className="grid grid-cols-1 items-end gap-10 py-20 md:py-28 lg:grid-cols-12 lg:gap-12">
+          <div className="grid grid-cols-1 items-end gap-8 py-14 md:py-28 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <h2 className="text-4xl font-semibold leading-[1.04] tracking-[-0.04em] text-white sm:text-5xl">
+              <h2 className="text-[32px] font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl sm:leading-[1.04]">
                 {headingLines.map((line, idx) => (
                   <span key={idx} className="block">
                     {line}
                   </span>
                 ))}
               </h2>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-[#A1A1AA]">
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
                 {copy.ctaSub}
               </p>
             </div>
@@ -54,11 +54,11 @@ export const V2Footer: React.FC = () => {
                   window.open(registerUrl, '_blank', 'noopener,noreferrer');
                 }}
               >
-                <div className="flex items-center justify-between gap-3 px-1 pb-2.5 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-2.5 text-xs">
                   <label htmlFor="v2-footer-studio-input" className="font-medium text-[#A1A1AA]">
                     {copy.linkPrompt}
                   </label>
-                  <span className="font-mono-v2 text-[#71717A]">
+                  <span className="truncate font-mono-v2 text-[#71717A]">
                     {previewSlug}.sesifoto.my
                   </span>
                 </div>
@@ -132,13 +132,18 @@ export const V2Footer: React.FC = () => {
             <ul className="mt-4 space-y-2.5">
               {sectionCopy.nav.links.map((item) => (
                 <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => scrollTo(item.id)}
+                  <a
+                    href={`/#${item.id}`}
+                    onClick={(e) => {
+                      if (window.location.pathname === '/') {
+                        e.preventDefault();
+                        scrollTo(item.id);
+                      }
+                    }}
                     className="text-sm text-[#D4D4D8] transition-colors hover:text-white"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>

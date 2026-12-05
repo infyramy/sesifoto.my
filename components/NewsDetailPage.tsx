@@ -22,10 +22,25 @@ const NewsDetailPage: React.FC = () => {
     const newsItem = VISIBLE_NEWS_DATA.find(item => item.slug === slug);
     const isoDate = newsItem ? toIsoDate(newsItem.date) : undefined;
 
+    const customSeoTitles: Record<string, { bm: string; en: string }> = {
+        'sesifoto-continuity-3-months': {
+            bm: 'Pelan 3 Bulan Baharu Sesifoto | Berita Sesifoto',
+            en: 'New 3-Month Studio Plans | Sesifoto News',
+        },
+        'studio-directory': {
+            bm: 'Panduan Penyenaraian Direktori Studio | Berita Sesifoto',
+            en: 'Public Studio Directory Listing Guide | Sesifoto News',
+        },
+        'whatsapp-update': {
+            bm: 'Integrasi WhatsApp API Rasmi Sesifoto | Berita Sesifoto',
+            en: 'Official Meta WhatsApp API Integration | Sesifoto News',
+        },
+    };
+
     useSeoMeta(
         newsItem
             ? {
-                  title: `${newsItem.title[language]} | Sesifoto`,
+                  title: customSeoTitles[newsItem.slug]?.[language] ?? `${newsItem.title[language]} | Sesifoto`,
                   description: newsItem.summary[language],
                   canonicalPath: `/news/${newsItem.slug}`,
                   ogType: 'article',

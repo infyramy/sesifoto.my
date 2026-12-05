@@ -29,9 +29,9 @@ export const V2OperationsGrid: React.FC = () => {
   };
 
   return (
-    <section id="v2-features" className="bg-transparent py-20 md:py-28">
+    <section id="v2-features" className="bg-transparent py-14 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start lg:gap-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left Sticky Rail: Heading + Demo CTA + Direct Settlement Anchor */}
           <div className="lg:sticky lg:top-24 lg:col-span-5">
             <V2Reveal>
@@ -105,9 +105,9 @@ export const V2OperationsGrid: React.FC = () => {
                 {copy.items.map((item, idx) => (
                   <div
                     key={item.title}
-                    className="group flex items-start gap-4 py-6 transition-colors sm:gap-5 sm:py-7"
+                    className="group flex items-start gap-4 py-4 transition-colors sm:gap-5 sm:py-7"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#111114] text-[#EA580C] transition-colors group-hover:border-[#EA580C]/40">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-[#111114] text-[#EA580C] transition-colors group-hover:border-[#EA580C]/40 sm:h-10 sm:w-10">
                       {getIcon(idx)}
                     </div>
 
@@ -116,11 +116,11 @@ export const V2OperationsGrid: React.FC = () => {
                         <h3 className="text-base font-semibold text-[#F4F4F5] sm:text-[17px]">
                           {item.title}
                         </h3>
-                        <span className="shrink-0 font-mono-v2 text-[11px] text-[#52525B]">
+                        <span className="hidden shrink-0 font-mono-v2 text-[11px] text-[#52525B] sm:inline">
                           0{idx + 1}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#A1A1AA]">
+                      <p className="mt-1 text-sm leading-relaxed text-[#A1A1AA] sm:mt-1.5">
                         {item.detail}
                       </p>
                     </div>
@@ -149,20 +149,28 @@ export const V2OperationsGrid: React.FC = () => {
                     {copy.comparison.rows.map((row) => (
                       <div
                         key={row.topic}
-                        className="grid grid-cols-1 gap-2.5 px-5 py-4 sm:grid-cols-12 sm:items-start sm:gap-3"
+                        className="grid grid-cols-1 gap-2.5 px-4 py-4 sm:grid-cols-12 sm:items-start sm:gap-3 sm:px-5"
                       >
                         <span className="font-mono-v2 text-xs text-[#71717A] sm:col-span-3">
                           {row.topic}
                         </span>
-                        <p className="text-xs leading-relaxed text-[#71717A] sm:col-span-4">
-                          {row.before}
-                        </p>
-                        <p className="flex items-start gap-2 text-xs leading-relaxed text-[#E4E4E7] sm:col-span-5">
-                          <span className="mt-0.5 shrink-0 text-[#EA580C]">
-                            <CheckIcon size={14} />
+                        <div className="sm:col-span-4">
+                          <span className="mb-0.5 block text-[11px] font-medium text-[#52525B] sm:hidden">
+                            {copy.comparison.beforeTitle}
                           </span>
-                          <span>{row.after}</span>
-                        </p>
+                          <p className="text-xs leading-relaxed text-[#71717A]">{row.before}</p>
+                        </div>
+                        <div className="sm:col-span-5">
+                          <span className="mb-0.5 block text-[11px] font-medium text-[#FF8A5C] sm:hidden">
+                            {copy.comparison.afterTitle}
+                          </span>
+                          <p className="flex items-start gap-2 text-xs leading-relaxed text-[#E4E4E7]">
+                            <span className="mt-0.5 shrink-0 text-[#EA580C]">
+                              <CheckIcon size={14} />
+                            </span>
+                            <span>{row.after}</span>
+                          </p>
+                        </div>
                       </div>
                     ))}
                   </div>
