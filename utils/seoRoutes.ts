@@ -1,7 +1,7 @@
 export type SeoLanguage = 'en' | 'bm';
 
 export const SITE_URL = 'https://sesifoto.my';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/img/sesifoto-og.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/img/sesifoto-og.png?v=2`;
 export const DEFAULT_OG_IMAGE_ALT = 'Sesifoto | Photography Studio Management System';
 
 export interface PrerenderRouteMeta {
@@ -80,7 +80,7 @@ export const BASE_ORGANIZATION_JSONLD = {
   url: `${SITE_URL}/`,
   logo: {
     '@type': 'ImageObject',
-    url: `${SITE_URL}/icon-512x512.png`,
+    url: `${SITE_URL}/icon-512x512.png?v=2`,
     width: 512,
     height: 512,
   },
