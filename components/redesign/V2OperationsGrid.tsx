@@ -86,7 +86,7 @@ export const V2OperationsGrid: React.FC = () => {
                 </div>
 
                 <a
-                  href="https://www.chip-in.asia/referral?code=P00001808"
+                  href="https://www.chip-in.asia/?ref=a9232883"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="sf-btn-primary mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C2410C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#A93709]"
