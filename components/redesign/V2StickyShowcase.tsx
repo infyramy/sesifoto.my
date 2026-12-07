@@ -2,32 +2,32 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { redesignCopy } from './redesignCopy';
 import { V2Reveal } from './V2Reveal';
-import { ArrowUpRightIcon, CheckIcon } from './Icons';
+import {
+  BellIcon,
+  CalendarIcon,
+  CheckIcon,
+  QrCodeIcon,
+  StoreIcon,
+  UsersIcon,
+} from './Icons';
 
 export const V2StickyShowcase: React.FC = () => {
   const { language } = useLanguage();
   const copy = redesignCopy[language].flow;
   const [activeIndex, setActiveIndex] = useState(0);
-  const [stageMode, setStageMode] = useState<'video' | 'interactive'>('video');
-  const [isPaused, setIsPaused] = useState(false);
-
-  // Interactive Booking Simulator State
-  const [themeIdx, setThemeIdx] = useState(0);
-  const [slotIdx, setSlotIdx] = useState(1);
-  const [extraPax, setExtraPax] = useState(true);
-
-  // Interactive Crew Payout Simulator State
-  const [rateIdx, setRateIdx] = useState(1);
-  const [splitId, setSplitId] = useState<'p40' | 'p50' | 'flat60'>('p40');
-
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const flowSectionRef = useRef<HTMLElement | null>(null);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 
   const activeStep = copy.steps[activeIndex] ?? copy.steps[0];
-  const hasInteractive = activeStep.id === 'booking' || activeStep.id === 'dashboard';
-  const showInteractive = hasInteractive && stageMode === 'interactive';
+  const tabIcon = (id: string) => {
+    if (id === 'booking') return <StoreIcon size={15} />;
+    if (id === 'qr') return <QrCodeIcon size={15} />;
+    if (id === 'hours') return <CalendarIcon size={15} />;
+    if (id === 'notifications') return <BellIcon size={15} />;
+    return <UsersIcon size={15} />;
+  };
 
   useEffect(() => {
     const el = flowSectionRef.current;
@@ -35,43 +35,27 @@ export const V2StickyShowcase: React.FC = () => {
       setShouldLoadVideo(true);
       return;
     }
+
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
         if (!entry) return;
         if (entry.isIntersecting) {
           setShouldLoadVideo(true);
-          if (!isPaused && videoRef.current?.paused) {
-            videoRef.current.play().catch(() => {});
-          }
-        } else if (videoRef.current && !videoRef.current.paused) {
-          videoRef.current.pause();
+          videoRef.current?.play().catch(() => {});
+        } else {
+          videoRef.current?.pause();
         }
       },
       { rootMargin: '250px 0px', threshold: 0 }
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [isPaused]);
+  }, []);
 
   useEffect(() => {
-    setIsPaused(false);
-    if (!hasInteractive && stageMode === 'interactive') {
-      setStageMode('video');
-    }
-  }, [activeStep.id, hasInteractive, stageMode]);
-
-  const togglePlayback = () => {
-    const el = videoRef.current;
-    if (!el) return;
-    if (el.paused) {
-      el.play().catch(() => {});
-      setIsPaused(false);
-    } else {
-      el.pause();
-      setIsPaused(true);
-    }
-  };
+    if (shouldLoadVideo) videoRef.current?.play().catch(() => {});
+  }, [activeIndex, shouldLoadVideo]);
 
   const handleSelect = (nextIdx: number) => {
     const tabEl = tabRefs.current[nextIdx];
@@ -83,7 +67,6 @@ export const V2StickyShowcase: React.FC = () => {
       inline: 'center',
       block: 'nearest',
     });
-    if (nextIdx === activeIndex) return;
     setActiveIndex(nextIdx);
   };
 
@@ -102,17 +85,6 @@ export const V2StickyShowcase: React.FC = () => {
     }
   };
 
-  const selectedTheme = copy.bookingSim.themes[themeIdx] ?? copy.bookingSim.themes[0];
-  const bookingTotal = selectedTheme.price + (extraPax ? copy.bookingSim.addOnPrice : 0);
-  const bookingDeposit = Math.round(bookingTotal * 0.5);
-
-  const selectedRate = copy.crewSim.rates[rateIdx] ?? copy.crewSim.rates[1];
-  const crewPayout =
-    splitId === 'flat60'
-      ? 60
-      : Math.round(selectedRate * (splitId === 'p50' ? 0.5 : 0.4));
-  const studioNet = selectedRate - crewPayout;
-
   return (
     <section ref={flowSectionRef} id="v2-flow" className="bg-transparent py-14 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
@@ -123,12 +95,11 @@ export const V2StickyShowcase: React.FC = () => {
             </h2>
             <p className="mt-3 text-sm text-[#A1A1AA] sm:mt-4 sm:text-base">{copy.subtitle}</p>
 
-            {/* Sliding Primary Tab Trigger with Horizontal Mobile Scroll & Keyboard Support */}
             <div className="mt-7 flex justify-center sm:mt-8">
               <div
                 role="tablist"
                 aria-label={copy.heading}
-                className="no-scrollbar flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-white/[0.08] bg-white/[0.03] p-1 sm:inline-flex"
+                className="no-scrollbar flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto sm:inline-flex"
               >
                 {copy.steps.map((step, idx) => {
                   const selected = idx === activeIndex;
@@ -150,7 +121,10 @@ export const V2StickyShowcase: React.FC = () => {
                         selected ? 'bg-[#C2410C] text-white' : 'text-[#A1A1AA] hover:text-white'
                       }`}
                     >
-                      <span>{step.tabLabel}</span>
+                      <span className="inline-flex items-center gap-2">
+                        {tabIcon(step.id)}
+                        {step.tabLabel}
+                      </span>
                     </button>
                   );
                 })}
@@ -167,286 +141,39 @@ export const V2StickyShowcase: React.FC = () => {
             aria-labelledby={`v2-flow-tab-${activeStep.id}`}
             className="grid animate-fade-in grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
           >
-              {/* Open Typographic Narrative */}
-              <div className="lg:col-span-5">
-                <h3 className="text-2xl font-semibold tracking-tight text-[#F4F4F5] sm:text-3xl">
-                  {activeStep.title}
-                </h3>
-                <p className="mt-4 text-base leading-relaxed text-[#A1A1AA]">
-                  {activeStep.description}
-                </p>
-
-                <ul className="mt-8 space-y-3.5">
-                  {activeStep.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-3 text-sm text-[#D4D4D8]">
-                      <span className="mt-0.5 shrink-0 text-[#EA580C]">
-                        <CheckIcon size={16} />
-                      </span>
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Framed Stage (Video Walkthrough or Interactive Live Calculator) */}
-              <div className="lg:col-span-7">
-                <div data-nosnippet className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0D0D10]">
-                  {/* Clean Control Bar */}
-                  <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] bg-[#111114] px-4 py-2.5">
-                    <span className="hidden font-mono-v2 text-xs text-[#8E8E98] sm:inline">
-                      {activeStep.id === 'booking' ? 'studio-demo.sesifoto.my' : activeStep.tabLabel}
+            <div className="lg:col-span-5">
+              <h3 className="text-2xl font-semibold tracking-tight text-[#F4F4F5] sm:text-3xl">
+                {activeStep.title}
+              </h3>
+              <p className="mt-4 text-base leading-relaxed text-[#A1A1AA]">
+                {activeStep.description}
+              </p>
+              <ul className="mt-8 space-y-3.5">
+                {activeStep.bullets.map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-3 text-sm text-[#D4D4D8]">
+                    <span aria-hidden="true" className="mt-0.5 shrink-0 text-[#EA580C]">
+                      <CheckIcon size={16} />
                     </span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-                    <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
-                      {hasInteractive && (
-                        <div className="inline-flex rounded-full border border-white/[0.08] bg-[#09090B] p-0.5 text-xs">
-                          <button
-                            type="button"
-                            onClick={() => setStageMode('video')}
-                            className={`rounded-full px-2.5 py-1 font-medium transition-colors ${
-                              stageMode === 'video'
-                                ? 'bg-[#C2410C] text-white'
-                                : 'text-[#A1A1AA] hover:text-white'
-                            }`}
-                          >
-                            {copy.videoModeLabel}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setStageMode('interactive')}
-                            className={`rounded-full px-2.5 py-1 font-medium transition-colors ${
-                              stageMode === 'interactive'
-                                ? 'bg-[#C2410C] text-white'
-                                : 'text-[#A1A1AA] hover:text-white'
-                            }`}
-                          >
-                            {copy.interactiveModeLabel}
-                          </button>
-                        </div>
-                      )}
-
-                      {!showInteractive && (
-                        <button
-                          type="button"
-                          onClick={togglePlayback}
-                          className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 font-mono-v2 text-[11px] text-[#A1A1AA] transition-colors hover:border-white/[0.16] hover:text-white"
-                        >
-                          {isPaused ? copy.playLabel : copy.pauseLabel}
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
-                  {!showInteractive ? (
-                    <div className="p-4 sm:p-6">
-                      <div
-                        className="mx-auto aspect-[27/25] w-full max-w-[440px] overflow-hidden rounded-xl bg-[#09090B]"
-                        style={{
-                          maskImage:
-                            'radial-gradient(ellipse 96% 96% at 50% 50%, black 82%, transparent 100%)',
-                          WebkitMaskImage:
-                            'radial-gradient(ellipse 96% 96% at 50% 50%, black 82%, transparent 100%)',
-                        }}
-                      >
-                        <video
-                          ref={videoRef}
-                          src={shouldLoadVideo ? `${activeStep.videoSrc}?v=20260307d` : undefined}
-                          autoPlay={shouldLoadVideo && !isPaused}
-                          muted
-                          loop
-                          playsInline
-                          preload={shouldLoadVideo ? 'metadata' : 'none'}
-                          aria-label={activeStep.title}
-                          className="h-full w-full object-contain"
-                        />
-                      </div>
-                    </div>
-                  ) : activeStep.id === 'booking' ? (
-                    <div className="p-5 sm:p-8">
-                      <div className="space-y-6">
-                        <div>
-                          <p className="text-xs font-medium text-[#A1A1AA]">
-                            {copy.bookingSim.themeLabel}
-                          </p>
-                          <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                            {copy.bookingSim.themes.map((theme, i) => {
-                              const selected = i === themeIdx;
-                              return (
-                                <button
-                                  key={theme.name}
-                                  type="button"
-                                  onClick={() => setThemeIdx(i)}
-                                  className={`rounded-xl border p-3 text-left transition-colors ${
-                                    selected
-                                      ? 'border-[#EA580C] bg-[#EA580C]/10 text-white'
-                                      : 'border-white/[0.08] bg-[#141417] text-[#D4D4D8] hover:border-white/[0.16]'
-                                  }`}
-                                >
-                                  <p className="text-sm font-medium">{theme.name}</p>
-                                  <p className="mt-1 font-mono-v2 text-xs text-[#A1A1AA]">
-                                    RM{theme.price}
-                                  </p>
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                        <div>
-                          <p className="text-xs font-medium text-[#A1A1AA]">
-                            {copy.bookingSim.slotLabel}
-                          </p>
-                          <div className="mt-2.5 flex flex-wrap gap-2">
-                            {copy.bookingSim.slots.map((slot, i) => {
-                              const selected = i === slotIdx;
-                              return (
-                                <button
-                                  key={slot}
-                                  type="button"
-                                  onClick={() => setSlotIdx(i)}
-                                  className={`rounded-lg border px-3 py-1.5 font-mono-v2 text-xs transition-colors ${
-                                    selected
-                                      ? 'border-[#C2410C] bg-[#C2410C] font-semibold text-white'
-                                      : 'border-white/[0.08] bg-[#141417] text-[#D4D4D8] hover:border-white/[0.18]'
-                                  }`}
-                                >
-                                  {slot}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                        <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#141417] px-4 py-3">
-                          <label
-                            htmlFor="v2-sim-extra-pax"
-                            className="cursor-pointer text-sm text-[#D4D4D8]"
-                          >
-                            {copy.bookingSim.addOnLabel}{' '}
-                            <span className="font-mono-v2 text-xs text-[#8E8E98]">
-                              +RM{copy.bookingSim.addOnPrice}
-                            </span>
-                          </label>
-                          <input
-                            id="v2-sim-extra-pax"
-                            type="checkbox"
-                            checked={extraPax}
-                            onChange={(e) => setExtraPax(e.target.checked)}
-                            className="h-4 w-4 accent-[#EA580C]"
-                          />
-                        </div>
-
-                        <div className="flex flex-col justify-between gap-4 border-t border-white/[0.08] pt-5 sm:flex-row sm:items-end">
-                          <div className="flex items-baseline gap-6">
-                            <div>
-                              <p className="text-xs text-[#8E8E98]">
-                                {copy.bookingSim.totalLabel}
-                              </p>
-                              <p className="font-mono-v2 text-2xl font-semibold text-white tabular-nums">
-                                RM{bookingTotal}
-                              </p>
-                            </div>
-                            <div>
-                              <p className="text-xs text-[#8E8E98]">
-                                {copy.bookingSim.depositLabel}
-                              </p>
-                              <p className="font-mono-v2 text-lg font-medium text-[#FF8A5C] tabular-nums">
-                                RM{bookingDeposit}
-                              </p>
-                            </div>
-                          </div>
-
-                          <a
-                            href="https://studio-demo.sesifoto.my"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group sf-btn-primary inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#C2410C] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#A93709] sm:w-auto sm:py-2"
-                          >
-                            <span>{copy.bookingSim.demoAction}</span>
-                            <ArrowUpRightIcon size={14} className="sf-arrow-diag" />
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="p-5 sm:p-8">
-                      <div className="space-y-6">
-                        <div>
-                          <p className="text-xs font-medium text-[#A1A1AA]">
-                            {copy.crewSim.sessionLabel}
-                          </p>
-                          <div className="mt-2.5 flex flex-wrap gap-2">
-                            {copy.crewSim.rates.map((rate, i) => {
-                              const selected = i === rateIdx;
-                              return (
-                                <button
-                                  key={rate}
-                                  type="button"
-                                  onClick={() => setRateIdx(i)}
-                                  className={`rounded-lg border px-4 py-2 font-mono-v2 text-sm transition-colors ${
-                                    selected
-                                      ? 'border-[#EA580C] bg-[#EA580C]/15 font-semibold text-white'
-                                      : 'border-white/[0.08] bg-[#141417] text-[#D4D4D8] hover:border-white/[0.18]'
-                                  }`}
-                                >
-                                  RM{rate}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                        <div>
-                          <p className="text-xs font-medium text-[#A1A1AA]">
-                            {copy.crewSim.splitLabel}
-                          </p>
-                          <div className="mt-2.5 flex flex-wrap gap-2">
-                            {copy.crewSim.splits.map((rule) => {
-                              const selected = rule.id === splitId;
-                              return (
-                                <button
-                                  key={rule.id}
-                                  type="button"
-                                  onClick={() => setSplitId(rule.id)}
-                                  className={`rounded-lg border px-4 py-2 text-xs font-medium transition-colors ${
-                                    selected
-                                      ? 'border-[#C2410C] bg-[#C2410C] text-white'
-                                      : 'border-white/[0.08] bg-[#141417] text-[#D4D4D8] hover:border-white/[0.18]'
-                                  }`}
-                                >
-                                  {rule.label}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                        <div className="grid grid-cols-1 gap-4 border-t border-white/[0.08] pt-5 sm:grid-cols-2">
-                          <div className="rounded-xl border border-white/[0.08] bg-[#141417] p-4">
-                            <p className="text-xs text-[#8E8E98]">
-                              {copy.crewSim.photographerPayLabel}
-                            </p>
-                            <p className="mt-1 font-mono-v2 text-2xl font-semibold text-[#FF8A5C] tabular-nums">
-                              RM{crewPayout}
-                            </p>
-                          </div>
-
-                          <div className="rounded-xl border border-white/[0.08] bg-[#141417] p-4">
-                            <p className="text-xs text-[#8E8E98]">
-                              {copy.crewSim.studioNetLabel}
-                            </p>
-                            <p className="mt-1 font-mono-v2 text-2xl font-semibold text-white tabular-nums">
-                              RM{studioNet}
-                            </p>
-                          </div>
-                        </div>
-
-                        <p className="text-xs text-[#8E8E98]">{copy.crewSim.note}</p>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
+            <div className="lg:col-span-7">
+              <video
+                ref={videoRef}
+                key={activeStep.id}
+                src={shouldLoadVideo ? `${activeStep.videoSrc}?v=20260307d` : undefined}
+                autoPlay={shouldLoadVideo}
+                muted
+                loop
+                playsInline
+                preload={shouldLoadVideo ? 'metadata' : 'none'}
+                aria-label={activeStep.title}
+                className="mx-auto block max-h-[560px] w-full object-contain"
+              />
+            </div>
           </div>
         </div>
       </div>

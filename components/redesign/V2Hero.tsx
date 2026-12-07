@@ -101,8 +101,8 @@ export const V2Hero: React.FC = () => {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         {/* Centered Editorial Hero Copy — rendered immediately visible for zero LCP render delay */}
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <h1 className="sf-hero-rise text-[36px] font-semibold leading-[1.06] tracking-[-0.04em] text-white sm:text-6xl md:text-[68px] md:leading-[1.04]">
+        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+          <h1 className="sf-hero-rise text-[26px] font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl md:text-6xl lg:text-[68px] md:leading-[1.04]">
             {headlineLines.map((line, idx) => (
               <span key={idx} className="block">
                 {line}
@@ -188,7 +188,7 @@ export const V2Hero: React.FC = () => {
                 <span className="h-1.5 w-1.5 rounded-full bg-[#FB923C]" aria-hidden="true" />
                 {copy.badge}
               </span>
-              <span className="truncate text-[#D4D4D8] transition-colors group-hover:text-white sm:hidden">
+              <span className="max-w-[190px] whitespace-normal text-left text-[10px] leading-tight text-[#D4D4D8] transition-colors group-hover:text-white sm:hidden">
                 {copy.compactMetricsLine}
               </span>
               <span className="hidden text-[#D4D4D8] transition-colors group-hover:text-white sm:inline">

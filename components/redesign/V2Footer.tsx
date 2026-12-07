@@ -33,8 +33,12 @@ export const V2Footer: React.FC = () => {
 
         {/* Architectural Closing CTA + Unified Studio Handle Bar */}
         <V2Reveal>
-          <div className="grid grid-cols-1 items-end gap-8 py-14 md:py-28 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
+          <div className="relative isolate my-12 grid grid-cols-1 items-end gap-8 overflow-hidden rounded-3xl border border-white/[0.1] bg-[#111114] px-5 py-8 shadow-[0_32px_100px_-60px_rgba(234,88,12,0.55)] sm:my-16 sm:px-9 sm:py-10 md:my-20 md:px-12 md:py-14 lg:grid-cols-12 lg:gap-12">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 -z-10 h-80 w-80 rounded-full bg-[#C2410C]/[0.12] blur-3xl" />
+            <div className="relative lg:col-span-6">
+              <p className="mb-4 font-mono-v2 text-[10px] uppercase tracking-[0.2em] text-[#FF8A5C] sm:text-xs">
+                {language === 'bm' ? 'Self booking sesifoto' : 'sesifoto self booking'}
+              </p>
               <h2 className="text-[32px] font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl sm:leading-[1.04]">
                 {headingLines.map((line, idx) => (
                   <span key={idx} className="block">
@@ -47,7 +51,7 @@ export const V2Footer: React.FC = () => {
               </p>
             </div>
 
-            <div className="lg:col-span-6 lg:pb-1">
+            <div className="relative lg:col-span-6 lg:pb-1">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();

@@ -392,7 +392,7 @@ export const translations = {
       faq: 'Soalan Lazim',
       directory: 'Direktori',
       signin: 'Log Masuk',
-      getStarted: 'Daftar Sekarang',
+      getStarted: 'Mula sekarang',
       news: 'Berita',
       support: 'Bantuan'
     },
@@ -425,7 +425,7 @@ export const translations = {
       titleLine1: 'Mudahkan Urusan Tempahan',
       titleLine2: 'Studio Foto Anda.',
       subtitle: 'Urus tempahan, bayaran dan pelanggan dalam satu sistem. Pelanggan tempah dan bayar sendiri, anda cuma pantau di dashboard.',
-      startTrial: 'Daftar Sekarang',
+      startTrial: 'Mula sekarang',
       viewShowreel: 'Log Masuk →',
       noCard: 'Tiada kad kredit',
       trialDays: 'Daftar atau log masuk',
@@ -652,7 +652,7 @@ export const translations = {
             "Notifikasi E-mel Automatik",
             "Laporan Jualan & Pendapatan"
           ],
-          cta: "Daftar Sekarang"
+          cta: "Mula sekarang"
         },
         {
           name: "Pakej Prime",
@@ -668,7 +668,7 @@ export const translations = {
             "Analitik Pendapatan Lanjutan",
             "Sokongan Keutamaan & Onboarding"
           ],
-          cta: "Daftar Sekarang",
+          cta: "Mula sekarang",
           popular: true
         }
       ]
@@ -712,7 +712,7 @@ export const translations = {
         badge: 'Dibina untuk studio fotografi',
         titleLine1: 'Urus studio dalam satu tempat.',
         titleLine2: 'Tempahan, bayaran, dan jadual bergerak lebih lancar.',
-        primaryCta: 'Daftar atau Login'
+        primaryCta: 'Mula sekarang'
       },
       preFooterTitle: 'Sistem Tempahan All-in-One',
       preFooterSubtitle: 'Semua yang anda perlukan untuk mengurus jadual, bayaran, dan pelanggan dengan mudah di satu tempat.',

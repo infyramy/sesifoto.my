@@ -76,7 +76,7 @@ const Pricing: React.FC = () => {
                   )}
                 </div>
               </div>
-              <a href="https://office.sesifoto.my/register" target="_blank" rel="noopener noreferrer" className="mx-auto mt-5 flex min-h-12 w-full max-w-xs items-center justify-center gap-2 rounded-full bg-[#C2410C] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#9a3412] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500">{bm ? 'Daftar Sekarang' : 'Get started'} <ArrowRight size={16} aria-hidden="true" /></a>
+              <a href="https://office.sesifoto.my/register" target="_blank" rel="noopener noreferrer" className="mx-auto mt-5 flex min-h-12 w-full max-w-xs items-center justify-center gap-2 rounded-full bg-[#C2410C] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#9a3412] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500">{bm ? 'Mula sekarang' : 'Get started'} <ArrowRight size={16} aria-hidden="true" /></a>
             </div>
             <div className="border-t border-slate-200 px-6 py-7 dark:border-white/10 sm:px-9 sm:py-8">
               <h3 className="text-sm font-medium text-slate-500 dark:text-slate-400">{bm ? 'Dalam pakej ini' : 'In this plan'}</h3>

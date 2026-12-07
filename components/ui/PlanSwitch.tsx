@@ -77,7 +77,7 @@ export default function PlanSwitch() {
         <motion.p key={plan.months} initial={reduceMotion ? false : { y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 420, damping: 32 }} className="mt-2 text-sm text-slate-600 dark:text-slate-400">RM{plan.total.toLocaleString('en-MY')} untuk {plan.months} bulan, dibayar di awal</motion.p>
         <ul className="mt-5 space-y-3 text-sm text-slate-700 dark:text-slate-300"><li className="flex items-center gap-2"><Check size={16} className="text-studio-primary" />Tempahan tanpa had</li><li className="flex items-center gap-2"><Check size={16} className="text-studio-primary" />Kalendar dan bayaran online</li></ul>
       </div>
-      <a href="https://office.sesifoto.my/register" target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center rounded-full bg-[#c2410c] px-5 text-sm font-semibold text-white hover:bg-[#9a3412] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500">Daftar Sekarang</a>
+      <a href="https://office.sesifoto.my/register" target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center rounded-full bg-[#c2410c] px-5 text-sm font-semibold text-white hover:bg-[#9a3412] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500">Mula sekarang</a>
     </div>
   );
 }

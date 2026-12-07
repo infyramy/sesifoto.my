@@ -29,17 +29,17 @@ export const redesignHeroCopy: Record<Language, RedesignHeroCopy> = {
     directoryCta: 'Browse studio directory',
   },
   bm: {
-    badge: 'RAYA 2026',
-    headline: 'Kurang kerja admin,\nlebih tempahan.',
+    badge: 'Musim Raya 2026',
+    headline: 'Pelanggan booking sendiri.\nStudio fokus pada sesi foto.',
     subtitle:
-      'Sesifoto mengurus tempahan studio 24/7, bayaran FPX terus melalui CHIP, dan pas QR ketibaan supaya pasukan anda fokus pada penggambaran.',
-    primaryCta: 'Mula bersama Sesifoto',
-    secondaryCta: 'Lihat demo langsung',
+      'Pelanggan pilih set, tempah slot dan buat bayaran sendiri. Team studio boleh fokus pada sesi foto.',
+    primaryCta: 'Mula sekarang',
+    secondaryCta: 'Cuba demo',
     snapshotAlt:
       'Paparan dashboard Sesifoto menunjukkan jualan studio, tempahan, penggunaan slot dan tindakan pantas',
-    metricsLine: '20k+ tempahan dan RM 3.16J+ jualan studio diurus',
-    compactMetricsLine: '20k+ tempahan · RM 3.16J+ jualan',
-    studiosLabel: 'Dipercayai studio fotografi seluruh Malaysia',
+    metricsLine: '20k+ tempahan · RM3.16 juta+ jualan studio',
+    compactMetricsLine: '20k+ tempahan · RM3.16 juta+ jualan studio',
+    studiosLabel: 'Dipercayai studio fotografi di Malaysia.',
     directoryCta: 'Lihat direktori studio',
   },
 };

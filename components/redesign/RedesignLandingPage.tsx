@@ -179,16 +179,16 @@ const RedesignLandingPage: React.FC = () => {
             <SectionDivider />
 
             <Suspense fallback={<SectionPlaceholder />}>
+              <V2TaglineReveal />
+            </Suspense>
+            <SectionDivider />
+
+            <Suspense fallback={<SectionPlaceholder />}>
               <V2StudiosBand />
             </Suspense>
             <SectionDivider />
 
             <DeferredGallerySection />
-            <SectionDivider />
-
-            <Suspense fallback={<SectionPlaceholder />}>
-              <V2TaglineReveal />
-            </Suspense>
             <SectionDivider />
 
             <Suspense fallback={<SectionPlaceholder />}>

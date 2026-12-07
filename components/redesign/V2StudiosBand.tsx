@@ -7,81 +7,73 @@ import { ArrowUpRightIcon } from './Icons';
 export const V2StudiosBand: React.FC = () => {
   const { language } = useLanguage();
   const copy = redesignCopy[language].studios;
-  const marqueeCards = [...copy.cards, ...copy.cards];
 
   return (
-    <section id="v2-studios" className="overflow-x-clip bg-transparent py-14 md:py-28">
+    <section id="v2-studios" className="bg-transparent py-16 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <V2Reveal>
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-[#F4F4F5] sm:text-4xl">
+            <p className="font-mono-v2 text-xs uppercase tracking-[0.18em] text-[#FF8A5C]">
+              {language === 'bm' ? 'Studio yang menggunakan sesifoto' : 'Studios using sesifoto'}
+            </p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#F4F4F5] sm:text-4xl">
               {copy.heading}
             </h2>
             <p className="mt-3 text-sm text-[#A1A1AA] sm:mt-4 sm:text-base">{copy.subtitle}</p>
           </div>
         </V2Reveal>
-      </div>
 
-      {/* Single-Row Continuous Moving Marquee */}
-      <div
-        data-nosnippet
-        className="mx-auto mt-10 max-w-[1440px] touch-pan-y overflow-hidden md:mt-14"
-        style={{
-          maskImage:
-            'linear-gradient(to right, transparent, black 4%, black 96%, transparent)',
-          WebkitMaskImage:
-            'linear-gradient(to right, transparent, black 4%, black 96%, transparent)',
-        }}
-      >
-        <div className="v2-studios-marquee flex w-max items-stretch gap-6">
-          {marqueeCards.map((item, idx) => {
-            const isDuplicate = idx >= copy.cards.length;
-            return (
-              <article
-                key={`${item.studio}-${idx}`}
-                aria-hidden={isDuplicate}
-                className="flex w-[280px] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111114] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.16] sm:w-[360px]"
-              >
-                <div className="aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#18181B]">
-                  <img
-                    src={item.image}
-                    alt={isDuplicate ? '' : item.studio}
-                    loading="lazy"
-                    decoding="async"
-                    width={640}
-                    height={480}
-                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
-                  />
-                </div>
-
-                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-                  <p className="text-sm leading-relaxed text-[#D4D4D8]">“{item.quote}”</p>
-
-                  <div className="mt-6 flex items-end justify-between gap-2">
-                    <div className="min-w-0">
-                      <h3 className="truncate text-sm font-semibold text-[#F4F4F5]">
-                        {item.studio}
-                      </h3>
-                      <p className="mt-0.5 truncate text-xs text-[#94949E]">{item.owner}</p>
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-4 lg:gap-5">
+          {copy.cards.map((item, idx) => (
+            <V2Reveal key={item.studio} delayMs={idx * 45}>
+              <figure className="flex h-full flex-col">
+                <div className="relative flex-1 rounded-2xl border border-white/[0.12] bg-[#111114] p-5 after:absolute after:-bottom-[6px] after:left-7 after:h-[11px] after:w-[11px] after:rotate-45 after:border-b after:border-r after:border-white/[0.12] after:bg-[#111114] after:content-[''] sm:p-6">
+                  <div className="mb-5 flex items-center justify-between gap-3">
+                    <div className={`flex h-8 w-fit items-center ${item.studio === 'Visual Diaries' ? 'rounded bg-white px-2' : ''}`}>
+                      <img
+                        src={item.logo}
+                        alt={`${item.studio} logo`}
+                        loading="lazy"
+                        decoding="async"
+                        onError={(event) => {
+                          event.currentTarget.classList.add('hidden');
+                          event.currentTarget.nextElementSibling?.classList.remove('hidden');
+                        }}
+                        className="h-8 max-w-[120px] object-contain object-left"
+                      />
+                      <span className="hidden text-xs font-semibold text-white">{item.studio}</span>
                     </div>
-
-                    {item.sourceUrl && (
-                      <a
-                        href={item.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        tabIndex={isDuplicate ? -1 : undefined}
-                        className="group inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#FF8A5C] transition-colors hover:text-[#EA580C]"
-                      >
-                        <span>Threads</span>
-                        <ArrowUpRightIcon size={12} className="sf-arrow-diag" />
-                      </a>
-                    )}
+                    <span aria-hidden="true" className="h-8 shrink-0 font-serif text-5xl leading-none text-[#FF8A5C]">“</span>
                   </div>
+                  <blockquote className="text-[15px] leading-relaxed text-[#E4E4E7]">{item.quote}</blockquote>
                 </div>
-              </article>
-            );
-          })}
+                <figcaption className="mt-5 flex items-start justify-between gap-3 px-5 sm:px-6">
+                  <div className="min-w-0">
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-1 text-sm font-semibold text-white hover:text-[#FF8A5C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C]"
+                    >
+                      {item.owner.split(' · ')[0]}
+                      <ArrowUpRightIcon size={13} className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                    <p className="mt-1 text-xs text-[#A1A1AA]">{item.studio}</p>
+                  </div>
+                  {item.sourceUrl && (
+                    <a
+                      href={item.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 pt-1 text-xs text-[#A1A1AA] underline decoration-white/20 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C]"
+                    >
+                      {language === 'bm' ? 'Sumber' : 'Source'}
+                    </a>
+                  )}
+                </figcaption>
+              </figure>
+            </V2Reveal>
+          ))}
         </div>
       </div>
     </section>

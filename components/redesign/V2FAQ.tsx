@@ -17,7 +17,9 @@ export const V2FAQ: React.FC = () => {
             <h2 className="text-3xl font-semibold tracking-tight text-[#F4F4F5] sm:text-4xl">
               {copy.heading}
             </h2>
-            <p className="mt-3 text-sm text-[#A1A1AA] sm:mt-4 sm:text-base">{copy.subtitle}</p>
+            {copy.subtitle && (
+              <p className="mt-3 text-sm text-[#A1A1AA] sm:mt-4 sm:text-base">{copy.subtitle}</p>
+            )}
           </div>
         </V2Reveal>
 

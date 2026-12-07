@@ -82,26 +82,13 @@ export interface RedesignCopy {
       owner: string;
       quote: string;
       image: string;
+      logo: string;
+      link: string;
       sourceUrl?: string;
     }[];
   };
   gallery: {
     heading: string;
-    subtitle: string;
-    inspectHint: string;
-    directoryCta: string;
-    closeLabel: string;
-    filters: { id: 'all' | 'bts' | 'sets'; label: string }[];
-    items: {
-      id: string;
-      studio: string;
-      location: string;
-      caption: string;
-      tag: string;
-      category: 'bts' | 'sets';
-      image: string;
-      imagePosition?: string;
-    }[];
   };
   tagline: {
     lines: string[];
@@ -123,16 +110,6 @@ export interface RedesignCopy {
     cta: string;
     zeroCommissionNote: string;
     included: string[];
-    roi: {
-      heading: string;
-      subtitle: string;
-      volumeOptions: number[];
-      avgSession: number;
-      bookingsLabel: string;
-      grossLabel: string;
-      savedLabel: string;
-      commissionLabel: string;
-    };
     customTitle: string;
     customDesc: string;
     customItems: string[];
@@ -366,6 +343,8 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
       cards: [
         {
           studio: 'Stitch & Shutter Studio',
+          logo: '/img/stitch shutter.svg',
+          link: 'https://stitchshutter.sesifoto.my',
           owner: 'Faiz Firdaus · Semenyih',
           quote:
             'Borang tempahan lengkap semua butiran ada. Boleh ubah tarikh, agih jurugambar terus dikira, dan bangun pagi sudah ada tempahan masuk.',
@@ -373,6 +352,8 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
         },
         {
           studio: 'Sedetik Studio',
+          logo: '/img/sedetik.png',
+          link: 'https://sedetikstudio.sesifoto.my',
           owner: 'Shahrul Hazmi · Johor Bahru',
           quote:
             'Dua musim berjaya bersama Sesifoto menguruskan ribuan tempahan. Sokongan teknikal pantas memberi maklum balas bila ada isu.',
@@ -381,6 +362,8 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
         },
         {
           studio: 'Enta Tajir Studio',
+          logo: 'https://cdn.sesifoto.my/logos/485bab97-3117-4950-9635-793cea25ae23-fe07981350c5c8aeb0096da0eafbad48.webp',
+          link: 'https://entatajir.sesifoto.my',
           owner: 'Wan Alif Asyraf · Ampang Jaya',
           quote:
             'Sejak menggunakan Sesifoto, hilang sakit kepala urus booking. Dari booking, admin, photographer hingga customer semua berfungsi lancar dan tiada double booking.',
@@ -389,6 +372,8 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
         },
         {
           studio: 'Visual Diaries',
+          logo: '/img/vd.svg',
+          link: 'https://www.instagram.com/the_visualdiaries/',
           owner: 'Visual Diaries Photography',
           quote:
             'Sesifoto bantu susun tempahan dengan lebih jelas. Pelanggan nampak slot, pasukan mudah semak jadual dan urusan jadi lebih kemas.',
@@ -397,98 +382,7 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
       ],
     },
     gallery: {
-      heading: 'Memories captured across studios.',
-      subtitle: 'Inside shoot days, behind-the-scenes counters, and custom storefronts built by Malaysian studios.',
-      inspectHint: 'Hover to spotlight · Click any frame to expand',
-      directoryCta: 'Explore studio directory',
-      closeLabel: 'Close gallery preview',
-      filters: [
-        { id: 'all', label: 'All moments' },
-        { id: 'bts', label: 'Behind the scenes' },
-        { id: 'sets', label: 'Studio sets' },
-      ],
-      items: [
-        {
-          id: 'sedetik',
-          studio: 'Sedetik Studio',
-          location: 'Johor Bahru, Johor',
-          caption: 'Reception laptop running live Sesifoto bookings right beside the shoot floor.',
-          tag: 'Live shoot floor',
-          category: 'bts',
-          image: '/previews/sedetik.webp',
-          imagePosition: 'object-[50%_46%]',
-        },
-        {
-          id: 'ofwg',
-          studio: 'OFWG × Rimbunan',
-          location: 'Johor Bahru, Johor',
-          caption: 'Warm family group portraits framed on shoot day.',
-          tag: 'Family portrait',
-          category: 'sets',
-          image: '/previews/ofwgxrimbunan.webp',
-          imagePosition: 'object-left-top',
-        },
-        {
-          id: 'stitch',
-          studio: 'Stitch & Shutter Studio',
-          location: 'Semenyih, Selangor',
-          caption: 'Monthly studio calendar tracking peak-season bookings across the desk.',
-          tag: 'Peak season desk',
-          category: 'bts',
-          image: '/previews/stitch.webp',
-          imagePosition: 'object-[50%_50%]',
-        },
-        {
-          id: 'filltheframe',
-          studio: 'Fill The Frame Studio',
-          location: 'Cyberjaya, Selangor',
-          caption: 'Clean, airy minimalist studio set built for family sessions.',
-          tag: 'Minimalist set',
-          category: 'sets',
-          image: '/previews/filltheframestudio.webp',
-          imagePosition: 'object-left-top',
-        },
-        {
-          id: 'vd',
-          studio: 'Visual Diaries',
-          location: 'Selangor',
-          caption: 'Family portrait session paired with real-time slot monitoring at reception.',
-          tag: 'Live day schedule',
-          category: 'bts',
-          image: '/previews/vd.webp',
-          imagePosition: 'object-[50%_48%]',
-        },
-        {
-          id: 'recce',
-          studio: 'Recce Studio',
-          location: 'Shah Alam, Selangor',
-          caption: 'Classic heritage room backdrop featured on their Sesifoto booking site.',
-          tag: 'Heritage set',
-          category: 'sets',
-          image: '/previews/reccestudio.webp',
-          imagePosition: 'object-top',
-        },
-        {
-          id: 'memora',
-          studio: 'Memora Studio',
-          location: 'Putrajaya',
-          caption: 'Editorial monochrome portrait aesthetic with streamlined self-booking.',
-          tag: 'Monochrome editorial',
-          category: 'sets',
-          image: '/previews/memorastudio.webp',
-          imagePosition: 'object-left-top',
-        },
-        {
-          id: 'ohsnap',
-          studio: 'Studio by Oh Snap',
-          location: 'Sepang, Selangor',
-          caption: 'Cozy kampung living-room backdrop styled for full family gatherings.',
-          tag: 'Classic kampung set',
-          category: 'sets',
-          image: '/previews/studiobyohsnappictures.webp',
-          imagePosition: 'object-top',
-        },
-      ],
+      heading: 'Studio booking page examples.',
     },
     tagline: {
       lines: [
@@ -520,16 +414,6 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
         'Discount codes & referrals',
         'Sales reports & CSV export',
       ],
-      roi: {
-        heading: 'Zero commission on seasonal volume',
-        subtitle: 'Estimated savings at RM180 average shoot versus a 5% marketplace cut.',
-        volumeOptions: [50, 150, 400],
-        avgSession: 180,
-        bookingsLabel: 'Seasonal bookings',
-        grossLabel: 'Estimated gross',
-        savedLabel: 'Commission avoided (5%)',
-        commissionLabel: 'Sesifoto booking fee',
-      },
       customTitle: 'Custom & Multi Branch',
       customDesc: 'Tailored setups for multi branch studios needing custom white label domains.',
       customItems: [
@@ -575,9 +459,9 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
       ],
     },
     footer: {
-      ctaHeading: 'Ready for your\nnext shoot season.',
-      ctaSub: 'Open your studio booking page and collect confirmed payments in minutes.',
-      ctaBtn: 'Claim link',
+      ctaHeading: 'Open your own\nstudio booking page.',
+      ctaSub: 'Set up a booking website around your packages, schedule, and studio workflow.',
+      ctaBtn: 'Get started',
       linkPrompt: 'Reserve your booking URL',
       linkPlaceholder: 'yourstudio',
       linkHelper: 'Custom subdomain included on every plan.',
@@ -606,34 +490,34 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
         { id: 'v2-faq', label: 'Soalan' },
       ],
       signIn: 'Log masuk',
-      cta: 'Daftar',
+      cta: 'Mula sekarang',
       classicLabel: 'Asal',
       directoryLabel: 'Direktori',
     },
     hero: {
-      badge: 'RAYA 2026',
-      headline: 'Kurang kerja admin,\nlebih tempahan.',
+      badge: 'Musim Raya 2026',
+      headline: 'Pelanggan booking sendiri.\nStudio fokus pada sesi foto.',
       subtitle:
-        'Sesifoto mengurus tempahan studio 24/7, bayaran FPX terus melalui CHIP, dan pas QR ketibaan supaya pasukan anda fokus pada penggambaran.',
-      primaryCta: 'Mula bersama Sesifoto',
-      secondaryCta: 'Lihat demo langsung',
+        'Pelanggan pilih set, tempah slot dan buat bayaran sendiri. Team studio boleh fokus pada sesi foto.',
+      primaryCta: 'Mula sekarang',
+      secondaryCta: 'Cuba demo',
       snapshotAlt: 'Paparan dashboard Sesifoto menunjukkan jualan studio, tempahan, penggunaan slot dan tindakan pantas',
-      metricsLine: '20k+ tempahan dan RM 3.16J+ jualan studio diurus',
-      compactMetricsLine: '20k+ tempahan · RM 3.16J+ jualan',
-      studiosLabel: 'Dipercayai studio fotografi seluruh Malaysia',
+      metricsLine: '20k+ tempahan · RM3.16 juta+ jualan studio',
+      compactMetricsLine: '20k+ tempahan · RM3.16 juta+ jualan studio',
+      studiosLabel: 'Dipercayai studio fotografi di Malaysia.',
       directoryCta: 'Lihat direktori studio',
     },
     flow: {
-      heading: 'Daripada pautan ke kaunter studio.',
-      subtitle: 'Pilih setiap langkah untuk melihat bagaimana tempahan bergerak automatik.',
-      videoModeLabel: 'Paparan aliran',
-      interactiveModeLabel: 'Cuba interaktif',
-      pauseLabel: 'Jeda',
+      heading: 'Dari tempahan hingga sesi foto.',
+      subtitle: 'Ikuti proses pelanggan, daripada memilih set hingga check-in di studio.',
+      videoModeLabel: 'Cara ia berfungsi',
+      interactiveModeLabel: 'Cuba sendiri',
+      pauseLabel: 'Pause',
       playLabel: 'Main',
       bookingSim: {
-        themeLabel: 'Pilih tema sesi',
-        slotLabel: 'Slot masa kosong',
-        addOnLabel: 'Tambah ahli',
+        themeLabel: 'Pilih set',
+        slotLabel: 'Slot tersedia',
+        addOnLabel: 'Tambah pax',
         addOnPrice: 25,
         themes: [
           { name: 'Minimalist Raya', price: 180 },
@@ -641,13 +525,13 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
           { name: 'Family Studio', price: 280 },
         ],
         slots: ['10:00 AM', '11:30 AM', '02:00 PM', '04:30 PM'],
-        totalLabel: 'Jumlah sesi',
+        totalLabel: 'Jumlah bayaran',
         depositLabel: 'Deposit 50% hari ini',
-        demoAction: 'Buka aliran tempahan penuh',
+        demoAction: 'Lihat booking penuh',
       },
       crewSim: {
-        sessionLabel: 'Nilai pakej selesai',
-        splitLabel: 'Tetapan upah kru',
+        sessionLabel: 'Nilai pakej yang selesai',
+        splitLabel: 'Tetapan upah photographer',
         rates: [180, 250, 350],
         splits: [
           { id: 'p40', label: 'Kadar 40%' },
@@ -656,145 +540,147 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
         ],
         photographerPayLabel: 'Upah jurugambar',
         studioNetLabel: 'Baki bersih studio',
-        note: 'Dikira automatik bagi setiap sesi yang didaftar masuk.',
+        note: 'Upah dikira bagi setiap sesi yang selesai.',
       },
       steps: [
         {
           id: 'booking',
-          tabLabel: 'Laman tempahan',
-          title: 'Laman tempahan layan diri aktif 24 jam.',
+          tabLabel: 'Booking',
+          title: 'Tempahan dibuka 24 jam.',
           description:
-            'Pelanggan melihat tema studio, memilih tarikh serta slot masa tersedia, menambah ahli atau pilihan tambahan dan membayar terus di telefon.',
+            'Pelanggan pilih set, tarikh dan slot, tentukan jumlah pax serta add-on, kemudian buat bayaran online.',
           bullets: [
-            'Subdomain studio khas disertakan',
-            'Sokongan bayaran deposit atau penuh',
-            'Kemas kini automatik tarikh tutup dan rehat',
+            'Website booking dengan link sendiri',
+            'Deposit atau bayaran penuh',
+            'Tetapkan waktu operasi, rehat dan hari tutup',
           ],
           videoSrc: '/remotion/AntimatedBookingPage.mp4',
         },
         {
           id: 'qr',
-          tabLabel: 'Kunci slot & QR',
-          title: 'Penguncian slot segera beserta pas QR ketibaan.',
+          tabLabel: 'Slot & QR',
+          title: 'Slot dan QR check-in.',
           description:
-            'Bayaran yang disahkan terus mengunci slot masa pada sistem supaya tiada pertindihan berlaku, sambil menjana pas pengesahan QR.',
+            'Selepas bayaran disahkan, slot ditempah dan QR check-in dijana secara automatik.',
           bullets: [
-            'Mengelakkan pertindihan slot secara kekal',
-            'Token QR unik bagi setiap sesi disahkan',
-            'Semakan pantas semasa ketibaan di kaunter',
+            'Slot ditempah selepas bayaran disahkan',
+            'QR check-in untuk setiap tempahan',
+            'Semak booking pelanggan di kaunter',
           ],
           videoSrc: '/remotion/AnimatedBookingCard.mp4',
         },
         {
           id: 'hours',
-          tabLabel: 'Waktu operasi',
-          title: 'Jadual operasi fleksibel dan waktu rehat studio.',
+          tabLabel: 'Jadual studio',
+          title: 'Tetapkan jadual dan waktu rehat studio.',
           description:
-            'Tetapkan waktu operasi harian mengikut cawangan, rehat berjadual seperti Buka Puasa, tarikh tutup dan kadar harga khas dengan mudah.',
+            'Tetapkan waktu operasi mengikut cawangan, waktu rehat, tarikh tutup dan harga khas.',
           bullets: [
-            'Jadual harian cawangan & jarak masa kemas',
-            'Sekatan rehat automatik merentas bilik studio',
-            'Tarikh tutup & kadar puncak hujung minggu',
+            'Jadual operasi bagi setiap cawangan',
+            'Shared timing untuk ruang yang digunakan bersama',
+            'Tetapkan tarikh studio tidak beroperasi',
           ],
           videoSrc: '/remotion/AnimatedOperatingHours.mp4',
         },
         {
           id: 'notifications',
           tabLabel: 'Notifikasi',
-          title: 'Resit emel automatik dan peringatan WhatsApp.',
+          title: 'Resit dan WhatsApp reminder automatik.',
           description:
-            'Setiap tempahan menghantar resit rasmi bersama pas QR melalui emel serta peringatan WhatsApp 24 jam sebelum sesi bermula.',
+            'Pelanggan menerima resit melalui e-mel dan WhatsApp reminder 24 jam sebelum sesi.',
           bullets: [
-            'Resit emel segera beserta kod QR',
-            'Peringatan WhatsApp automatik 24 jam awal',
-            'Makluman tempahan segera di Telegram pemilik',
+            'Resit dan QR check-in melalui e-mel',
+            'WhatsApp reminder 24 jam sebelum sesi',
+            'Notifikasi booking baharu melalui Telegram',
           ],
           videoSrc: '/remotion/AnimatedNotificationViews.mp4',
         },
         {
           id: 'dashboard',
           tabLabel: 'Analisa & kru',
-          title: 'Prestasi jualan langsung dan upah jurugambar.',
+          title: 'Semak jualan dan upah photographer.',
           description:
-            'Pantau jumlah jualan harian, kadar penggunaan slot, tema paling popular dan kiraan bayaran jurugambar tanpa hamparan manual.',
+            'Pantau jualan, penggunaan slot dan tema pilihan. Semak pengiraan upah photographer tanpa hamparan manual.',
           bullets: [
-            'Agih jurugambar atau benarkan tuntutan slot',
-            'Kiraan komisen automatik setiap sesi',
-            'Eksport CSV dan Excel dengan satu klik',
+            'Agih photographer atau buka slot untuk dituntut',
+            'Kiraan upah mengikut sesi',
+            'Eksport laporan dalam format CSV dan Excel',
           ],
           videoSrc: '/remotion/AnimatedDashboard.mp4',
         },
       ],
     },
     features: {
-      heading: 'Dibina untuk operasi harian dan musim puncak.',
-      subtitle: 'Kawalan jadual yang praktikal digabungkan bersama penyelesaian bayaran terus.',
-      demoLinkLabel: 'Buka studio demo',
+      heading: 'Setup ikut cara studio anda.',
+      subtitle: 'Tetapkan pakej, jadual, harga dan operasi mengikut keperluan studio.',
+      demoLinkLabel: 'Cuba demo',
       items: [
         {
-          title: 'Shared Timing & rehat Buka Puasa',
-          detail: 'Jeda waktu rehat harian atau masa kemas bilik merentas semua set studio serentak.',
+          title: 'Waktu operasi & shared timing',
+          detail: 'Tetapkan waktu rehat, berbuka puasa dan persediaan set. Elakkan double booking bagi tema yang berkongsi ruang.',
         },
         {
-          title: 'Peraturan Special Pricing',
-          detail: 'Tetapkan diskaun awal atau kadar puncak hujung minggu pada tarikh pilihan.',
+          title: 'Harga khas',
+          detail: 'Tetapkan harga weekday, weekend, early bird atau tarikh tertentu.',
         },
         {
-          title: 'Segerak dua hala Google Calendar',
-          detail: 'Hantar setiap tempahan yang disahkan terus ke kalendar studio anda.',
+          title: 'Sync Google Calendar',
+          detail: 'Tempahan yang disahkan terus masuk ke Google Calendar studio.',
         },
         {
-          title: 'Daftar masuk kaunter pantas',
-          detail: 'Imbas pas QR ketibaan, rekod walk in atau cari pelanggan dalam beberapa saat.',
+          title: 'QR check-in',
+          detail: 'Scan QR pelanggan, rekod walk-in atau semak maklumat booking di kaunter.',
         },
         {
-          title: 'Kod baucar & jejak rujukan',
-          detail: 'Cipta kod promosi bermusim terhad dan jejak tempahan daripada ejen.',
+          title: 'Voucher & referral',
+          detail: 'Buat kod promosi dan track tempahan daripada ejen.',
         },
         {
-          title: 'Gaji kru & laporan CSV',
-          detail: 'Kira sesi selesai setiap jurugambar dan muat turun rekod perakaunan yang kemas.',
+          title: 'Upah photographer & laporan',
+          detail: 'Kira upah photographer mengikut sesi selesai dan eksport rekod dalam format CSV.',
         },
       ],
       comparison: {
-        heading: 'Perubahan daripada pengurusan chat manual',
-        beforeTitle: 'WhatsApp manual & jadual fail',
-        afterTitle: 'Automatik di Sesifoto',
+        heading: 'Booking manual atau sesifoto?',
+        beforeTitle: 'Manual',
+        afterTitle: 'Dengan sesifoto',
         rows: [
           {
-            topic: 'Semak slot',
-            before: 'Membalas mesej pelanggan satu persatu setiap masa',
-            after: 'Pelanggan melihat slot kosong dan menempah 24 jam',
+            topic: 'Booking',
+            before: 'Balas WhatsApp satu-satu.',
+            after: 'Pelanggan semak slot dan booking sendiri, 24 jam.',
           },
           {
             topic: 'Bayaran',
-            before: 'Semak resit pemindahan bank secara manual di telefon',
-            after: 'Bayaran FPX dan kad terus disahkan melalui CHIP',
+            before: 'Semak resit transfer secara manual.',
+            after: 'Bayaran disahkan automatik melalui CHIP.',
           },
           {
-            topic: 'Ketibaan',
-            before: 'Mencari nombor telefon di meja pendaftaran studio',
-            after: 'Imbas pas QR unik pelanggan dalam satu saat',
+            topic: 'Check-in',
+            before: 'Cari maklumat pelanggan secara manual.',
+            after: 'Scan QR untuk check-in pelanggan.',
           },
           {
-            topic: 'Upah kru',
-            before: 'Mengira jumlah sesi jurugambar secara manual hujung bulan',
-            after: 'Upah jurugambar dikira tepat setiap sesi disahkan',
+            topic: 'Upah photographer',
+            before: 'Kira jumlah sesi photographer secara manual.',
+            after: 'Upah dikira mengikut sesi yang telah disahkan.',
           },
         ],
       },
-      chipTitle: 'Bayaran terus melalui CHIP',
+      chipTitle: 'Bayaran melalui CHIP',
       chipDesc:
-        'Semua bayaran FPX dan kad pelanggan disalurkan terus ke akaun bank studio yang disahkan. Sesifoto tidak memegang dana pelanggan.',
+        'Pelanggan bayar melalui FPX atau kad. Bayaran disahkan oleh CHIP dan disalurkan ke akaun bank studio. sesifoto tidak memegang duit pelanggan.',
       chipCta: 'Daftar akaun CHIP',
-      chipSteps: ['Pelanggan bayar FPX atau kad', 'Disahkan oleh CHIP', 'Masuk ke bank studio'],
+      chipSteps: ['Pelanggan buat bayaran', 'Pengesahan bayaran', 'Akaun bank studio'],
     },
     studios: {
-      heading: 'Digunakan oleh studio sebenar di Malaysia.',
-      subtitle: 'Daripada studio potret komuniti hingga operasi musim Raya berkapasiti tinggi.',
+      heading: 'Dari pengalaman studio sendiri.',
+      subtitle: 'Apa kata studio yang menggunakan sesifoto.',
       cards: [
         {
           studio: 'Stitch & Shutter Studio',
+          logo: '/img/stitch shutter.svg',
+          link: 'https://stitchshutter.sesifoto.my',
           owner: 'Faiz Firdaus · Semenyih',
           quote:
             'Borang tempahan lengkap semua butiran ada. Boleh ubah tarikh, agih jurugambar terus dikira, dan bangun pagi sudah ada tempahan masuk.',
@@ -802,6 +688,8 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
         },
         {
           studio: 'Sedetik Studio',
+          logo: '/img/sedetik.png',
+          link: 'https://sedetikstudio.sesifoto.my',
           owner: 'Shahrul Hazmi · Johor Bahru',
           quote:
             'Dua musim berjaya bersama Sesifoto menguruskan ribuan tempahan. Sokongan teknikal pantas memberi maklum balas bila ada isu.',
@@ -810,6 +698,8 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
         },
         {
           studio: 'Enta Tajir Studio',
+          logo: 'https://cdn.sesifoto.my/logos/485bab97-3117-4950-9635-793cea25ae23-fe07981350c5c8aeb0096da0eafbad48.webp',
+          link: 'https://entatajir.sesifoto.my',
           owner: 'Wan Alif Asyraf · Ampang Jaya',
           quote:
             'Sejak menggunakan Sesifoto, hilang sakit kepala urus booking. Dari booking, admin, photographer hingga customer semua berfungsi lancar dan tiada double booking.',
@@ -818,6 +708,8 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
         },
         {
           studio: 'Visual Diaries',
+          logo: '/img/vd.svg',
+          link: 'https://www.instagram.com/the_visualdiaries/',
           owner: 'Visual Diaries Photography',
           quote:
             'Sesifoto bantu susun tempahan dengan lebih jelas. Pelanggan nampak slot, pasukan mudah semak jadual dan urusan jadi lebih kemas.',
@@ -826,109 +718,14 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
       ],
     },
     gallery: {
-      heading: 'Kenangan dirakam di seluruh studio.',
-      subtitle: 'Suasana hari penggambaran, kaunter operasi sebenar, dan set studio milik pasukan fotografi tempatan.',
-      inspectHint: 'Arahkan kursor untuk sorotan · Klik gambar untuk paparan penuh',
-      directoryCta: 'Terokai direktori studio',
-      closeLabel: 'Tutup paparan galeri',
-      filters: [
-        { id: 'all', label: 'Semua momen' },
-        { id: 'bts', label: 'Di sebalik tabir' },
-        { id: 'sets', label: 'Set studio' },
-      ],
-      items: [
-        {
-          id: 'sedetik',
-          studio: 'Sedetik Studio',
-          location: 'Johor Bahru, Johor',
-          caption: 'Komputer kaunter memaparkan jadual tempahan Sesifoto di sisi ruang penggambaran.',
-          tag: 'Hari penggambaran',
-          category: 'bts',
-          image: '/previews/sedetik.webp',
-          imagePosition: 'object-[50%_46%]',
-        },
-        {
-          id: 'ofwg',
-          studio: 'OFWG × Rimbunan',
-          location: 'Johor Bahru, Johor',
-          caption: 'Potret keluarga penuh ceria dirakam dalam pencahayaan studio yang hangat.',
-          tag: 'Potret keluarga',
-          category: 'sets',
-          image: '/previews/ofwgxrimbunan.webp',
-          imagePosition: 'object-left-top',
-        },
-        {
-          id: 'stitch',
-          studio: 'Stitch & Shutter Studio',
-          location: 'Semenyih, Selangor',
-          caption: 'Paparan kalendar bulanan Sesifoto memantau tempahan musim puncak di kaunter.',
-          tag: 'Operasi puncak',
-          category: 'bts',
-          image: '/previews/stitch.webp',
-          imagePosition: 'object-[50%_50%]',
-        },
-        {
-          id: 'filltheframe',
-          studio: 'Fill The Frame Studio',
-          location: 'Cyberjaya, Selangor',
-          caption: 'Set studio minimalis cerah dan kemas untuk sesi potret keluarga.',
-          tag: 'Set minimalis',
-          category: 'sets',
-          image: '/previews/filltheframestudio.webp',
-          imagePosition: 'object-left-top',
-        },
-        {
-          id: 'vd',
-          studio: 'Visual Diaries',
-          location: 'Selangor',
-          caption: 'Sesi potret keluarga berlangsung lancar seiring semakan jadual slot harian.',
-          tag: 'Jadual langsung',
-          category: 'bts',
-          image: '/previews/vd.webp',
-          imagePosition: 'object-[50%_48%]',
-        },
-        {
-          id: 'recce',
-          studio: 'Recce Studio',
-          location: 'Shah Alam, Selangor',
-          caption: 'Latar klasik bilik warisan yang dipaparkan terus di laman tempahan mereka.',
-          tag: 'Set warisan',
-          category: 'sets',
-          image: '/previews/reccestudio.webp',
-          imagePosition: 'object-top',
-        },
-        {
-          id: 'memora',
-          studio: 'Memora Studio',
-          location: 'Putrajaya',
-          caption: 'Konsep potret editorial monokrom dengan laman tempahan layan diri yang kemas.',
-          tag: 'Editorial monokrom',
-          category: 'sets',
-          image: '/previews/memorastudio.webp',
-          imagePosition: 'object-left-top',
-        },
-        {
-          id: 'ohsnap',
-          studio: 'Studio by Oh Snap',
-          location: 'Sepang, Selangor',
-          caption: 'Latar ruang tamu klasik penuh nostalgia untuk himpunan seisi keluarga.',
-          tag: 'Set klasik',
-          category: 'sets',
-          image: '/previews/studiobyohsnappictures.webp',
-          imagePosition: 'object-top',
-        },
-      ],
+      heading: 'Contoh website booking studio.',
     },
     tagline: {
-      lines: [
-        'Slot sentiasa dikunci automatik.',
-        'Bayaran terus ke bank anda.',
-        'Pasukan fokus menghasilkan gambar terbaik.',
-      ],
+      lines: ['Fokus pada shoot, bukan urusan booking.'],
     },
     pricing: {
-      heading: 'Harga yang telus dan lengkap.',
-      subtitle: 'Semua fungsi disertakan. Pilih tempoh langganan yang sesuai dengan musim anda.',
+      heading: 'Satu pelan. Semua fungsi.',
+      subtitle: 'Pilih tempoh langganan mengikut keperluan studio.',
       planName: 'Pelan Studio',
       intervals: [
         { months: 1, label: '1 bulan', total: 149, compareTotal: 149, perMonth: 149, saving: 0 },
@@ -936,81 +733,71 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
         { months: 12, label: '12 bulan', total: 1188, compareTotal: 1788, perMonth: 99, saving: 600 },
       ],
       saveLabel: 'Jimat',
-      perMonthSuffix: '/ anggaran sebulan',
-      cta: 'Daftar sekarang',
-      zeroCommissionNote: '0% komisen setiap tempahan · Perbaharui bila perlu',
+      perMonthSuffix: 'sebulan',
+      cta: 'Mula sekarang',
+      zeroCommissionNote: '0% komisen sesifoto setiap booking. Renew bila perlu.',
       included: [
-        'Tempahan sesi tanpa had',
-        'Bayaran FPX & kad melalui CHIP',
-        'Resit emel & pas QR kaunter',
-        'Segerak Google Calendar',
-        'Peringatan WhatsApp 24 jam',
-        'Jadual jurugambar & upah',
-        'Baucar diskaun & rujukan',
+        'Unlimited booking',
+        'Bayaran FPX & kad',
+        'Resit & QR check-in',
+        'Sync Google Calendar',
+        'WhatsApp reminder 24 jam sebelum sesi',
+        'Jadual & upah photographer',
+        'Voucher & referral',
         'Laporan jualan & eksport CSV',
       ],
-      roi: {
-        heading: 'Tiada komisen atas jualan musim puncak',
-        subtitle: 'Anggaran penjimatan pada purata sesi RM180 berbanding caj platform 5%.',
-        volumeOptions: [50, 150, 400],
-        avgSession: 180,
-        bookingsLabel: 'Tempahan semusim',
-        grossLabel: 'Anggaran jualan kasar',
-        savedLabel: 'Caj 5% dijimatkan',
-        commissionLabel: 'Komisen Sesifoto',
-      },
-      customTitle: 'Pelan Khas & Cawangan',
-      customDesc: 'Penyesuaian khusus untuk studio berbilang bilik atau domain jenama putih.',
+      customTitle: 'Setup khas untuk studio',
+      customDesc: 'Ceritakan cara studio urus tempahan. Kami boleh bantu sesuaikan setup ikut cara studio beroperasi.',
       customItems: [
-        'Domain tempahan jenama putih khas',
-        'Peraturan khas berbilang bilik',
-        'Sokongan integrasi API luar',
-        'Bimbingan persediaan WhatsApp',
+        'Guna domain sendiri untuk website booking',
+        'Urus jadual tempahan untuk beberapa bilik',
+        'Sambung sistem lain melalui API',
+        'Dapatkan bantuan untuk setup WhatsApp',
       ],
       customCta: 'Hubungi kami',
     },
     faq: {
-      heading: 'Soalan lazim.',
-      subtitle: 'Jawapan ringkas mengenai persediaan akaun, bayaran CHIP dan sokongan tempatan.',
+      heading: 'Soalan lazim',
+      subtitle: '',
       items: [
         {
-          q: 'Bagaimana cara mula menggunakan Sesifoto?',
-          a: 'Daftar akaun, lengkapkan maklumat studio serta pakej sesi, kemudian sambungkan akaun CHIP yang disahkan sebelum berkongsi pautan tempahan.',
+          q: 'Macam mana nak mula guna sesifoto?',
+          a: 'Daftar, isi maklumat studio dan tambah pakej. Sambungkan akaun CHIP yang dah disahkan, kemudian kongsi link booking dengan pelanggan.',
         },
         {
-          q: 'Bolehkah pelanggan tempah dan bayar tanpa menunggu balasan WhatsApp?',
-          a: 'Boleh. Pelanggan memilih slot kosong, mengisi butiran dan membayar dalam talian sebelum sistem mengunci slot kalendar secara automatik.',
+          q: 'Perlu balas WhatsApp untuk sahkan tempahan?',
+          a: 'Tak perlu. Pelanggan boleh pilih slot kosong, isi maklumat dan bayar sendiri melalui website booking.',
         },
         {
-          q: 'Bagaimanakah Sesifoto mengelakkan pertindihan tempahan?',
-          a: 'Bayaran disahkan dan proses daftar keluar aktif mengunci slot serta merta supaya pelanggan lain tidak boleh mengambil masa yang sama.',
+          q: 'Kalau dua pelanggan cuba tempah slot yang sama?',
+          a: 'Sistem pegang slot sementara pelanggan buat bayaran. Bila bayaran disahkan, slot itu kekal ditempah.',
         },
         {
-          q: 'Ke mana duit bayaran pelanggan dimasukkan?',
-          a: 'Semua bayaran diproses melalui CHIP dan dimasukkan terus ke akaun bank studio yang telah disahkan. Sesifoto tidak memegang wang pelanggan.',
+          q: 'Ke mana bayaran pelanggan masuk?',
+          a: 'CHIP sahkan bayaran dan salurkan duit ke akaun bank studio yang telah disahkan, ikut terma CHIP. sesifoto tidak pegang duit pelanggan.',
         },
         {
-          q: 'Bolehkah admin menjadualkan semula slot pelanggan kemudian?',
-          a: 'Boleh. Admin studio boleh mengemaskini tarikh dan masa tempahan di dashboard mengikut polisi penjadualan semula studio anda.',
+          q: 'Boleh tukar tarikh atau masa tempahan?',
+          a: 'Boleh. Admin boleh tukar tarikh atau masa di dashboard, ikut polisi studio.',
         },
         {
-          q: 'Apa yang berlaku apabila langganan tamat?',
-          a: 'Rekod sedia ada kekal selamat untuk semakan sementara laman tempahan baharu dijeda sehingga diperbaharui.',
+          q: 'Apa jadi bila langganan tamat?',
+          a: 'Studio masih boleh semak rekod lama. Website booking berhenti terima tempahan baharu sehingga langganan diperbaharui.',
         },
         {
-          q: 'Siapa yang membantu jika pasukan perlukan bantuan persediaan?',
-          a: 'Pasukan sokongan kami di Malaysia sedia membantu terus di WhatsApp bagi semakan persediaan, panduan CHIP dan operasi harian.',
+          q: 'Kalau perlukan bantuan masa setup?',
+          a: 'Mesej kami di WhatsApp. Kami boleh bantu semak setup studio, sambungkan CHIP atau jawab soalan tentang tempahan.',
         },
       ],
     },
     footer: {
-      ctaHeading: 'Bersedia untuk musim\npenggambaran seterusnya.',
-      ctaSub: 'Buka laman tempahan studio dan terima bayaran sah dalam beberapa minit.',
-      ctaBtn: 'Tuntut pautan',
+      ctaHeading: 'Dah bersedia untuk buka booking?',
+      ctaSub: 'Setup studio sendiri atau hubungi kami untuk bantuan terus.',
+      ctaBtn: 'Mula sekarang',
       linkPrompt: 'Tempah pautan laman studio',
       linkPlaceholder: 'studiokamu',
       linkHelper: 'Subdomain khas disertakan pada setiap pelan.',
-      demoBtn: 'Lihat demo langsung',
+      demoBtn: 'Cuba demo',
       productCol: 'Platform',
       companyCol: 'Teroka',
       supportCol: 'Akaun',

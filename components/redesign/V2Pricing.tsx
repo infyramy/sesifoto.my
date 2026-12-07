@@ -8,12 +8,8 @@ export const V2Pricing: React.FC = () => {
   const { language } = useLanguage();
   const copy = redesignCopy[language].pricing;
   const [selectedIdx, setSelectedIdx] = useState(2);
-  const [volumeIdx, setVolumeIdx] = useState(1);
 
   const active = copy.intervals[selectedIdx] ?? copy.intervals[2];
-  const seasonBookings = copy.roi.volumeOptions[volumeIdx] ?? copy.roi.volumeOptions[1];
-  const estimatedGross = seasonBookings * copy.roi.avgSession;
-  const savedAtFivePercent = Math.round(estimatedGross * 0.05);
   const money = (amount: number) => `RM${amount.toLocaleString('en-MY')}`;
 
   const handleSelect = (idx: number) => {
@@ -85,7 +81,7 @@ export const V2Pricing: React.FC = () => {
                       <span className="text-sm text-[#A1A1AA]">/ {active.label}</span>
                     </div>
                     <p className="mt-2 font-mono-v2 text-xs text-[#8E8E98]">
-                      {money(active.perMonth)} {copy.perMonthSuffix}
+                      {language === 'bm' ? `Bersamaan ${money(active.perMonth)} sebulan` : `${money(active.perMonth)} ${copy.perMonthSuffix}`}
                     </p>
                   </div>
                 </div>
@@ -150,63 +146,6 @@ export const V2Pricing: React.FC = () => {
             </aside>
           </V2Reveal>
         </div>
-
-        {/* Interactive Seasonal Fee Savings Strip */}
-        <V2Reveal delayMs={140}>
-          <div className="mx-auto mt-6 max-w-5xl rounded-2xl border border-white/[0.08] bg-[#0D0D10] p-5 sm:mt-8 sm:p-8">
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-              <div className="max-w-md">
-                <h3 className="text-base font-semibold text-[#F4F4F5]">{copy.roi.heading}</h3>
-                <p className="mt-1.5 text-sm text-[#A1A1AA]">{copy.roi.subtitle}</p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="mr-1 text-xs text-[#8E8E98]">{copy.roi.bookingsLabel}:</span>
-                {copy.roi.volumeOptions.map((count, i) => {
-                  const selected = i === volumeIdx;
-                  return (
-                    <button
-                      key={count}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => setVolumeIdx(i)}
-                      className={`rounded-full border px-3.5 py-1.5 font-mono-v2 text-xs font-medium transition-colors ${
-                        selected
-                          ? 'border-[#C2410C] bg-[#C2410C] text-white'
-                          : 'border-white/[0.08] bg-[#141417] text-[#D4D4D8] hover:border-white/[0.18]'
-                      }`}
-                    >
-                      {count}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="mt-5 grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-5 sm:mt-6 sm:grid-cols-3 sm:pt-6">
-              <div>
-                <p className="text-xs text-[#8E8E98]">{copy.roi.grossLabel}</p>
-                <p className="mt-1 font-mono-v2 text-xl font-semibold text-[#F4F4F5] tabular-nums">
-                  {money(estimatedGross)}
-                </p>
-              </div>
-
-              <div>
-                <p className="text-xs text-[#8E8E98]">{copy.roi.savedLabel}</p>
-                <p className="mt-1 font-mono-v2 text-xl font-semibold text-[#FF8A5C] tabular-nums">
-                  {money(savedAtFivePercent)}
-                </p>
-              </div>
-
-              <div className="col-span-2 border-t border-white/[0.06] pt-3 sm:col-span-1 sm:border-t-0 sm:pt-0">
-                <p className="text-xs text-[#8E8E98]">{copy.roi.commissionLabel}</p>
-                <p className="mt-1 font-mono-v2 text-xl font-semibold text-[#F4F4F5] tabular-nums">
-                  RM0
-                </p>
-              </div>
-            </div>
-          </div>
-        </V2Reveal>
       </div>
     </section>
   );

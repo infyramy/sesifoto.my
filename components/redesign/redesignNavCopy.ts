@@ -31,7 +31,7 @@ export const redesignNavCopy: Record<Language, RedesignNavCopy> = {
       { id: 'v2-faq', label: 'Soalan' },
     ],
     signIn: 'Log masuk',
-    cta: 'Daftar',
+    cta: 'Mula sekarang',
     classicLabel: 'Asal',
     directoryLabel: 'Direktori',
   },
