@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, startTransition, useEffect, useRef, useState } from 'react';
+import React, { Component, ErrorInfo, ReactNode, Suspense, lazy, startTransition, useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useSeoMeta } from '../../utils/seo';
 import { HOME_SEO_COPY, SITE_URL } from '../../utils/seoRoutes';
@@ -11,6 +11,12 @@ const V2StickyShowcase = lazy(() =>
 );
 const V2OperationsGrid = lazy(() =>
   import('./V2OperationsGrid').then((m) => ({ default: m.V2OperationsGrid }))
+);
+const V2ChipSection = lazy(() =>
+  import('./V2ChipSection').then((m) => ({ default: m.V2ChipSection }))
+);
+const V2EditorialQuote = lazy(() =>
+  import('./V2EditorialQuote').then((m) => ({ default: m.V2EditorialQuote }))
 );
 const V2StudiosBand = lazy(() =>
   import('./V2StudiosBand').then((m) => ({ default: m.V2StudiosBand }))
@@ -32,6 +38,29 @@ const V2Footer = lazy(() =>
 );
 
 const SectionPlaceholder = () => <div className="w-full" aria-hidden="true" />;
+// Toggle to true once real studio moment photos are added to studioMoments.ts
+const SHOW_STUDIO_MOMENTS = false;
+
+class SectionErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
+  declare readonly props: Readonly<{ children: ReactNode }>;
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(_error: Error, _info: ErrorInfo) {}
+
+  render() {
+    if (this.state.hasError) {
+      return null;
+    }
+    return this.props.children;
+  }
+}
 
 const DeferredGallerySection: React.FC = () => {
   const sentinelRef = useRef<HTMLDivElement | null>(null);
@@ -64,9 +93,11 @@ const DeferredGallerySection: React.FC = () => {
   }
 
   return (
-    <Suspense fallback={<div className="min-h-[640px] w-full" aria-hidden="true" />}>
-      <V2GallerySection />
-    </Suspense>
+    <SectionErrorBoundary>
+      <Suspense fallback={<div className="min-h-[640px] w-full" aria-hidden="true" />}>
+        <V2GallerySection />
+      </Suspense>
+    </SectionErrorBoundary>
   );
 };
 
@@ -179,6 +210,16 @@ const RedesignLandingPage: React.FC = () => {
             <SectionDivider />
 
             <Suspense fallback={<SectionPlaceholder />}>
+              <V2ChipSection />
+            </Suspense>
+            <SectionDivider />
+
+            <Suspense fallback={<SectionPlaceholder />}>
+              <V2EditorialQuote />
+            </Suspense>
+            <SectionDivider />
+
+            <Suspense fallback={<SectionPlaceholder />}>
               <V2TaglineReveal />
             </Suspense>
             <SectionDivider />
@@ -188,8 +229,12 @@ const RedesignLandingPage: React.FC = () => {
             </Suspense>
             <SectionDivider />
 
-            <DeferredGallerySection />
-            <SectionDivider />
+            {SHOW_STUDIO_MOMENTS && (
+              <>
+                <DeferredGallerySection />
+                <SectionDivider />
+              </>
+            )}
 
             <Suspense fallback={<SectionPlaceholder />}>
               <V2Pricing />

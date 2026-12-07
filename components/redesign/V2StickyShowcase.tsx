@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { LayoutGroup, motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { redesignCopy } from './redesignCopy';
 import { V2Reveal } from './V2Reveal';
@@ -19,6 +20,7 @@ export const V2StickyShowcase: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const flowSectionRef = useRef<HTMLElement | null>(null);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   const activeStep = copy.steps[activeIndex] ?? copy.steps[0];
   const tabIcon = (id: string) => {
@@ -86,7 +88,7 @@ export const V2StickyShowcase: React.FC = () => {
   };
 
   return (
-    <section ref={flowSectionRef} id="v2-flow" className="bg-transparent py-14 md:py-28">
+    <section ref={flowSectionRef} id="v2-flow" className="bg-transparent py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <V2Reveal>
           <div className="mx-auto max-w-2xl text-center">
@@ -96,39 +98,55 @@ export const V2StickyShowcase: React.FC = () => {
             <p className="mt-3 text-sm text-[#A1A1AA] sm:mt-4 sm:text-base">{copy.subtitle}</p>
 
             <div className="mt-7 flex justify-center sm:mt-8">
-              <div
-                role="tablist"
-                aria-label={copy.heading}
-                className="no-scrollbar flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto sm:inline-flex"
-              >
-                {copy.steps.map((step, idx) => {
-                  const selected = idx === activeIndex;
-                  return (
-                    <button
-                      key={step.id}
-                      ref={(el) => {
-                        tabRefs.current[idx] = el;
-                      }}
-                      id={`v2-flow-tab-${step.id}`}
-                      type="button"
-                      role="tab"
-                      tabIndex={selected ? 0 : -1}
-                      aria-selected={selected}
-                      aria-controls={`v2-flow-panel-${step.id}`}
-                      onClick={() => handleSelect(idx)}
-                      onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                      className={`relative isolate shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] sm:px-4 sm:text-sm ${
-                        selected ? 'bg-[#C2410C] text-white' : 'text-[#A1A1AA] hover:text-white'
-                      }`}
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        {tabIcon(step.id)}
-                        {step.tabLabel}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+              <LayoutGroup id="v2-flow-tabs">
+                <div
+                  role="tablist"
+                  aria-label={copy.heading}
+                  className="flex flex-wrap items-center justify-center gap-1.5 sm:inline-flex sm:flex-nowrap sm:gap-1 sm:rounded-full sm:border sm:border-white/[0.09] sm:bg-[#111114] sm:p-1"
+                >
+                  {copy.steps.map((step, idx) => {
+                    const selected = idx === activeIndex;
+                    return (
+                      <button
+                        key={step.id}
+                        ref={(el) => {
+                          tabRefs.current[idx] = el;
+                        }}
+                        id={`v2-flow-tab-${step.id}`}
+                        type="button"
+                        role="tab"
+                        tabIndex={selected ? 0 : -1}
+                        aria-selected={selected}
+                        aria-controls={`v2-flow-panel-${step.id}`}
+                        onClick={() => handleSelect(idx)}
+                        onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                        className={`relative isolate shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] sm:border-transparent sm:px-4 sm:text-sm ${
+                          selected
+                            ? 'border-transparent text-white'
+                            : 'border-white/[0.08] bg-[#111114] text-[#A1A1AA] hover:text-white sm:bg-transparent'
+                        }`}
+                      >
+                        {selected && (
+                          <motion.span
+                            layoutId={reducedMotion ? undefined : 'v2-flow-tab-pill'}
+                            aria-hidden="true"
+                            transition={
+                              reducedMotion
+                                ? { duration: 0 }
+                                : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
+                            }
+                            className="absolute inset-0 -z-10 rounded-full bg-[#C2410C]"
+                          />
+                        )}
+                        <span className="inline-flex items-center gap-2">
+                          {tabIcon(step.id)}
+                          {step.tabLabel}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </LayoutGroup>
             </div>
           </div>
         </V2Reveal>

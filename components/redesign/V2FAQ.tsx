@@ -10,7 +10,7 @@ export const V2FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="v2-faq" className="bg-transparent py-14 md:py-28">
+    <section id="v2-faq" className="bg-transparent py-16 md:py-24">
       <div className="mx-auto max-w-3xl px-5 sm:px-6">
         <V2Reveal>
           <div className="text-center">

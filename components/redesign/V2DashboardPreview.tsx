@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { LayoutGroup, motion, useReducedMotion } from 'framer-motion';
 import { CalendarIcon, CameraIcon, CheckIcon, ClockIcon, CreditCardIcon, QrCodeIcon, UsersIcon } from './Icons';
 
 type RangeKey = 'Today' | '7D' | 'All' | 'Custom';
@@ -83,6 +84,7 @@ export const V2DashboardPreview: React.FC = () => {
   const [activeNav, setActiveNav] = useState<SidebarTab>('Dashboard');
   const [range, setRange] = useState<RangeKey>('7D');
   const [testMode, setTestMode] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   const metrics = RANGE_DATA[range];
 
@@ -191,28 +193,42 @@ export const V2DashboardPreview: React.FC = () => {
             <span className="font-mono-v2 text-[11px] text-[#8E8E98]">Self Bookings</span>
           </div>
 
-          <div
-            role="group"
-            aria-label="Dashboard date range"
-            className="inline-flex rounded-lg border border-white/[0.08] bg-[#111114] p-0.5 text-[11px]"
-          >
-            {(['Today', '7D', 'All', 'Custom'] as const).map((tab) => {
-              const active = range === tab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setRange(tab)}
-                  className={`rounded-md px-2.5 py-1 font-medium transition-colors duration-200 ${
-                    active ? 'bg-[#EA580C] text-white' : 'text-[#A1A1AA] hover:text-white'
-                  }`}
-                >
-                  {tab}
-                </button>
-              );
-            })}
-          </div>
+          <LayoutGroup id="v2-dashboard-range-tabs">
+            <div
+              role="group"
+              aria-label="Dashboard date range"
+              className="inline-flex rounded-lg border border-white/[0.08] bg-[#111114] p-0.5 text-[11px]"
+            >
+              {(['Today', '7D', 'All', 'Custom'] as const).map((tab) => {
+                const active = range === tab;
+                return (
+                  <button
+                    key={tab}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setRange(tab)}
+                    className={`relative isolate rounded-md px-2.5 py-1 font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      active ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId={reducedMotion ? undefined : 'v2-dashboard-range-pill'}
+                        aria-hidden="true"
+                        transition={
+                          reducedMotion
+                            ? { duration: 0 }
+                            : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
+                        }
+                        className="absolute inset-0 -z-10 rounded-md bg-[#EA580C]"
+                      />
+                    )}
+                    {tab}
+                  </button>
+                );
+              })}
+            </div>
+          </LayoutGroup>
         </div>
 
         {/* Dynamic Mobile Quick View Tabs */}
@@ -281,7 +297,7 @@ export const V2DashboardPreview: React.FC = () => {
                   <span className="text-[11px]">Range sales</span>
                   <CreditCardIcon size={14} className="text-[#EA580C]" />
                 </div>
-                <p className="mt-2 font-mono-v2 text-lg font-semibold text-white sm:text-xl tabular-nums">
+                <p className="mt-2 text-lg font-semibold text-white sm:text-xl tabular-nums">
                   {metrics.sales}
                 </p>
                 <p className="mt-1 text-[11px] text-[#22C55E]">{metrics.salesDelta}</p>
@@ -292,7 +308,7 @@ export const V2DashboardPreview: React.FC = () => {
                   <span className="text-[11px]">Range bookings</span>
                   <CalendarIcon size={14} className="text-[#FF8A5C]" />
                 </div>
-                <p className="mt-2 font-mono-v2 text-lg font-semibold text-white sm:text-xl tabular-nums">
+                <p className="mt-2 text-lg font-semibold text-white sm:text-xl tabular-nums">
                   {metrics.bookings}
                 </p>
                 <p className="mt-1 text-[11px] text-[#22C55E]">{metrics.bookingsDelta}</p>
@@ -303,7 +319,7 @@ export const V2DashboardPreview: React.FC = () => {
                   <span className="text-[11px]">Slot utilization</span>
                   <ClockIcon size={14} className="text-[#22C55E]" />
                 </div>
-                <p className="mt-2 font-mono-v2 text-lg font-semibold text-white sm:text-xl tabular-nums">
+                <p className="mt-2 text-lg font-semibold text-white sm:text-xl tabular-nums">
                   {metrics.utilization}
                 </p>
                 <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-white/[0.08]">
@@ -320,7 +336,7 @@ export const V2DashboardPreview: React.FC = () => {
                   <span className="text-[11px]">Cancellation rate</span>
                   <CheckIcon size={14} className="text-[#A1A1AA]" />
                 </div>
-                <p className="mt-2 font-mono-v2 text-lg font-semibold text-white sm:text-xl tabular-nums">
+                <p className="mt-2 text-lg font-semibold text-white sm:text-xl tabular-nums">
                   {metrics.cancelRate}
                 </p>
                 <p className="mt-1 text-[11px] text-[#8E8E98]">{metrics.cancelSub}</p>
@@ -410,7 +426,7 @@ export const V2DashboardPreview: React.FC = () => {
                     <UsersIcon size={13} />
                     Active photographers
                   </span>
-                  <span className="font-mono-v2 text-white">3/3</span>
+                  <span className="font-medium text-white tabular-nums">3/3</span>
                 </div>
               </div>
             </div>
@@ -424,7 +440,7 @@ export const V2DashboardPreview: React.FC = () => {
                 <h2 className="text-xl font-semibold text-white">Saturday Schedule</h2>
                 <p className="text-xs text-[#8E8E98]">5 Dec 2026 · Set Halaman Kampung &amp; Klasik</p>
               </div>
-              <span className="font-mono-v2 text-xs text-[#FF8A5C]">3/5 Bookable filled</span>
+              <span className="text-xs font-medium text-[#FF8A5C] tabular-nums">3/5 Bookable filled</span>
             </div>
 
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -483,7 +499,7 @@ export const V2DashboardPreview: React.FC = () => {
                   </div>
 
                   <div className="text-right">
-                    <p className="font-mono-v2 text-xs font-semibold text-white">{row.amount}</p>
+                    <p className="text-xs font-semibold text-white tabular-nums">{row.amount}</p>
                     <p className="mt-0.5 font-mono-v2 text-[10px] text-[#22C55E]">{row.status}</p>
                   </div>
                 </div>

@@ -105,7 +105,13 @@ export const V2Hero: React.FC = () => {
           <h1 className="sf-hero-rise text-[26px] font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl md:text-6xl lg:text-[68px] md:leading-[1.04]">
             {headlineLines.map((line, idx) => (
               <span key={idx} className="block">
-                {line}
+                {idx === 1 ? (
+                  <span className="inline-block pb-[0.06em] bg-[linear-gradient(90deg,#FFFFFF_0%,#FFFFFF_38%,#FDBA74_74%,#EA580C_100%)] bg-clip-text text-transparent">
+                    {line}
+                  </span>
+                ) : (
+                  line
+                )}
               </span>
             ))}
           </h1>
@@ -140,7 +146,7 @@ export const V2Hero: React.FC = () => {
         <div className="relative mt-14 sm:mt-16 md:mt-24">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-14 left-1/2 h-[200px] w-full max-w-[1440px] -translate-x-1/2 overflow-hidden sm:-top-32 sm:h-[420px]"
+            className="pointer-events-none absolute -top-14 left-1/2 h-[200px] w-full max-w-[1440px] -translate-x-1/2 overflow-hidden sm:-top-32 sm:h-[400px]"
             style={{
               maskImage:
                 'radial-gradient(ellipse 68% 82% at 50% 42%, black 22%, transparent 78%)',
@@ -148,32 +154,23 @@ export const V2Hero: React.FC = () => {
                 'radial-gradient(ellipse 68% 82% at 50% 42%, black 22%, transparent 78%)',
             }}
           >
-            {/* Outer warm amber atmospheric halo */}
+            {/* Subtle warm horizon glow */}
             <div
-              className="absolute left-1/2 top-2 h-40 w-[440px] -translate-x-1/2 rounded-full blur-2xl sm:top-4 sm:h-64 sm:w-[1040px]"
+              className="absolute left-1/2 top-4 h-36 w-[380px] -translate-x-1/2 rounded-full blur-2xl sm:top-6 sm:h-56 sm:w-[920px]"
               style={{
                 background:
-                  'radial-gradient(ellipse 56% 52% at 50% 60%, rgba(251, 146, 60, 0.34), rgba(234, 88, 12, 0.22) 45%, rgba(168, 85, 247, 0.06) 72%, transparent 100%)',
+                  'radial-gradient(ellipse 54% 48% at 50% 60%, rgba(234, 88, 12, 0.22), rgba(251, 146, 60, 0.09) 48%, transparent 100%)',
               }}
             />
 
-            {/* Soft luminous solar corona ring */}
+            {/* Crisp luminous rim along the dark horizon curve */}
             <div
-              className="absolute left-1/2 top-[72px] h-[680px] w-[680px] -translate-x-1/2 rounded-full sm:top-[126px] sm:h-[2100px] sm:w-[2100px]"
-              style={{
-                boxShadow:
-                  '0 -10px 48px rgba(234, 88, 12, 0.52), 0 -3px 16px rgba(251, 146, 60, 0.65), 0 -1px 4px rgba(255, 237, 213, 0.75)',
-              }}
-            />
-
-            {/* True spherical dark horizon surface catching the top rim */}
-            <div
-              className="absolute left-1/2 top-[73px] h-[680px] w-[680px] -translate-x-1/2 rounded-full border-t border-[#FED7AA]/50 sm:top-[127px] sm:h-[2100px] sm:w-[2100px]"
+              className="absolute left-1/2 top-[72px] h-[680px] w-[680px] -translate-x-1/2 rounded-full border-t border-[#FDBA74]/40 sm:top-[124px] sm:h-[2100px] sm:w-[2100px]"
               style={{
                 background:
-                  'linear-gradient(180deg, #170E09 0%, #0D0B0D 8%, #09090B 20%, #09090B 100%)',
+                  'linear-gradient(180deg, #130C08 0%, #0C0A0C 8%, #09090B 20%, #09090B 100%)',
                 boxShadow:
-                  'inset 0 2px 26px rgba(251, 146, 60, 0.28), inset 0 18px 44px rgba(99, 102, 241, 0.06)',
+                  '0 -4px 24px rgba(234, 88, 12, 0.28), 0 -1px 5px rgba(253, 186, 116, 0.35), inset 0 1px 16px rgba(251, 146, 60, 0.16)',
               }}
             />
           </div>
@@ -182,13 +179,11 @@ export const V2Hero: React.FC = () => {
             <button
               type="button"
               onClick={scrollToStudios}
-              className="group sf-btn-secondary inline-flex max-w-full items-center gap-2 rounded-full border border-white/[0.12] bg-[#0B0B0E]/90 px-3 py-1.5 text-[11px] text-[#D4D4D8] shadow-[0_14px_38px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md hover:border-[#EA580C]/45 hover:bg-[#101014] hover:text-white sm:gap-2.5 sm:px-4 sm:py-2 sm:text-[13px]"
+              className="group inline-flex max-w-full items-center gap-2 rounded-full border border-white/[0.09] bg-[#111114] px-4 py-2 text-xs text-[#D4D4D8] transition-colors duration-200 hover:border-white/[0.2] hover:text-white sm:gap-2.5 sm:text-[13px]"
             >
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#EA580C]/20 px-2 py-0.5 font-mono-v2 text-[10px] font-semibold tracking-wide text-[#FDBA74]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FB923C]" aria-hidden="true" />
-                {copy.badge}
-              </span>
-              <span className="max-w-[190px] whitespace-normal text-left text-[10px] leading-tight text-[#D4D4D8] transition-colors group-hover:text-white sm:hidden">
+              <span className="font-medium text-[#FF8A5C]">{copy.badge}</span>
+              <span aria-hidden="true" className="text-white/20">·</span>
+              <span className="text-left leading-snug text-[#D4D4D8] transition-colors group-hover:text-white sm:hidden">
                 {copy.compactMetricsLine}
               </span>
               <span className="hidden text-[#D4D4D8] transition-colors group-hover:text-white sm:inline">
@@ -196,7 +191,7 @@ export const V2Hero: React.FC = () => {
               </span>
               <ArrowRightIcon
                 size={13}
-                className="shrink-0 text-[#94949E] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#FDBA74]"
+                className="shrink-0 text-[#8E8E98] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#FF8A5C]"
               />
             </button>
           </div>

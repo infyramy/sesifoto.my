@@ -117,6 +117,9 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    optimizeDeps: {
+      include: ['@use-gesture/react', 'framer-motion', 'lucide-react'],
+    },
     build: {
       rollupOptions: {
         output: {

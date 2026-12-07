@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { redesignCopy } from './redesignCopy';
 import { V2Reveal } from './V2Reveal';
 import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon } from './Icons';
 
+const MOTION_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export const V2Pricing: React.FC = () => {
   const { language } = useLanguage();
   const copy = redesignCopy[language].pricing;
   const [selectedIdx, setSelectedIdx] = useState(2);
+  const reducedMotion = Boolean(useReducedMotion());
 
   const active = copy.intervals[selectedIdx] ?? copy.intervals[2];
   const money = (amount: number) => `RM${amount.toLocaleString('en-MY')}`;
@@ -18,7 +22,7 @@ export const V2Pricing: React.FC = () => {
   };
 
   return (
-    <section id="v2-pricing" className="bg-transparent py-14 md:py-28">
+    <section id="v2-pricing" className="bg-transparent py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <V2Reveal>
           <div className="mx-auto max-w-xl text-center">
@@ -28,65 +32,93 @@ export const V2Pricing: React.FC = () => {
             <p className="mt-3 text-sm text-[#A1A1AA] sm:mt-4 sm:text-base">{copy.subtitle}</p>
 
             {/* Sliding Primary Interval Tabs */}
-            <div
-              role="group"
-              aria-label={copy.heading}
-              className="mt-7 inline-flex max-w-full rounded-full border border-white/[0.08] bg-white/[0.03] p-1 sm:mt-8"
-            >
-              {copy.intervals.map((interval, idx) => {
-                const isSelected = idx === selectedIdx;
-                return (
-                  <button
-                    key={interval.months}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => handleSelect(idx)}
-                    className={`relative isolate whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-200 sm:px-4 sm:text-sm ${
-                      isSelected ? 'bg-[#C2410C] text-white' : 'text-[#A1A1AA] hover:text-white'
-                    }`}
-                  >
-                    <span>{interval.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <LayoutGroup id="v2-pricing-tabs">
+              <div
+                role="group"
+                aria-label={copy.heading}
+                className="mt-7 inline-flex max-w-full rounded-full border border-white/[0.09] bg-[#111114] p-1 sm:mt-8"
+              >
+                {copy.intervals.map((interval, idx) => {
+                  const isSelected = idx === selectedIdx;
+                  return (
+                    <button
+                      key={interval.months}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => handleSelect(idx)}
+                      className={`relative isolate whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-4 sm:text-sm ${
+                        isSelected ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
+                      }`}
+                    >
+                      {isSelected && (
+                        <motion.span
+                          layoutId={reducedMotion ? undefined : 'v2-pricing-tab-pill'}
+                          aria-hidden="true"
+                          transition={
+                            reducedMotion
+                              ? { duration: 0 }
+                              : { duration: 0.35, ease: MOTION_EASE }
+                          }
+                          className="absolute inset-0 -z-10 rounded-full bg-[#C2410C]"
+                        />
+                      )}
+                      <span>{interval.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
           </div>
         </V2Reveal>
 
         <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-6 md:mt-14 lg:grid-cols-12">
           {/* Main Studio Plan Card */}
           <V2Reveal delayMs={60} className="lg:col-span-7">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#111114] p-6 transition-colors duration-300 hover:border-white/[0.15] sm:p-10">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#111114] p-6 transition-colors duration-300 hover:border-white/[0.16] sm:p-10">
               <div>
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="text-lg font-semibold text-[#F4F4F5]">{copy.planName}</h3>
                   {active.saving > 0 && (
-                    <span className="font-mono-v2 text-xs font-medium text-[#FF8A5C]">
+                    <span className="text-xs font-medium text-[#FF8A5C] tabular-nums">
                       {copy.saveLabel} {money(active.saving)}
                     </span>
                   )}
                 </div>
 
-                <div className="mt-6 overflow-hidden">
-                  <div key={active.months} className="animate-fade-in">
-                    <div className="flex flex-wrap items-baseline gap-2.5">
-                      {active.compareTotal > active.total && (
-                        <span className="font-mono-v2 text-xl text-[#8E8E98] line-through tabular-nums">
-                          {money(active.compareTotal)}
+                <div className="mt-6">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={active.months}
+                      initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
+                      transition={
+                        reducedMotion
+                          ? { duration: 0 }
+                          : { duration: 0.25, ease: MOTION_EASE }
+                      }
+                    >
+                      <div className="flex flex-wrap items-baseline gap-2.5">
+                        {active.compareTotal > active.total && (
+                          <span className="text-xl text-[#8E8E98] line-through tabular-nums">
+                            {money(active.compareTotal)}
+                          </span>
+                        )}
+                        <span className="text-4xl font-semibold tracking-tight text-[#F4F4F5] tabular-nums sm:text-5xl">
+                          {money(active.total)}
                         </span>
-                      )}
-                      <span className="font-mono-v2 text-4xl font-semibold tracking-tight text-[#F4F4F5] sm:text-5xl tabular-nums">
-                        {money(active.total)}
-                      </span>
-                      <span className="text-sm text-[#A1A1AA]">/ {active.label}</span>
-                    </div>
-                    <p className="mt-2 font-mono-v2 text-xs text-[#8E8E98]">
-                      {language === 'bm' ? `Bersamaan ${money(active.perMonth)} sebulan` : `${money(active.perMonth)} ${copy.perMonthSuffix}`}
-                    </p>
-                  </div>
+                        <span className="text-sm text-[#A1A1AA]">/ {active.label}</span>
+                      </div>
+                      <p className="mt-2 text-xs text-[#8E8E98] tabular-nums">
+                        {language === 'bm'
+                          ? `Bersamaan ${money(active.perMonth)} sebulan`
+                          : `${money(active.perMonth)} ${copy.perMonthSuffix}`}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
 
-                <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <ul className="mt-8 grid grid-cols-1 gap-3 border-t border-white/[0.08] pt-6 sm:grid-cols-2">
                   {copy.included.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-sm text-[#D4D4D8]">
                       <span className="mt-0.5 shrink-0 text-[#EA580C]">
@@ -115,18 +147,15 @@ export const V2Pricing: React.FC = () => {
 
           {/* Custom / Multi Branch Plan */}
           <V2Reveal delayMs={120} className="lg:col-span-5">
-            <aside className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0D0D10] p-6 transition-colors duration-300 hover:border-white/[0.15] sm:p-10">
+            <aside className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#111114] p-6 transition-colors duration-300 hover:border-white/[0.16] sm:p-10">
               <div>
                 <h3 className="text-lg font-semibold text-[#F4F4F5]">{copy.customTitle}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">{copy.customDesc}</p>
 
-                <ul className="mt-8 space-y-3.5">
+                <ul className="mt-8 divide-y divide-white/[0.07] border-t border-white/[0.08]">
                   {copy.customItems.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-[#D4D4D8]">
-                      <span className="mt-0.5 shrink-0 text-[#FF8A5C]">
-                        <CheckIcon size={15} />
-                      </span>
-                      <span>{item}</span>
+                    <li key={item} className="py-3 text-sm text-[#D4D4D8] last:pb-0">
+                      {item}
                     </li>
                   ))}
                 </ul>

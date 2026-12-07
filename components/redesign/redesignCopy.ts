@@ -382,7 +382,7 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
       ],
     },
     gallery: {
-      heading: 'Studio booking page examples.',
+      heading: 'Moments from real studios.',
     },
     tagline: {
       lines: [
@@ -718,7 +718,7 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
       ],
     },
     gallery: {
-      heading: 'Contoh website booking studio.',
+      heading: 'Momen dari studio sebenar.',
     },
     tagline: {
       lines: ['Fokus pada shoot, bukan urusan booking.'],
