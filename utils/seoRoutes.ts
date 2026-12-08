@@ -1,7 +1,7 @@
 export type SeoLanguage = 'en' | 'bm';
 
 export const SITE_URL = 'https://sesifoto.my';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/img/sesifoto-og-2026-12.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/img/sesifoto-og-2026-12.png?v=20261209`;
 export const DEFAULT_OG_IMAGE_ALT = 'Dashboard sesifoto dengan tajuk “Urus studio. Lebih tersusun.”';
 
 export interface PrerenderRouteMeta {
