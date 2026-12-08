@@ -1,14 +1,15 @@
 export type SeoLanguage = 'en' | 'bm';
 
 export const SITE_URL = 'https://sesifoto.my';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/img/sesifoto-og.png?v=2`;
-export const DEFAULT_OG_IMAGE_ALT = 'Sesifoto | Photography Studio Management System';
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/img/sesifoto-og-2026-12.png`;
+export const DEFAULT_OG_IMAGE_ALT = 'Dashboard sesifoto dengan tajuk “Urus studio. Lebih tersusun.”';
 
 export interface PrerenderRouteMeta {
   path: string;
   heading: string;
   title: string;
   description: string;
+  imageAlt?: string;
   canonicalPath: string;
   robots: string;
   ogType: 'website' | 'article';
@@ -20,16 +21,16 @@ export const HOME_SEO_COPY: Record<
   { title: string; description: string; imageAlt: string }
 > = {
   bm: {
-    title: 'Sesifoto | Photography Studio Management System',
+    title: 'Urus Studio Lebih Tersusun | sesifoto',
     description:
-      'Simplify your photography studio bookings with a 24/7 online booking system, FPX payments, schedule management, automated invoices, and QR check-ins.',
-    imageAlt: 'Sesifoto | Photography Studio Management System',
+      'Urus tempahan studio, bayaran online, jadual dan pelanggan dalam satu sistem. Pelanggan pilih slot dan bayar sendiri melalui website booking sesifoto.',
+    imageAlt: DEFAULT_OG_IMAGE_ALT,
   },
   en: {
-    title: 'Sesifoto | Photography Studio Management System',
+    title: 'Run a More Organised Studio | sesifoto',
     description:
-      'Simplify your photography studio bookings with a 24/7 online booking system, FPX payments, schedule management, automated invoices, and QR check-ins.',
-    imageAlt: 'Sesifoto | Photography Studio Management System',
+      'Manage studio bookings, online payments, schedules and clients in one system. Clients choose a slot and pay through your sesifoto booking website.',
+    imageAlt: 'sesifoto dashboard with the headline “Run a more organised studio.”',
   },
 };
 
@@ -107,9 +108,10 @@ export const BASE_WEBSITE_JSONLD = {
 export const PRERENDER_SEO_ROUTES: PrerenderRouteMeta[] = [
   {
     path: '/',
-    heading: 'Sesifoto | Photography Studio Management System',
-    title: HOME_SEO_COPY.en.title,
-    description: HOME_SEO_COPY.en.description,
+    heading: 'Urus Studio Lebih Tersusun | sesifoto',
+    title: HOME_SEO_COPY.bm.title,
+    description: HOME_SEO_COPY.bm.description,
+    imageAlt: HOME_SEO_COPY.bm.imageAlt,
     canonicalPath: '/',
     robots: 'index, follow, max-image-preview:large',
     ogType: 'website',
@@ -120,7 +122,7 @@ export const PRERENDER_SEO_ROUTES: PrerenderRouteMeta[] = [
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web',
         url: `${SITE_URL}/`,
-        description: HOME_SEO_COPY.en.description,
+        description: HOME_SEO_COPY.bm.description,
         offers: {
           '@type': 'AggregateOffer',
           priceCurrency: 'MYR',

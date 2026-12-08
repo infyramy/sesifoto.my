@@ -44,11 +44,11 @@ const renderRouteHtml = (baseHtml: string, route: PrerenderRouteMeta): string =>
   html = replaceMetaContent(html, 'property', 'og:url', canonicalUrl);
   html = replaceMetaContent(html, 'property', 'og:title', route.title);
   html = replaceMetaContent(html, 'property', 'og:description', route.description);
-  html = replaceMetaContent(html, 'property', 'og:image:alt', route.title);
+  html = replaceMetaContent(html, 'property', 'og:image:alt', route.imageAlt ?? route.title);
   html = replaceMetaContent(html, 'name', 'twitter:url', canonicalUrl);
   html = replaceMetaContent(html, 'name', 'twitter:title', route.title);
   html = replaceMetaContent(html, 'name', 'twitter:description', route.description);
-  html = replaceMetaContent(html, 'name', 'twitter:image:alt', route.title);
+  html = replaceMetaContent(html, 'name', 'twitter:image:alt', route.imageAlt ?? route.title);
 
   if (route.jsonLd && route.jsonLd.length > 0) {
     const jsonLdTag = `<script id="sesifoto-route-jsonld" type="application/ld+json">${JSON.stringify({
