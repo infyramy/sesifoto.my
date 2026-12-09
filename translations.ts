@@ -371,8 +371,8 @@ export const translations = {
     },
     news: {
       title: 'News & Updates',
-      subtitle: 'Stay up to date with the latest features, announcements, and tips to get the most out of SesiFoto.',
-      readMore: 'Read More',
+      subtitle: 'Product announcements, studio feature releases, and workflow updates from Sesifoto.',
+      readMore: 'Read more',
       backToNews: 'Back to News',
       postedOn: 'Posted on',
       categories: {
@@ -739,8 +739,8 @@ export const translations = {
     },
     news: {
       title: 'Berita & Terkini',
-      subtitle: 'Kekal maklum dengan ciri terkini, pengumuman, dan tips untuk memaksimumkan penggunaan SesiFoto.',
-      readMore: 'Baca Lagi',
+      subtitle: 'Pengumuman produk, ciri baharu, dan kemas kini operasi studio daripada sesifoto.',
+      readMore: 'Baca lagi',
       backToNews: 'Kembali ke Berita',
       postedOn: 'Diterbitkan pada',
       categories: {

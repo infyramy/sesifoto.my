@@ -5,17 +5,13 @@ import { V2Reveal } from './V2Reveal';
 const rows = {
   bm: [
     ['Booking', 'Balas WhatsApp satu-satu.', 'Pelanggan pilih set dan booking sendiri.'],
-    ['Jadual', 'Semak slot dalam chat dan fail.', 'Slot ikut jadual studio dan shared timing.'],
     ['Bayaran', 'Semak resit bank transfer satu-satu.', 'Bayaran FPX atau kad disahkan melalui CHIP.'],
     ['Check-in', 'Cari maklumat pelanggan di kaunter.', 'Scan QR pelanggan untuk check-in.'],
-    ['Photographer', 'Kira sesi selesai secara manual.', 'Semak rekod sesi dan upah dalam sistem.'],
   ],
   en: [
     ['Booking', 'Reply to WhatsApp one message at a time.', 'Clients choose a set and book themselves.'],
-    ['Schedule', 'Check slots across chats and spreadsheets.', 'Slots follow studio hours and shared timing.'],
     ['Payment', 'Review bank transfer receipts one by one.', 'FPX or card payments are verified through CHIP.'],
     ['Check-in', 'Search for client details at the counter.', 'Scan a client QR to check them in.'],
-    ['Photographers', 'Count completed sessions manually.', 'Review session records and photographer pay.'],
   ],
 };
 
@@ -25,7 +21,7 @@ export const V2TaglineReveal: React.FC = () => {
   const data = rows[bm ? 'bm' : 'en'];
 
   return (
-    <section className="bg-transparent py-16 md:py-24">
+    <section className="bg-transparent py-12 md:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <V2Reveal>
           <h2 className="text-2xl font-semibold tracking-tight text-[#F4F4F5] sm:text-4xl">

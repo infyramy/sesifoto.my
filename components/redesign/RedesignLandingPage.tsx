@@ -1,4 +1,5 @@
 import React, { Component, ErrorInfo, ReactNode, Suspense, lazy, startTransition, useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useSeoMeta } from '../../utils/seo';
 import { HOME_SEO_COPY, SITE_URL } from '../../utils/seoRoutes';
@@ -12,14 +13,23 @@ const V2StickyShowcase = lazy(() =>
 const V2OperationsGrid = lazy(() =>
   import('./V2OperationsGrid').then((m) => ({ default: m.V2OperationsGrid }))
 );
+const V2NotificationsPreview = lazy(() =>
+  import('./V2NotificationsPreview').then((m) => ({ default: m.V2NotificationsPreview }))
+);
 const V2ChipSection = lazy(() =>
   import('./V2ChipSection').then((m) => ({ default: m.V2ChipSection }))
+);
+const V2ReliabilitySection = lazy(() =>
+  import('./V2ReliabilitySection').then((m) => ({ default: m.V2ReliabilitySection }))
 );
 const V2EditorialQuote = lazy(() =>
   import('./V2EditorialQuote').then((m) => ({ default: m.V2EditorialQuote }))
 );
 const V2StudiosBand = lazy(() =>
   import('./V2StudiosBand').then((m) => ({ default: m.V2StudiosBand }))
+);
+const V2OnboardingStrip = lazy(() =>
+  import('./V2OnboardingStrip').then((m) => ({ default: m.V2OnboardingStrip }))
 );
 const V2GallerySection = lazy(() =>
   import('./V2GallerySection').then((m) => ({ default: m.V2GallerySection }))
@@ -109,8 +119,9 @@ const SectionDivider = () => (
 
 const RedesignLandingPage: React.FC = () => {
   const { language } = useLanguage();
+  const { hash } = useLocation();
   const [mountBelowFold, setMountBelowFold] = useState<boolean>(() =>
-    typeof window !== 'undefined' && Boolean(window.location.hash)
+    Boolean(hash) || (typeof window !== 'undefined' && Boolean(window.location.hash))
   );
   const seoCopy = HOME_SEO_COPY[language];
   const faqItems = redesignCopy[language].faq.items.map((item) => ({
@@ -173,21 +184,80 @@ const RedesignLandingPage: React.FC = () => {
   }, [mountBelowFold]);
 
   useEffect(() => {
-    const hash = window.location.hash.replace(/^#/, '');
-    if (!hash) return;
-    let attempts = 0;
-    const timer = window.setInterval(() => {
-      attempts += 1;
-      const target = document.getElementById(hash);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        window.clearInterval(timer);
-      } else if (attempts >= 20) {
-        window.clearInterval(timer);
+    const rawHash = hash || (typeof window !== 'undefined' ? window.location.hash : '');
+    const targetId = rawHash.replace(/^#/, '');
+    if (!targetId) return;
+
+    if (!mountBelowFold) {
+      setMountBelowFold(true);
+    }
+
+    let cancelled = false;
+    let observer: ResizeObserver | null = null;
+    let settleTimer: number | null = null;
+    let findTimer: number | null = null;
+
+    const cleanup = () => {
+      if (cancelled) return;
+      cancelled = true;
+      if (findTimer !== null) window.clearInterval(findTimer);
+      if (settleTimer !== null) window.clearTimeout(settleTimer);
+      observer?.disconnect();
+      window.removeEventListener('wheel', cleanup);
+      window.removeEventListener('touchstart', cleanup);
+      window.removeEventListener('keydown', onUserKey);
+    };
+
+    const onUserKey = (e: KeyboardEvent) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', ' ', 'Home', 'End'].includes(e.key)) {
+        cleanup();
       }
-    }, 100);
-    return () => window.clearInterval(timer);
-  }, []);
+    };
+
+    window.addEventListener('wheel', cleanup, { passive: true, once: true });
+    window.addEventListener('touchstart', cleanup, { passive: true, once: true });
+    window.addEventListener('keydown', onUserKey);
+
+    const alignTarget = () => {
+      if (cancelled) return false;
+      const target = document.getElementById(targetId);
+      if (!target) return false;
+      target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      return true;
+    };
+
+    const startStabilizing = () => {
+      if (cancelled) return;
+      alignTarget();
+      const mainEl = document.getElementById('main-content');
+      if (mainEl && typeof ResizeObserver !== 'undefined') {
+        observer = new ResizeObserver(() => {
+          alignTarget();
+        });
+        observer.observe(mainEl);
+      }
+      // Keep target aligned while lazy Suspense chunks finish loading above it
+      settleTimer = window.setTimeout(cleanup, 1800);
+    };
+
+    if (alignTarget()) {
+      startStabilizing();
+    } else {
+      let attempts = 0;
+      findTimer = window.setInterval(() => {
+        attempts += 1;
+        if (alignTarget()) {
+          if (findTimer !== null) window.clearInterval(findTimer);
+          findTimer = null;
+          startStabilizing();
+        } else if (attempts >= 50) {
+          cleanup();
+        }
+      }, 50);
+    }
+
+    return cleanup;
+  }, [hash, mountBelowFold]);
 
   return (
     <div className="sf-redesign min-h-screen overflow-x-clip bg-[#09090B] text-[#F4F4F5]">
@@ -202,44 +272,48 @@ const RedesignLandingPage: React.FC = () => {
             <Suspense fallback={<SectionPlaceholder />}>
               <V2StickyShowcase />
             </Suspense>
-            <SectionDivider />
 
             <Suspense fallback={<SectionPlaceholder />}>
               <V2OperationsGrid />
             </Suspense>
-            <SectionDivider />
+
+            <Suspense fallback={<SectionPlaceholder />}>
+              <V2NotificationsPreview />
+            </Suspense>
 
             <Suspense fallback={<SectionPlaceholder />}>
               <V2ChipSection />
             </Suspense>
-            <SectionDivider />
+
+            <Suspense fallback={<SectionPlaceholder />}>
+              <V2ReliabilitySection />
+            </Suspense>
 
             <Suspense fallback={<SectionPlaceholder />}>
               <V2EditorialQuote />
             </Suspense>
-            <SectionDivider />
 
             <Suspense fallback={<SectionPlaceholder />}>
               <V2TaglineReveal />
             </Suspense>
-            <SectionDivider />
 
             <Suspense fallback={<SectionPlaceholder />}>
               <V2StudiosBand />
             </Suspense>
-            <SectionDivider />
 
             {SHOW_STUDIO_MOMENTS && (
-              <>
-                <DeferredGallerySection />
-                <SectionDivider />
-              </>
+              <DeferredGallerySection />
             )}
+
+            <Suspense fallback={<SectionPlaceholder />}>
+              <V2OnboardingStrip />
+            </Suspense>
+
+            <SectionDivider />
 
             <Suspense fallback={<SectionPlaceholder />}>
               <V2Pricing />
             </Suspense>
-            <SectionDivider />
 
             <Suspense fallback={<SectionPlaceholder />}>
               <V2FAQ />

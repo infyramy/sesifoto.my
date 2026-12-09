@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { getWhatsAppSupportUrl } from '../../utils/whatsapp';
 import { redesignCopy } from './redesignCopy';
 import { V2Reveal } from './V2Reveal';
 import { ArrowRightIcon, ArrowUpRightIcon } from './Icons';
 
 export const V2Footer: React.FC = () => {
   const { language, setLanguage } = useLanguage();
+  const location = useLocation();
   const sectionCopy = redesignCopy[language];
   const copy = sectionCopy.footer;
   const [studioInput, setStudioInput] = useState('');
@@ -23,7 +25,13 @@ export const V2Footer: React.FC = () => {
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (id === 'v2-top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
@@ -72,10 +80,12 @@ export const V2Footer: React.FC = () => {
                       onChange={(e) => setStudioInput(e.target.value)}
                       placeholder={copy.linkPlaceholder}
                       autoComplete="off"
+                      autoCapitalize="none"
+                      autoCorrect="off"
                       spellCheck={false}
-                      className="w-full min-w-0 bg-transparent font-mono-v2 text-sm text-white placeholder:text-[#52525B] focus:outline-none"
+                      className="w-full min-w-0 bg-transparent font-mono-v2 text-base text-white placeholder:text-[#52525B] focus:outline-none sm:text-sm"
                     />
-                    <span className="shrink-0 select-none font-mono-v2 text-sm text-[#8E8E98]">
+                    <span className="shrink-0 select-none font-mono-v2 text-base text-[#8E8E98] sm:text-sm">
                       .sesifoto.my
                     </span>
                   </div>
@@ -84,25 +94,16 @@ export const V2Footer: React.FC = () => {
                     href={registerUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group sf-btn-primary inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C2410C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#A93709] sm:rounded-full"
+                    className="group sf-btn-primary inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C2410C] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#A93709] sm:min-h-0 sm:rounded-full"
                   >
                     <span>{copy.ctaBtn}</span>
                     <ArrowRightIcon size={15} className="sf-arrow-right" />
                   </a>
                 </div>
 
-                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#8E8E98]">
-                  <span>{copy.linkHelper}</span>
-                  <a
-                    href="https://studio-demo.sesifoto.my"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1 font-medium text-[#D4D4D8] transition-colors hover:text-white"
-                  >
-                    <span>{copy.demoBtn}</span>
-                    <ArrowUpRightIcon size={12} className="sf-arrow-diag" />
-                  </a>
-                </div>
+                <p className="mt-3 px-1 text-xs text-[#8E8E98]">
+                  {copy.linkHelper}
+                </p>
               </form>
             </div>
           </div>
@@ -111,9 +112,18 @@ export const V2Footer: React.FC = () => {
         <div className="h-px w-full bg-white/[0.08]" aria-hidden="true" />
 
         {/* Editorial Navigation Grid */}
-        <div className="grid grid-cols-2 gap-10 py-14 sm:grid-cols-12">
+        <div className="grid grid-cols-2 gap-8 py-10 sm:grid-cols-12 sm:gap-10 sm:py-14">
           <div className="col-span-2 sm:col-span-5">
-            <Link to="/" className="inline-flex items-center">
+            <Link
+              to="/"
+              onClick={(e) => {
+                if (location.pathname === '/') {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
+              className="inline-flex items-center"
+            >
               <img
                 src="/img/sesifoto-logo-dark.webp"
                 alt="Sesifoto"
@@ -132,10 +142,10 @@ export const V2Footer: React.FC = () => {
             <ul className="mt-4 space-y-2.5">
               {sectionCopy.nav.links.map((item) => (
                 <li key={item.id}>
-                  <a
-                    href={`/#${item.id}`}
+                  <Link
+                    to={`/#${item.id}`}
                     onClick={(e) => {
-                      if (window.location.pathname === '/') {
+                      if (location.pathname === '/') {
                         e.preventDefault();
                         scrollTo(item.id);
                       }
@@ -143,7 +153,7 @@ export const V2Footer: React.FC = () => {
                     className="text-sm text-[#D4D4D8] transition-colors hover:text-white"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -166,14 +176,6 @@ export const V2Footer: React.FC = () => {
                   className="text-sm text-[#D4D4D8] transition-colors hover:text-white"
                 >
                   {copy.newsLink}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/classic"
-                  className="text-sm text-[#D4D4D8] transition-colors hover:text-white"
-                >
-                  {copy.classicLink}
                 </Link>
               </li>
               <li>
@@ -205,7 +207,7 @@ export const V2Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="https://wa.link/rxj90f"
+                  href={getWhatsAppSupportUrl(language, 'support')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-[#D4D4D8] transition-colors hover:text-white"
@@ -241,11 +243,11 @@ export const V2Footer: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] py-7 text-xs text-[#8E8E98]">
           <span>© {new Date().getFullYear()} {copy.rights}</span>
 
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-2">
             <div
               role="group"
               aria-label="Footer language switcher"
-              className="flex items-center gap-2"
+              className="flex items-center gap-1"
             >
               {(['bm', 'en'] as const).map((code) => {
                 const selected = language === code;
@@ -255,7 +257,7 @@ export const V2Footer: React.FC = () => {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => setLanguage(code)}
-                    className={`uppercase transition-colors ${
+                    className={`inline-flex min-h-[40px] items-center rounded-md px-2.5 uppercase transition-colors ${
                       selected ? 'font-medium text-white' : 'text-[#8E8E98] hover:text-[#D4D4D8]'
                     }`}
                   >
@@ -268,7 +270,7 @@ export const V2Footer: React.FC = () => {
             <button
               type="button"
               onClick={() => scrollTo('v2-top')}
-              className="text-xs font-medium text-[#8E8E98] transition-colors hover:text-white"
+              className="inline-flex min-h-[40px] items-center rounded-md px-2.5 text-xs font-medium text-[#8E8E98] transition-colors hover:text-white"
             >
               {copy.backToTop}
             </button>

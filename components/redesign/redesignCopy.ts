@@ -7,6 +7,7 @@ export interface FlowStep {
   description: string;
   bullets: string[];
   videoSrc: string;
+  videoWebmSrc?: string;
 }
 
 export interface RedesignCopy {
@@ -133,7 +134,6 @@ export interface RedesignCopy {
     supportCol: string;
     backToTop: string;
     tagline: string;
-    classicLink: string;
     directoryLink: string;
     newsLink: string;
     supportLink: string;
@@ -232,6 +232,7 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
             'Quick arrival verification at studio counter',
           ],
           videoSrc: '/remotion/AnimatedBookingCard.mp4',
+          videoWebmSrc: '/remotion/AnimatedBookingCard.webm',
         },
         {
           id: 'hours',
@@ -245,6 +246,7 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
             'Blackout days & weekend peak pricing',
           ],
           videoSrc: '/remotion/AnimatedOperatingHours.mp4',
+          videoWebmSrc: '/remotion/AnimatedOperatingHours.webm',
         },
         {
           id: 'notifications',
@@ -258,6 +260,7 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
             'Instant owner booking alerts via Telegram',
           ],
           videoSrc: '/remotion/AnimatedNotificationViews.mp4',
+          videoWebmSrc: '/remotion/AnimatedNotificationViews.webm',
         },
         {
           id: 'dashboard',
@@ -271,6 +274,7 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
             'One click CSV and Excel exports',
           ],
           videoSrc: '/remotion/AnimatedDashboard.mp4',
+          videoWebmSrc: '/remotion/AnimatedDashboard.webm',
         },
       ],
     },
@@ -348,7 +352,7 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
           owner: 'Faiz Firdaus · Semenyih',
           quote:
             'Borang tempahan lengkap semua butiran ada. Boleh ubah tarikh, agih jurugambar terus dikira, dan bangun pagi sudah ada tempahan masuk.',
-          image: '/previews/stitch.webp',
+          image: '/previews/stitchshutter.webp',
         },
         {
           studio: 'Sedetik Studio',
@@ -357,7 +361,7 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
           owner: 'Shahrul Hazmi · Johor Bahru',
           quote:
             'Dua musim berjaya bersama Sesifoto menguruskan ribuan tempahan. Sokongan teknikal pantas memberi maklum balas bila ada isu.',
-          image: '/previews/sedetik.webp',
+          image: '/previews/sedetikstudio.webp',
           sourceUrl: 'https://www.threads.com/@shrlsbrdn/post/DWRjue_j5ZG',
         },
         {
@@ -471,7 +475,6 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
       supportCol: 'Account',
       backToTop: 'Back to top',
       tagline: 'Booking software built for Malaysian photography studios.',
-      classicLink: 'Original website',
       directoryLink: 'Directory',
       newsLink: 'News',
       supportLink: 'WhatsApp support',
@@ -568,6 +571,7 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
             'Semak booking pelanggan di kaunter',
           ],
           videoSrc: '/remotion/AnimatedBookingCard.mp4',
+          videoWebmSrc: '/remotion/AnimatedBookingCard.webm',
         },
         {
           id: 'hours',
@@ -581,6 +585,7 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
             'Tetapkan tarikh studio tidak beroperasi',
           ],
           videoSrc: '/remotion/AnimatedOperatingHours.mp4',
+          videoWebmSrc: '/remotion/AnimatedOperatingHours.webm',
         },
         {
           id: 'notifications',
@@ -594,6 +599,7 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
             'Notifikasi booking baharu melalui Telegram',
           ],
           videoSrc: '/remotion/AnimatedNotificationViews.mp4',
+          videoWebmSrc: '/remotion/AnimatedNotificationViews.webm',
         },
         {
           id: 'dashboard',
@@ -607,6 +613,7 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
             'Eksport laporan dalam format CSV dan Excel',
           ],
           videoSrc: '/remotion/AnimatedDashboard.mp4',
+          videoWebmSrc: '/remotion/AnimatedDashboard.webm',
         },
       ],
     },
@@ -684,7 +691,7 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
           owner: 'Faiz Firdaus · Semenyih',
           quote:
             'Borang tempahan lengkap semua butiran ada. Boleh ubah tarikh, agih jurugambar terus dikira, dan bangun pagi sudah ada tempahan masuk.',
-          image: '/previews/stitch.webp',
+          image: '/previews/stitchshutter.webp',
         },
         {
           studio: 'Sedetik Studio',
@@ -693,7 +700,7 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
           owner: 'Shahrul Hazmi · Johor Bahru',
           quote:
             'Dua musim berjaya bersama Sesifoto menguruskan ribuan tempahan. Sokongan teknikal pantas memberi maklum balas bila ada isu.',
-          image: '/previews/sedetik.webp',
+          image: '/previews/sedetikstudio.webp',
           sourceUrl: 'https://www.threads.com/@shrlsbrdn/post/DWRjue_j5ZG',
         },
         {
@@ -803,7 +810,6 @@ export const redesignCopy: Record<Language, RedesignCopy> = {
       supportCol: 'Akaun',
       backToTop: 'Kembali ke atas',
       tagline: 'Perisian tempahan dibina khas untuk studio fotografi di Malaysia.',
-      classicLink: 'Laman asal',
       directoryLink: 'Direktori',
       newsLink: 'Berita',
       supportLink: 'Bantuan WhatsApp',

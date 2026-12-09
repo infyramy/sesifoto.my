@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import StudioBackground from './StudioBackground';
 import { useSeoMeta } from '../utils/seo';
+import { getWhatsAppSupportUrl } from '../utils/whatsapp';
 import { useClassicFont } from '../utils/useClassicFont';
 import { CheckCircle2, XCircle, Play, Calendar, CreditCard, MessageCircle, Clock, Gift, ShieldCheck, MessageSquare, TrendingUp, AlertTriangle } from 'lucide-react';
 
@@ -336,7 +337,7 @@ const SalesPage: React.FC = () => {
 
             {/* === ULTRA ELEMENT: FLOATING WHATSAPP === */}
             <a
-                href="https://wa.link/rxj90f"
+                href={getWhatsAppSupportUrl('bm', 'sales')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-50 bg-[#25D366] text-white p-3 rounded-full shadow-[0_0_20px_rgba(37,211,102,0.6)] hover:scale-110 transition-transform flex items-center gap-2 pr-5 group"

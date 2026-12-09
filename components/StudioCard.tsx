@@ -42,19 +42,19 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
   useEffect(() => {
     if (!isAddressActive && !isContactActive) return;
 
-    const handleClickOutside = (event: MouseEvent) => {
+    const handleClickOutside = (event: PointerEvent) => {
       if (cardRef.current && !cardRef.current.contains(event.target as Node)) {
         closeActions();
       }
     };
 
     const timeoutId = setTimeout(() => {
-      document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('pointerdown', handleClickOutside);
     }, 50);
 
     return () => {
       clearTimeout(timeoutId);
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('pointerdown', handleClickOutside);
     };
   }, [isAddressActive, isContactActive]);
 
@@ -154,7 +154,7 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
                   aria-expanded={isAddressActive}
                   aria-label={language === 'en' ? 'Directions' : 'Lokasi'}
                   onClick={() => onToggleAction(`address-${studio.id}`)}
-                  className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors sm:h-9 ${
                     isAddressActive
                       ? 'border-white/25 bg-white text-[#09090B]'
                       : 'border-white/[0.08] bg-white/[0.03] text-[#A1A1AA] hover:border-white/[0.16] hover:text-white'
@@ -209,7 +209,7 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
                   aria-expanded={isContactActive}
                   aria-label={language === 'en' ? 'Contact' : 'Hubungi'}
                   onClick={() => onToggleAction(`contact-${studio.id}`)}
-                  className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors sm:h-9 ${
                     isContactActive
                       ? 'border-white/25 bg-white text-[#09090B]'
                       : 'border-white/[0.08] bg-white/[0.03] text-[#A1A1AA] hover:border-white/[0.16] hover:text-white'
@@ -266,7 +266,7 @@ const StudioCard: React.FC<StudioCardProps> = ({ studio, activeId, onToggleActio
             href={safeBookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full px-4 text-xs font-semibold ${
+            className={`group inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full px-4 text-xs font-semibold sm:h-9 ${
               isClosed
                 ? 'sf-btn-secondary border border-white/[0.1] bg-[#18181B] text-[#A1A1AA] hover:border-white/[0.2] hover:text-white'
                 : 'sf-btn-primary bg-[#C2410C] text-white hover:bg-[#A93709]'

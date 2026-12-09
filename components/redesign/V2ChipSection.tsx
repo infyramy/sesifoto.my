@@ -13,17 +13,9 @@ export const V2ChipSection: React.FC = () => {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <V2Reveal className="lg:col-span-5">
             <div>
-              <img
-                src="/img/chip.svg"
-                alt="CHIP"
-                width={126}
-                height={24}
-                className="h-6 w-auto"
-              />
-
               <h2
                 id="v2-chip-heading"
-                className="mt-6 text-3xl font-semibold tracking-tight text-[#F4F4F5] sm:text-4xl"
+                className="text-3xl font-semibold tracking-tight text-[#F4F4F5] sm:text-4xl"
               >
                 {bm ? 'Bayaran terus ke akaun bank studio.' : 'Payments go straight to your studio bank.'}
               </h2>
@@ -63,8 +55,7 @@ export const V2ChipSection: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-4 sm:px-6">
                 <img
                   src="/img/chip.svg"
-                  alt=""
-                  aria-hidden="true"
+                  alt="CHIP"
                   width={84}
                   height={16}
                   className="h-4 w-auto opacity-90"
@@ -75,7 +66,7 @@ export const V2ChipSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="space-y-6 px-4 py-6 sm:px-6">
+              <div className="space-y-5 px-4 py-5 sm:space-y-6 sm:px-6 sm:py-6">
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
                     <p className="text-base font-semibold text-[#F4F4F5]">Set Halaman Kampung</p>
@@ -112,17 +103,6 @@ export const V2ChipSection: React.FC = () => {
                     </span>
                   </div>
                 </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#0B0B0D] px-4 py-4 text-xs text-[#8E8E98] sm:px-6">
-                <span>
-                  {bm
-                    ? 'Slot dikunci automatik · Resit dan pas QR dihantar'
-                    : 'Slot locked automatically · Receipt and QR pass sent'}
-                </span>
-                <span>
-                  {bm ? 'FPX · Kad · Dompet digital' : 'FPX · Card · Wallet'}
-                </span>
               </div>
             </div>
           </V2Reveal>

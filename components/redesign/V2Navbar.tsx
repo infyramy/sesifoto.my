@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { redesignNavCopy } from './redesignNavCopy';
 import { MenuToggleIcon } from './Icons';
@@ -40,7 +40,7 @@ export const V2Navbar: React.FC = () => {
     return () => observer.disconnect();
   }, [navCopy.links, location.pathname]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!menuOpen) return;
 
     const scrollY = window.scrollY;
@@ -76,7 +76,7 @@ export const V2Navbar: React.FC = () => {
       bodyStyle.left = prevBodyLeft;
       bodyStyle.right = prevBodyRight;
       bodyStyle.width = prevBodyWidth;
-      window.scrollTo(0, scrollY);
+      window.scrollTo({ top: scrollY, left: 0, behavior: 'instant' as ScrollBehavior });
 
       const pendingId = pendingScrollIdRef.current;
       if (pendingId) {
@@ -120,7 +120,13 @@ export const V2Navbar: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-[#060608]/80 backdrop-blur-xl">
+      <header
+        className={`top-0 z-50 border-b border-white/[0.06] ${
+          menuOpen
+            ? 'fixed inset-x-0 bg-[#09090B]/95'
+            : 'sticky bg-[#09090B]/80 backdrop-blur-md md:backdrop-blur-xl'
+        }`}
+      >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
           <a
             href="/"
@@ -214,7 +220,7 @@ export const V2Navbar: React.FC = () => {
               href="https://office.sesifoto.my/register"
               target="_blank"
               rel="noopener noreferrer"
-              className="sf-btn-primary rounded-full bg-[#C2410C] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#A93709]"
+              className="sf-btn-primary inline-flex min-h-[40px] items-center rounded-full bg-[#C2410C] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#A93709]"
             >
               {navCopy.cta}
             </a>
@@ -224,27 +230,28 @@ export const V2Navbar: React.FC = () => {
               aria-expanded={menuOpen}
               aria-controls="v2-mobile-menu"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              className="inline-flex items-center justify-center rounded-lg border border-white/[0.08] p-2 text-[#F4F4F5] transition-colors hover:bg-white/[0.04]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-white/[0.08] p-2 text-[#F4F4F5] transition-colors hover:bg-white/[0.04]"
             >
               <MenuToggleIcon open={menuOpen} />
             </button>
           </div>
         </div>
       </header>
+      {menuOpen && <div className="h-16 md:hidden" aria-hidden="true" />}
 
       {/* Mobile full height menu */}
       <div
         id="v2-mobile-menu"
         aria-hidden={!menuOpen}
         inert={!menuOpen ? true : undefined}
-        className={`fixed inset-0 z-40 h-[100dvh] touch-none overscroll-none overflow-hidden bg-[#09090B]/98 backdrop-blur-xl text-[#F4F4F5] transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
+        className={`fixed inset-0 z-40 h-[100dvh] overscroll-contain overflow-y-auto bg-[#09090B]/98 backdrop-blur-md text-[#F4F4F5] transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
           menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
-        <div className="flex h-full flex-col items-center justify-between px-6 pt-20 pb-8 text-center">
+        <div className="flex min-h-full flex-col items-center justify-between gap-6 px-6 pt-20 pb-8 text-center">
           <nav
             aria-label="Mobile navigation"
-            className="flex flex-1 flex-col items-center justify-center gap-4"
+            className="flex flex-1 flex-col items-center justify-center gap-2"
           >
             {navCopy.links.map((item, idx) => (
               <button
@@ -252,7 +259,7 @@ export const V2Navbar: React.FC = () => {
                 type="button"
                 onClick={() => scrollTo(item.id)}
                 style={{ transitionDelay: menuOpen ? `${Math.min(idx * 50, 250)}ms` : '0ms' }}
-                className={`py-1.5 text-center text-2xl font-semibold text-[#F4F4F5] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`min-h-[44px] px-4 py-2 text-center text-2xl font-semibold text-[#F4F4F5] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   menuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
                 }`}
               >
@@ -261,7 +268,25 @@ export const V2Navbar: React.FC = () => {
             ))}
           </nav>
 
-          <div className="w-full max-w-xs shrink-0 space-y-4 border-t border-white/[0.06] pt-6">
+          <div className="w-full max-w-xs shrink-0 space-y-4 border-t border-white/[0.06] pt-5">
+            <div className="flex items-center justify-center gap-4 text-xs font-medium text-[#A1A1AA]">
+              <Link
+                to="/directory"
+                onClick={() => setMenuOpen(false)}
+                className="inline-flex min-h-[36px] items-center hover:text-white"
+              >
+                {navCopy.directoryLabel}
+              </Link>
+              <span aria-hidden="true" className="text-white/20">·</span>
+              <Link
+                to="/news"
+                onClick={() => setMenuOpen(false)}
+                className="inline-flex min-h-[36px] items-center hover:text-white"
+              >
+                {language === 'bm' ? 'Berita' : 'Updates'}
+              </Link>
+            </div>
+
             <div className="flex items-center justify-center gap-2">
               {(['bm', 'en'] as const).map((code) => (
                 <button
@@ -269,7 +294,7 @@ export const V2Navbar: React.FC = () => {
                   type="button"
                   aria-pressed={language === code}
                   onClick={() => setLanguage(code)}
-                  className={`rounded-full border px-3.5 py-1.5 text-xs font-medium uppercase transition-colors ${
+                  className={`min-h-[40px] rounded-full border px-4 py-2 text-xs font-medium uppercase transition-colors ${
                     language === code
                       ? 'border-[#C2410C] bg-[#C2410C] text-white'
                       : 'border-white/[0.08] text-[#A1A1AA]'
@@ -284,7 +309,7 @@ export const V2Navbar: React.FC = () => {
                 href="https://office.sesifoto.my/login"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="sf-btn-secondary flex items-center justify-center rounded-full border border-white/[0.1] py-2.5 text-sm font-medium text-white hover:border-white/[0.2] hover:bg-white/[0.05]"
+                className="sf-btn-secondary flex min-h-[44px] items-center justify-center rounded-full border border-white/[0.1] py-2.5 text-sm font-medium text-white hover:border-white/[0.2] hover:bg-white/[0.05]"
               >
                 {navCopy.signIn}
               </a>
@@ -292,7 +317,7 @@ export const V2Navbar: React.FC = () => {
                 href="https://office.sesifoto.my/register"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="sf-btn-primary flex items-center justify-center rounded-full bg-[#C2410C] py-2.5 text-sm font-semibold text-white hover:bg-[#A93709]"
+                className="sf-btn-primary flex min-h-[44px] items-center justify-center rounded-full bg-[#C2410C] py-2.5 text-sm font-semibold text-white hover:bg-[#A93709]"
               >
                 {navCopy.cta}
               </a>

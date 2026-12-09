@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { NAV_LINKS } from '../constants';
 import { useLanguage } from '../contexts/LanguageContext';
+import { getWhatsAppSupportUrl } from '../utils/whatsapp';
 import { useTranslations } from '../translations';
 import { useTheme } from '../contexts/ThemeContext';
 import { useRouteTransition } from '../contexts/RouteTransitionContext';
@@ -27,8 +28,6 @@ const Navbar: React.FC = () => {
   const landingSectionKeys = new Set(['features', 'pricing', 'faq']);
   const landingSectionLinks = NAV_LINKS.filter((link) => landingSectionKeys.has(link.key));
   const primaryNavLinks = NAV_LINKS.filter((link) => !landingSectionKeys.has(link.key) && link.key !== 'directory' && link.key !== 'news');
-  const supportLink = NAV_LINKS.find((link) => link.key === 'support');
-  const supportHref = supportLink?.href || 'https://wa.link/rxj90f';
   const getLandingHref = (href: string) => {
     const rawHash = href.startsWith('/#') ? href.slice(2) : href.replace(/^#/, '');
     if (isClassicLanding) {
@@ -43,6 +42,7 @@ const Navbar: React.FC = () => {
   };
 
   const { language, setLanguage } = useLanguage();
+  const supportHref = getWhatsAppSupportUrl(language, 'support');
   const t = useTranslations();
   const { theme } = useTheme();
   const { startHomeToNewsTransition } = useRouteTransition();

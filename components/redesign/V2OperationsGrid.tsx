@@ -1,18 +1,14 @@
-import React, { useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import {
   AnimatePresence,
   LayoutGroup,
   motion,
-  useMotionValueEvent,
   useReducedMotion,
-  useScroll,
-  useSpring,
 } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { ArrowUpRightIcon, CheckIcon } from './Icons';
 
 const MOTION_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const TOTAL_STEPS = 4;
 
 const slideVariants = {
   enter: (dir: number) => ({ opacity: 0, y: dir * 20 }),
@@ -141,7 +137,7 @@ const PackagesViz: React.FC<{ bm: boolean; reducedMotion: boolean }> = ({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setSlotMode(opt.key)}
-                  className={`relative isolate rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:py-1 ${
+                  className={`relative isolate min-h-[38px] rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:min-h-0 sm:py-1 ${
                     selected ? 'text-white' : 'text-[#8E8E98] hover:text-white'
                   }`}
                 >
@@ -263,7 +259,7 @@ const PricingViz: React.FC<{ bm: boolean; reducedMotion: boolean }> = ({
           type="button"
           aria-pressed={voucherApplied}
           onClick={() => setVoucherApplied((prev) => !prev)}
-          className="flex w-full items-center justify-between gap-3 text-left text-xs"
+          className="flex min-h-[40px] w-full items-center justify-between gap-3 text-left text-xs sm:min-h-0"
         >
           <span className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <span className="shrink-0 font-mono-v2 font-semibold text-[#FF8A5C]">RAYA26</span>
@@ -332,7 +328,7 @@ const DeliveryViz: React.FC<{ bm: boolean; reducedMotion: boolean }> = ({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setProvider(opt.key)}
-                  className={`relative isolate rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:py-1 ${
+                  className={`relative isolate min-h-[38px] rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:min-h-0 sm:py-1 ${
                     selected ? 'text-white' : 'text-[#8E8E98] hover:text-white'
                   }`}
                 >
@@ -390,7 +386,7 @@ const DeliveryViz: React.FC<{ bm: boolean; reducedMotion: boolean }> = ({
         <button
           type="button"
           onClick={() => setEmailSent((prev) => !prev)}
-          className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/[0.1] bg-[#0B0B0D] px-3 py-1 font-medium text-[#D4D4D8] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.2] hover:text-white active:scale-[0.98]"
+          className="inline-flex min-h-[38px] shrink-0 items-center gap-2 rounded-full border border-white/[0.1] bg-[#0B0B0D] px-3 py-1.5 font-medium text-[#D4D4D8] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/[0.2] hover:text-white active:scale-[0.98] sm:min-h-0 sm:py-1"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -483,61 +479,265 @@ const SupportViz: React.FC<{ bm: boolean; reducedMotion: boolean }> = ({
   );
 };
 
-export const V2OperationsGrid: React.FC = () => {
-  const { language } = useLanguage();
-  const bm = language === 'bm';
-  const reducedMotion = Boolean(useReducedMotion());
+const DesktopOperationsStage: React.FC<{
+  bm: boolean;
+  reducedMotion: boolean;
+  steps: StepMeta[];
+  renderCardById: (id: string) => React.ReactNode;
+}> = ({ bm, reducedMotion, steps, renderCardById }) => {
   const stageId = useId();
-
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const stickyRef = useRef<HTMLDivElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
-
-  const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: ['start 64px', 'end end'],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 34,
-    restDelta: 0.001,
-  });
-
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    const clamped = Math.min(0.9999, Math.max(0, latest));
-    const nextIdx = Math.min(TOTAL_STEPS - 1, Math.floor(clamped * TOTAL_STEPS));
-    setActiveIndex((prev) => {
-      if (prev === nextIdx) return prev;
-      setDirection(nextIdx > prev ? 1 : -1);
-      return nextIdx;
-    });
-  });
 
   const handleSelectStep = (idx: number) => {
     if (idx === activeIndex) return;
     setDirection(idx > activeIndex ? 1 : -1);
-
-    const trackEl = trackRef.current;
-    if (!trackEl || typeof window === 'undefined') {
-      setActiveIndex(idx);
-      return;
-    }
-
-    const stickyOffset = 64;
-    const trackTop = window.scrollY + trackEl.getBoundingClientRect().top;
-    const stickyHeight =
-      stickyRef.current?.offsetHeight ?? Math.max(480, window.innerHeight - stickyOffset);
-    const travel = Math.max(0, trackEl.offsetHeight - stickyHeight);
-    const targetProgress =
-      idx === 0 ? 0.04 : idx === TOTAL_STEPS - 1 ? 0.92 : (idx + 0.5) / TOTAL_STEPS;
-
-    window.scrollTo({
-      top: Math.max(0, trackTop - stickyOffset + travel * targetProgress),
-      behavior: reducedMotion ? 'auto' : 'smooth',
-    });
+    setActiveIndex(idx);
   };
+
+  const activeStep = steps[activeIndex] ?? steps[0];
+
+  return (
+    <div>
+      <motion.div
+        initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={reducedMotion ? { duration: 0 } : { duration: 0.5, ease: MOTION_EASE }}
+        className="mx-auto max-w-2xl text-center"
+      >
+        <h2 className="text-3xl font-semibold tracking-tight text-[#F4F4F5] xl:text-4xl">
+          {bm ? 'Setup ikut cara studio anda.' : 'Set up around your studio.'}
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#A1A1AA] xl:text-base">
+          {bm
+            ? 'Tetapkan pakej, promosi, penghantaran gambar dan bantuan akaun mengikut keperluan studio.'
+            : 'Set up packages, promotions, photo delivery, and account support for your studio.'}
+        </p>
+      </motion.div>
+
+      <div className="mt-8 flex justify-center">
+        <LayoutGroup id={`ops-stage-${stageId}`}>
+          <div
+            role="tablist"
+            aria-label={bm ? 'Ciri operasi studio' : 'Studio setup features'}
+            className="inline-flex items-center gap-1 rounded-full border border-white/[0.09] bg-[#111114] p-1"
+          >
+            {steps.map((step, idx) => {
+              const selected = idx === activeIndex;
+              return (
+                <button
+                  key={step.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => handleSelectStep(idx)}
+                  className={`relative isolate inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-medium leading-none transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    selected ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
+                  }`}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId={reducedMotion ? undefined : `ops-stage-pill-${stageId}`}
+                      aria-hidden="true"
+                      transition={
+                        reducedMotion
+                          ? { duration: 0 }
+                          : { duration: 0.35, ease: MOTION_EASE }
+                      }
+                      className="absolute inset-0 -z-10 rounded-full bg-[#C2410C]"
+                    />
+                  )}
+                  <span
+                    className={`tabular-nums ${
+                      selected ? 'text-white/85' : 'text-[#71717A]'
+                    }`}
+                  >
+                    {step.number}
+                  </span>
+                  <span>{step.tabLabel}</span>
+                </button>
+              );
+            })}
+          </div>
+        </LayoutGroup>
+      </div>
+
+      <div role="tabpanel" className="mt-12 flex items-center">
+        <AnimatePresence mode="wait" custom={direction} initial={false}>
+          <motion.div
+            key={activeStep.id}
+            custom={direction}
+            variants={reducedMotion ? reducedSlideVariants : slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            className="grid w-full grid-cols-12 items-center gap-12"
+          >
+            <div className="col-span-5">
+              <h3 className="text-3xl font-semibold tracking-tight text-[#F4F4F5]">
+                {activeStep.title}
+              </h3>
+              <p className="mt-4 text-base leading-relaxed text-[#A1A1AA]">
+                {activeStep.description}
+              </p>
+              <ul className="mt-6 space-y-3">
+                {activeStep.bullets.map((bullet, idx) => (
+                  <motion.li
+                    key={bullet}
+                    initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={
+                      reducedMotion
+                        ? { duration: 0 }
+                        : {
+                            duration: 0.36,
+                            delay: 0.06 + idx * 0.05,
+                            ease: MOTION_EASE,
+                          }
+                    }
+                    className="flex items-start gap-3 text-sm leading-relaxed text-[#D4D4D8]"
+                  >
+                    <CheckIcon size={16} className="mt-0.5 shrink-0 text-[#FF8A5C]" />
+                    <span>{bullet}</span>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+
+            <motion.div
+              initial={reducedMotion ? false : { opacity: 0, y: direction * 12, scale: 0.985 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                transition: reducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.42, delay: 0.04, ease: MOTION_EASE },
+              }}
+              className="col-span-7"
+            >
+              {renderCardById(activeStep.id)}
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+};
+
+const MobileOperationsTabs: React.FC<{
+  bm: boolean;
+  reducedMotion: boolean;
+  steps: StepMeta[];
+  renderCardById: (id: string) => React.ReactNode;
+}> = ({ bm, reducedMotion, steps, renderCardById }) => {
+  const pillId = useId();
+  const [activeIdx, setActiveIdx] = useState(0);
+  const activeStep = steps[activeIdx] ?? steps[0];
+
+  return (
+    <div>
+      <motion.div
+        initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={reducedMotion ? { duration: 0 } : { duration: 0.55, ease: MOTION_EASE }}
+        className="mx-auto max-w-3xl text-center"
+      >
+        <h2 className="text-3xl font-semibold tracking-tight text-[#F4F4F5] sm:text-4xl">
+          {bm ? 'Setup ikut cara studio anda.' : 'Set up around your studio.'}
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#A1A1AA] sm:mt-4 sm:text-base">
+          {bm
+            ? 'Tetapkan pakej, promosi, penghantaran gambar dan bantuan akaun mengikut keperluan studio.'
+            : 'Set up packages, promotions, photo delivery, and account support for your studio.'}
+        </p>
+      </motion.div>
+
+      <div className="mt-7 flex justify-center">
+        <LayoutGroup id={`ops-mobile-${pillId}`}>
+          <div
+            role="tablist"
+            aria-label={bm ? 'Ciri operasi studio' : 'Studio setup features'}
+            className="no-scrollbar inline-flex max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto py-0.5 sm:rounded-full sm:border sm:border-white/[0.08] sm:bg-[#111114] sm:p-1"
+          >
+            {steps.map((step, idx) => {
+              const selected = idx === activeIdx;
+              return (
+                <button
+                  key={step.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={(e) => {
+                    setActiveIdx(idx);
+                    e.currentTarget.scrollIntoView({
+                      behavior: reducedMotion ? 'auto' : 'smooth',
+                      inline: 'center',
+                      block: 'nearest',
+                    });
+                  }}
+                  className={`relative isolate inline-flex h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-xs font-medium leading-none transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-9 sm:border-transparent ${
+                    selected
+                      ? 'border-transparent text-white'
+                      : 'border-white/[0.08] bg-[#111114] text-[#A1A1AA] hover:text-white sm:bg-transparent'
+                  }`}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId={reducedMotion ? undefined : `ops-mobile-pill-${pillId}`}
+                      aria-hidden="true"
+                      transition={
+                        reducedMotion ? { duration: 0 } : { duration: 0.3, ease: MOTION_EASE }
+                      }
+                      className="absolute inset-0 -z-10 rounded-full bg-[#C2410C]"
+                    />
+                  )}
+                  <span className={`tabular-nums ${selected ? 'text-white/85' : 'text-[#71717A]'}`}>
+                    {step.number}
+                  </span>
+                  <span>{step.tabLabel}</span>
+                </button>
+              );
+            })}
+          </div>
+        </LayoutGroup>
+      </div>
+
+      <div role="tabpanel" className="mt-7 space-y-5">
+        <div key={activeStep.id} className="animate-fade-in space-y-5">
+          <div>
+            <h3 className="text-xl font-semibold tracking-tight text-[#F4F4F5] sm:text-2xl">
+              {activeStep.title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+              {activeStep.description}
+            </p>
+          </div>
+          {renderCardById(activeStep.id)}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const V2OperationsGrid: React.FC = () => {
+  const { language } = useLanguage();
+  const bm = language === 'bm';
+  const reducedMotion = Boolean(useReducedMotion());
+  const [isDesktopLg, setIsDesktopLg] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsDesktopLg(mq.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, []);
 
   const steps: StepMeta[] = [
     {
@@ -624,8 +824,6 @@ export const V2OperationsGrid: React.FC = () => {
     },
   ];
 
-  const activeStep = steps[activeIndex] ?? steps[0];
-
   const renderCardById = (id: string) => {
     if (id === 'packages') return <PackagesViz bm={bm} reducedMotion={reducedMotion} />;
     if (id === 'pricing') return <PricingViz bm={bm} reducedMotion={reducedMotion} />;
@@ -634,202 +832,23 @@ export const V2OperationsGrid: React.FC = () => {
   };
 
   return (
-    <section id="v2-features" className="bg-transparent py-16 md:py-24 lg:py-0">
+    <section id="v2-features" className="bg-transparent py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        {/* Mobile / Tablet: centered header + simple clean vertical stack */}
-        <div className="lg:hidden">
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={reducedMotion ? { duration: 0 } : { duration: 0.55, ease: MOTION_EASE }}
-            className="mx-auto max-w-3xl text-center"
-          >
-            <h2 className="text-3xl font-semibold tracking-tight text-[#F4F4F5] sm:text-4xl">
-              {bm ? 'Setup ikut cara studio anda.' : 'Set up around your studio.'}
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#A1A1AA] sm:mt-4 sm:text-base">
-              {bm
-                ? 'Tetapkan pakej, promosi, penghantaran gambar dan bantuan akaun mengikut keperluan studio.'
-                : 'Set up packages, promotions, photo delivery, and account support for your studio.'}
-            </p>
-          </motion.div>
-
-          <div className="mt-10 divide-y divide-white/[0.08]">
-            {steps.map((step) => (
-              <motion.div
-                key={step.id}
-                initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={reducedMotion ? { duration: 0 } : { duration: 0.5, ease: MOTION_EASE }}
-                className="space-y-5 py-8 first:pt-0 last:pb-0"
-              >
-                <div>
-                  <p className="text-xs font-semibold text-[#FF8A5C] tabular-nums">{step.number}</p>
-                  <h3 className="mt-2 text-xl font-semibold tracking-tight text-[#F4F4F5] sm:text-2xl">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
-                    {step.description}
-                  </p>
-                </div>
-                {renderCardById(step.id)}
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* Desktop: sticky scroll stage keeping heading and 1 active item centered together */}
-        <div ref={trackRef} className="relative hidden h-[330vh] lg:block">
-          <div
-            ref={stickyRef}
-            className="sticky top-16 flex min-h-[calc(100svh-4rem)] flex-col justify-center py-8"
-          >
-            <motion.div
-              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={reducedMotion ? { duration: 0 } : { duration: 0.5, ease: MOTION_EASE }}
-              className="mx-auto mb-7 max-w-3xl text-center"
-            >
-              <h2 className="text-3xl font-semibold tracking-tight text-[#F4F4F5] xl:text-4xl">
-                {bm ? 'Setup ikut cara studio anda.' : 'Set up around your studio.'}
-              </h2>
-              <p className="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-[#A1A1AA] xl:text-base">
-                {bm
-                  ? 'Tetapkan pakej, promosi, penghantaran gambar dan bantuan akaun mengikut keperluan studio.'
-                  : 'Set up packages, promotions, photo delivery, and account support for your studio.'}
-              </p>
-            </motion.div>
-
-            <div className="mb-8">
-              <div className="flex items-center justify-between gap-4">
-                <LayoutGroup id={`ops-stage-${stageId}`}>
-                  <div
-                    role="tablist"
-                    aria-label={bm ? 'Ciri operasi studio' : 'Studio setup features'}
-                    className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-[#111114] p-1"
-                  >
-                    {steps.map((step, idx) => {
-                      const selected = idx === activeIndex;
-                      return (
-                        <button
-                          key={step.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={selected}
-                          onClick={() => handleSelectStep(idx)}
-                          className={`relative isolate flex items-center justify-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                            selected ? 'text-white' : 'text-[#8E8E98] hover:text-white'
-                          }`}
-                        >
-                          {selected && (
-                            <motion.span
-                              layoutId={reducedMotion ? undefined : `ops-stage-pill-${stageId}`}
-                              aria-hidden="true"
-                              transition={
-                                reducedMotion
-                                  ? { duration: 0 }
-                                  : { duration: 0.35, ease: MOTION_EASE }
-                              }
-                              className="absolute inset-0 -z-10 rounded-full bg-[#C2410C]"
-                            />
-                          )}
-                          <span
-                            className={`tabular-nums ${
-                              selected ? 'text-white/85' : 'text-[#71717A]'
-                            }`}
-                          >
-                            {step.number}
-                          </span>
-                          <span>{step.tabLabel}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </LayoutGroup>
-
-                <span className="text-xs font-medium text-[#8E8E98] tabular-nums">
-                  {activeStep.number} / 0{TOTAL_STEPS}
-                </span>
-              </div>
-
-              <div aria-hidden="true" className="mt-4 h-px w-full overflow-hidden bg-white/[0.08]">
-                <motion.div
-                  style={{
-                    scaleX: reducedMotion ? (activeIndex + 1) / TOTAL_STEPS : smoothProgress,
-                    transformOrigin: 'left',
-                  }}
-                  className="h-full w-full bg-[#EA580C]"
-                />
-              </div>
-            </div>
-
-            <div role="tabpanel" className="relative flex items-center">
-              <AnimatePresence mode="wait" custom={direction} initial={false}>
-                <motion.div
-                  key={activeStep.id}
-                  custom={direction}
-                  variants={reducedMotion ? reducedSlideVariants : slideVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  className="grid w-full grid-cols-12 items-center gap-12"
-                >
-                  <div className="col-span-5">
-                    <p className="text-xs font-semibold text-[#FF8A5C] tabular-nums">
-                      {activeStep.number}
-                    </p>
-                    <h3 className="mt-3 text-3xl font-semibold tracking-tight text-[#F4F4F5]">
-                      {activeStep.title}
-                    </h3>
-                    <p className="mt-4 text-base leading-relaxed text-[#A1A1AA]">
-                      {activeStep.description}
-                    </p>
-                    <ul className="mt-6 space-y-3">
-                      {activeStep.bullets.map((bullet, idx) => (
-                        <motion.li
-                          key={bullet}
-                          initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={
-                            reducedMotion
-                              ? { duration: 0 }
-                              : {
-                                  duration: 0.36,
-                                  delay: 0.06 + idx * 0.05,
-                                  ease: MOTION_EASE,
-                                }
-                          }
-                          className="flex items-start gap-3 text-sm leading-relaxed text-[#D4D4D8]"
-                        >
-                          <CheckIcon size={16} className="mt-0.5 shrink-0 text-[#FF8A5C]" />
-                          <span>{bullet}</span>
-                        </motion.li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <motion.div
-                    initial={reducedMotion ? false : { opacity: 0, y: direction * 12, scale: 0.985 }}
-                    animate={{
-                      opacity: 1,
-                      y: 0,
-                      scale: 1,
-                      transition: reducedMotion
-                        ? { duration: 0 }
-                        : { duration: 0.42, delay: 0.04, ease: MOTION_EASE },
-                    }}
-                    className="col-span-7"
-                  >
-                    {renderCardById(activeStep.id)}
-                  </motion.div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
+        {isDesktopLg ? (
+          <DesktopOperationsStage
+            bm={bm}
+            reducedMotion={reducedMotion}
+            steps={steps}
+            renderCardById={renderCardById}
+          />
+        ) : (
+          <MobileOperationsTabs
+            bm={bm}
+            reducedMotion={reducedMotion}
+            steps={steps}
+            renderCardById={renderCardById}
+          />
+        )}
       </div>
     </section>
   );

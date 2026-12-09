@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { LayoutGroup, motion, useReducedMotion } from 'framer-motion';
-import { CalendarIcon, CameraIcon, CheckIcon, ClockIcon, CreditCardIcon, QrCodeIcon, UsersIcon } from './Icons';
+import { ArrowRightIcon, CalendarIcon, CameraIcon, CheckIcon, ClockIcon, CreditCardIcon, QrCodeIcon, UsersIcon } from './Icons';
 
 type RangeKey = 'Today' | '7D' | 'All' | 'Custom';
 type SidebarTab = 'Dashboard' | 'Calendar' | 'Bookings';
@@ -87,14 +87,119 @@ export const V2DashboardPreview: React.FC = () => {
   const reducedMotion = useReducedMotion();
 
   const metrics = RANGE_DATA[range];
+  const mobileRange = range === 'Custom' ? '7D' : range;
+  const mobileMetrics = RANGE_DATA[mobileRange];
 
   return (
     <div
       aria-label="Interactive Sesifoto studio dashboard"
-      className="flex w-full overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0B0B0D] text-left shadow-2xl"
+      className="w-full overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0B0B0D] text-left shadow-2xl"
     >
+      {/* Simple, breathable mobile summary card */}
+      <div className="space-y-3.5 p-4 md:hidden">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#22C55E]" />
+            <span className="truncate font-mono-v2 text-[11px] text-[#A1A1AA]">
+              studio-demo.sesifoto.my
+            </span>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Mobile dashboard date range"
+            className="inline-flex shrink-0 rounded-lg border border-white/[0.08] bg-[#111114] p-0.5 text-[11px]"
+          >
+            {(['Today', '7D', 'All'] as const).map((tab) => {
+              const active = mobileRange === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setRange(tab)}
+                  className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                    active ? 'bg-[#EA580C] text-white' : 'text-[#A1A1AA]'
+                  }`}
+                >
+                  {tab}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-4">
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-[11px] text-[#8E8E98]">Range sales</p>
+              <p className="mt-1 text-2xl font-semibold tracking-tight text-white tabular-nums">
+                {mobileMetrics.sales}
+              </p>
+              <p className="mt-1 text-[11px] text-[#22C55E]">{mobileMetrics.salesDelta}</p>
+            </div>
+
+            <div className="shrink-0 text-right">
+              <p className="text-[11px] text-[#8E8E98]">Bookings</p>
+              <p className="mt-1 text-2xl font-semibold tracking-tight text-white tabular-nums">
+                {mobileMetrics.bookings}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-4 border-t border-white/[0.06] pt-3">
+            <div className="flex items-center justify-between text-[11px]">
+              <span className="text-[#8E8E98]">Slot utilization</span>
+              <span className="font-medium text-white tabular-nums">
+                {mobileMetrics.utilization}
+              </span>
+            </div>
+            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+              <div
+                className="h-full rounded-full bg-[#EA580C] transition-[width] duration-300"
+                style={{ width: mobileMetrics.utilWidth }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between px-0.5">
+            <p className="text-xs font-medium text-[#E4E4E7]">Next up</p>
+            <a
+              href="https://studio-demo.sesifoto.my"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] font-medium text-[#FF8A5C]"
+            >
+              Open live demo
+            </a>
+          </div>
+
+          {UPCOMING_SESSIONS.slice(0, 2).map((session) => (
+            <div
+              key={session.id}
+              className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-[#111114] px-3.5 py-2.5"
+            >
+              <div className="min-w-0">
+                <p className="truncate text-xs font-medium text-white">{session.client}</p>
+                <p className="mt-0.5 truncate text-[11px] text-[#8E8E98]">
+                  {session.time} · {session.pkg}
+                </p>
+              </div>
+              <div className="shrink-0 text-right">
+                <p className="text-xs font-semibold text-white tabular-nums">{session.amount}</p>
+                <p className="font-mono-v2 text-[10px] text-[#22C55E]">{session.status}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Full interactive workspace on md+ */}
+      <div className="hidden w-full md:flex">
       {/* Sidebar mirroring real office.sesifoto.my layout */}
-      <aside className="hidden md:flex w-52 shrink-0 flex-col justify-between bg-[#060607] p-4">
+      <aside className="flex w-52 shrink-0 flex-col justify-between bg-[#060607] p-4">
         <div className="space-y-6">
           <div className="flex items-center px-2 pt-1">
             <img
@@ -127,10 +232,10 @@ export const V2DashboardPreview: React.FC = () => {
                   </button>
                 );
               })}
-              {['Crews', 'Payments', 'Reports'].map((item) => (
+              {['Crews', 'Payments'].map((item) => (
                 <div
                   key={item}
-                  className="rounded-lg px-2.5 py-1.5 text-[#8E8E98]"
+                  className="rounded-lg px-2.5 py-1.5 text-[#71717A]"
                 >
                   {item}
                 </div>
@@ -140,21 +245,39 @@ export const V2DashboardPreview: React.FC = () => {
 
           <div>
             <p className="px-2 text-[11px] font-medium text-[#8E8E98]">Settings</p>
-            <div className="mt-2 space-y-0.5 text-xs text-[#8E8E98]">
+            <div className="mt-2 space-y-0.5 text-xs text-[#71717A]">
               {[
                 'Booking rules',
-                'Availability',
-                'Themes & Add ons',
-                'Shared Timing',
                 'Packages',
-                'Special Pricing',
-                'Coupons',
+                'Shared Timing',
               ].map((item) => (
                 <div key={item} className="rounded-lg px-2.5 py-1.5">
                   {item}
                 </div>
               ))}
             </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                document.getElementById('v2-features')?.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'start',
+                })
+              }
+              className="group mt-3 flex w-full items-center justify-between gap-2 rounded-xl border border-dashed border-white/[0.1] bg-[#0B0B0D] px-3 py-2 text-left transition-colors duration-200 hover:border-[#EA580C]/40 hover:bg-[#111114]"
+            >
+              <div className="min-w-0">
+                <p className="text-[11px] font-medium text-[#FF8A5C]">More features await</p>
+                <p className="mt-0.5 truncate text-[10px] text-[#71717A]">
+                  Coupons, pricing &amp; more
+                </p>
+              </div>
+              <ArrowRightIcon
+                size={12}
+                className="shrink-0 text-[#71717A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#FF8A5C]"
+              />
+            </button>
           </div>
         </div>
 
@@ -184,7 +307,7 @@ export const V2DashboardPreview: React.FC = () => {
       </aside>
 
       {/* Main Content Workspace */}
-      <div className="flex-1 min-w-0 bg-[#0B0B0D] p-4 sm:p-6">
+      <div className="flex-1 min-w-0 bg-[#0B0B0D] p-6">
         {/* Top Utility Strip */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
           <div className="flex items-center gap-2 text-xs text-[#A1A1AA]">
@@ -231,95 +354,67 @@ export const V2DashboardPreview: React.FC = () => {
           </LayoutGroup>
         </div>
 
-        {/* Dynamic Mobile Quick View Tabs */}
-        <div className="mb-4 flex gap-1.5 md:hidden">
-          {(['Dashboard', 'Calendar', 'Bookings'] as const).map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setActiveNav(tab)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium ${
-                activeNav === tab
-                  ? 'bg-[#EA580C] text-white'
-                  : 'border border-white/[0.08] bg-[#111114] text-[#A1A1AA]'
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-
         {activeNav === 'Dashboard' && (
           <>
-            <div>
-              <p className="font-mono-v2 text-[10px] uppercase tracking-wider text-[#8E8E98]">
-                SAT, 5 DEC 2026
-              </p>
-              <h2 className="mt-1 text-xl font-semibold text-white sm:text-2xl">
-                Good afternoon, Studio
-              </h2>
-              <p className="mt-0.5 text-xs text-[#A1A1AA]">
-                Ops and performance for Self Bookings.
-              </p>
-            </div>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-mono-v2 text-[10px] uppercase tracking-wider text-[#8E8E98]">
+                  SAT, 5 DEC 2026
+                </p>
+                <h2 className="mt-1 text-2xl font-semibold text-white">
+                  Good afternoon, Studio
+                </h2>
+                <p className="mt-0.5 text-xs text-[#A1A1AA]">
+                  Ops and performance for Self Bookings.
+                </p>
+              </div>
 
-            <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#111114] px-3.5 py-2.5">
-                <div className="min-w-0">
-                  <p className="text-[10px] uppercase tracking-wider text-[#8E8E98]">YOUR WEBSITE</p>
-                  <p className="truncate font-mono-v2 text-xs text-white">studio-demo.sesifoto.my</p>
-                </div>
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-[#111114] py-1 pl-3 pr-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" aria-hidden="true" />
+                <span className="font-mono-v2 text-[11px] text-[#D4D4D8]">
+                  studio-demo.sesifoto.my
+                </span>
                 <a
                   href="https://studio-demo.sesifoto.my"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shrink-0 rounded-lg bg-[#EA580C] px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-[#C2410C]"
+                  className="rounded-full bg-[#EA580C] px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-[#C2410C]"
                 >
                   Open
                 </a>
               </div>
-
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#111114] px-3.5 py-2.5">
-                <div className="min-w-0">
-                  <p className="text-[10px] uppercase tracking-wider text-[#FF8A5C]">REFER &amp; EARN</p>
-                  <p className="truncate text-xs text-[#D4D4D8]">Get up to 120 free days</p>
-                </div>
-                <span className="shrink-0 rounded-lg border border-[#EA580C]/40 bg-[#EA580C]/15 px-2.5 py-1 text-[11px] font-semibold text-[#FF8A5C]">
-                  Invite
-                </span>
-              </div>
             </div>
 
             {/* 4 KPI Cards Row */}
-            <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-3.5">
+            <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-3 sm:p-3.5">
                 <div className="flex items-center justify-between text-[#8E8E98]">
                   <span className="text-[11px]">Range sales</span>
                   <CreditCardIcon size={14} className="text-[#EA580C]" />
                 </div>
-                <p className="mt-2 text-lg font-semibold text-white sm:text-xl tabular-nums">
+                <p className="mt-1.5 text-base font-semibold text-white sm:mt-2 sm:text-xl tabular-nums">
                   {metrics.sales}
                 </p>
                 <p className="mt-1 text-[11px] text-[#22C55E]">{metrics.salesDelta}</p>
               </div>
 
-              <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-3.5">
+              <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-3 sm:p-3.5">
                 <div className="flex items-center justify-between text-[#8E8E98]">
                   <span className="text-[11px]">Range bookings</span>
                   <CalendarIcon size={14} className="text-[#FF8A5C]" />
                 </div>
-                <p className="mt-2 text-lg font-semibold text-white sm:text-xl tabular-nums">
+                <p className="mt-1.5 text-base font-semibold text-white sm:mt-2 sm:text-xl tabular-nums">
                   {metrics.bookings}
                 </p>
                 <p className="mt-1 text-[11px] text-[#22C55E]">{metrics.bookingsDelta}</p>
               </div>
 
-              <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-3.5">
+              <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-3 sm:p-3.5">
                 <div className="flex items-center justify-between text-[#8E8E98]">
                   <span className="text-[11px]">Slot utilization</span>
                   <ClockIcon size={14} className="text-[#22C55E]" />
                 </div>
-                <p className="mt-2 text-lg font-semibold text-white sm:text-xl tabular-nums">
+                <p className="mt-1.5 text-base font-semibold text-white sm:mt-2 sm:text-xl tabular-nums">
                   {metrics.utilization}
                 </p>
                 <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-white/[0.08]">
@@ -331,12 +426,12 @@ export const V2DashboardPreview: React.FC = () => {
                 <p className="mt-1 text-[10px] text-[#8E8E98]">{metrics.slotsText}</p>
               </div>
 
-              <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-3.5">
+              <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-3 sm:p-3.5">
                 <div className="flex items-center justify-between text-[#8E8E98]">
                   <span className="text-[11px]">Cancellation rate</span>
                   <CheckIcon size={14} className="text-[#A1A1AA]" />
                 </div>
-                <p className="mt-2 text-lg font-semibold text-white sm:text-xl tabular-nums">
+                <p className="mt-1.5 text-base font-semibold text-white sm:mt-2 sm:text-xl tabular-nums">
                   {metrics.cancelRate}
                 </p>
                 <p className="mt-1 text-[11px] text-[#8E8E98]">{metrics.cancelSub}</p>
@@ -344,8 +439,8 @@ export const V2DashboardPreview: React.FC = () => {
             </div>
 
             {/* Lower Split: Next Up + Quick Actions */}
-            <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-12">
-              <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-4 lg:col-span-7">
+            <div className="mt-3.5 grid grid-cols-1 gap-3 sm:mt-4 lg:grid-cols-12">
+              <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-3.5 sm:p-4 lg:col-span-7">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-xs font-semibold text-white">Next up</p>
@@ -380,7 +475,7 @@ export const V2DashboardPreview: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111114] p-4 lg:col-span-5">
+              <div className="hidden flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111114] p-4 sm:flex lg:col-span-5">
                 <div>
                   <p className="text-xs font-semibold text-white">Quick actions</p>
                   <p className="text-[11px] text-[#8E8E98]">Daily studio shortcuts</p>
@@ -507,6 +602,7 @@ export const V2DashboardPreview: React.FC = () => {
             </div>
           </div>
         )}
+      </div>
       </div>
     </div>
   );

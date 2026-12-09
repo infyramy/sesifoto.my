@@ -1,3 +1,5 @@
+import { getWhatsAppSupportUrl } from './utils/whatsapp';
+
 // Only config constants remain here. Content moved to translations.ts
 
 export const NAV_LINKS = [
@@ -6,5 +8,5 @@ export const NAV_LINKS = [
   { key: 'faq', href: '/#faq' },
   { key: 'directory', href: '/directory' },
   { key: 'news', href: '/news' },
-  { key: 'support', href: 'https://wa.link/rxj90f' },
+  { key: 'support', href: getWhatsAppSupportUrl('bm', 'support') },
 ];

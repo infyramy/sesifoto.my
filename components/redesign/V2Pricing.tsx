@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { getWhatsAppSupportUrl } from '../../utils/whatsapp';
 import { redesignCopy } from './redesignCopy';
 import { V2Reveal } from './V2Reveal';
 import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon } from './Icons';
@@ -36,7 +37,7 @@ export const V2Pricing: React.FC = () => {
               <div
                 role="group"
                 aria-label={copy.heading}
-                className="mt-7 inline-flex max-w-full rounded-full border border-white/[0.09] bg-[#111114] p-1 sm:mt-8"
+                className="no-scrollbar mt-7 inline-flex max-w-full overflow-x-auto rounded-full border border-white/[0.09] bg-[#111114] p-1 sm:mt-8"
               >
                 {copy.intervals.map((interval, idx) => {
                   const isSelected = idx === selectedIdx;
@@ -46,7 +47,7 @@ export const V2Pricing: React.FC = () => {
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => handleSelect(idx)}
-                      className={`relative isolate whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-4 sm:text-sm ${
+                      className={`relative isolate min-h-[38px] shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:min-h-0 sm:px-4 sm:text-sm ${
                         isSelected ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
                       }`}
                     >
@@ -71,10 +72,10 @@ export const V2Pricing: React.FC = () => {
           </div>
         </V2Reveal>
 
-        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-6 md:mt-14 lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:mt-14 lg:grid-cols-12">
           {/* Main Studio Plan Card */}
           <V2Reveal delayMs={60} className="lg:col-span-7">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#111114] p-6 transition-colors duration-300 hover:border-white/[0.16] sm:p-10">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.14] bg-[#131317] p-6 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] transition-colors duration-300 hover:border-white/[0.22] sm:p-10">
               <div>
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="text-lg font-semibold text-[#F4F4F5]">{copy.planName}</h3>
@@ -130,7 +131,20 @@ export const V2Pricing: React.FC = () => {
                 </ul>
               </div>
 
-              <div className="mt-10 space-y-3">
+              <div className="mt-8 space-y-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-white/[0.07] bg-[#0B0B0D] px-4 py-3 text-xs">
+                  <span className="text-[#A1A1AA]">
+                    {language === 'bm'
+                      ? 'Contoh jualan musim RM 15,000'
+                      : 'On RM 15,000 seasonal sales'}
+                  </span>
+                  <span className="font-medium text-[#22C55E] tabular-nums">
+                    {language === 'bm'
+                      ? 'Jimat RM 750+ vs caj 5%'
+                      : 'Keep all RM 15,000 (0% fee)'}
+                  </span>
+                </div>
+
                 <a
                   href="https://office.sesifoto.my/register"
                   target="_blank"
@@ -147,12 +161,12 @@ export const V2Pricing: React.FC = () => {
 
           {/* Custom / Multi Branch Plan */}
           <V2Reveal delayMs={120} className="lg:col-span-5">
-            <aside className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#111114] p-6 transition-colors duration-300 hover:border-white/[0.16] sm:p-10">
+            <aside className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.07] bg-[#0B0B0D] p-6 transition-colors duration-300 hover:border-white/[0.14] sm:p-10">
               <div>
                 <h3 className="text-lg font-semibold text-[#F4F4F5]">{copy.customTitle}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">{copy.customDesc}</p>
 
-                <ul className="mt-8 divide-y divide-white/[0.07] border-t border-white/[0.08]">
+                <ul className="mt-8 hidden divide-y divide-white/[0.07] border-t border-white/[0.08] sm:block">
                   {copy.customItems.map((item) => (
                     <li key={item} className="py-3 text-sm text-[#D4D4D8] last:pb-0">
                       {item}
@@ -161,9 +175,9 @@ export const V2Pricing: React.FC = () => {
                 </ul>
               </div>
 
-              <div className="mt-10">
+              <div className="mt-6 sm:mt-10">
                 <a
-                  href="https://wa.link/rxj90f"
+                  href={getWhatsAppSupportUrl(language, 'custom')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group sf-btn-outline-accent inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#EA580C]/40 bg-[#EA580C]/10 px-5 py-3 text-sm font-medium text-[#FF8A5C] hover:bg-[#EA580C] hover:text-white"

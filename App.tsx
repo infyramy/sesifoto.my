@@ -86,12 +86,13 @@ const isConstrainedConnection = () => {
 };
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if (hash) return;
     // Instantly jump to top, preventing smooth scroll
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 };
@@ -123,7 +124,8 @@ const AppRoutes: React.FC = () => {
         Skip to content
       </a>
       <ScrollToTop />
-      {!['/', '/directory', '/salespage', '/new', '/v2'].includes(location.pathname) && (
+      {!['/', '/directory', '/salespage', '/new', '/v2'].includes(location.pathname) &&
+        !location.pathname.startsWith('/news') && (
         <Suspense fallback={null}>
           <Navbar />
         </Suspense>

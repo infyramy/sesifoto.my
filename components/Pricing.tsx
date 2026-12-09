@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, CalendarDays, CreditCard, FileText, Globe, Bell, BarChart3, Download, Ticket, Users, Search, CalendarSync, Send, Palette, Workflow, Headphones } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { getWhatsAppSupportUrl } from '../utils/whatsapp';
 
 const durations = [
   { months: 1, total: 149, saving: 0, percent: 0 },
@@ -95,7 +96,7 @@ const Pricing: React.FC = () => {
               <li className="flex items-center gap-3 py-2.5"><CalendarSync size={16} className="text-orange-400" aria-hidden="true" />{bm ? 'Integrasi khas untuk dibincang' : 'Integration options to discuss'}</li>
               <li className="flex items-center gap-3 py-2.5"><Headphones size={16} className="text-orange-400" aria-hidden="true" />{bm ? 'Sokongan terus untuk setup' : 'Direct setup support'}</li>
             </ul>
-            <a href="https://wa.link/rxj90f" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-900 transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 dark:border-white/15 dark:text-white dark:hover:bg-white/5">
+            <a href={getWhatsAppSupportUrl(language, 'custom')} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-900 transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-500 dark:border-white/15 dark:text-white dark:hover:bg-white/5">
               {bm ? 'Jom bincang' : 'Let’s talk'} <ArrowRight size={16} aria-hidden="true" />
             </a>
           </aside>

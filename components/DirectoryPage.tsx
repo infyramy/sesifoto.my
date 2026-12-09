@@ -236,13 +236,13 @@ const DirectoryPage: React.FC = () => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={language === 'en' ? 'Search studio or city...' : 'Cari nama studio atau lokasi...'}
                 aria-label={language === 'en' ? 'Search studios' : 'Cari studio'}
-                className="w-full rounded-full border border-white/[0.1] bg-[#111114] py-2.5 pl-10 pr-14 text-sm text-white placeholder:text-[#52525B] transition-colors focus:border-[#EA580C]/70 focus:outline-none"
+                className="w-full rounded-full border border-white/[0.1] bg-[#111114] py-2.5 pl-10 pr-16 text-base text-white placeholder:text-[#52525B] transition-colors focus:border-[#EA580C]/70 focus:outline-none sm:text-sm"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-[#8E8E98] hover:text-white"
+                  className="absolute right-2.5 top-1/2 min-h-[36px] -translate-y-1/2 px-2 text-xs font-medium text-[#8E8E98] hover:text-white"
                 >
                   {language === 'en' ? 'Clear' : 'Padam'}
                 </button>
@@ -267,7 +267,7 @@ const DirectoryPage: React.FC = () => {
                   });
                   setSelectedState(null);
                 }}
-                className={`shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-medium transition-colors sm:min-h-0 sm:py-1.5 ${
                   selectedState === null
                     ? 'border-[#C2410C] bg-[#C2410C] text-white'
                     : 'border-white/[0.08] bg-[#111114] text-[#A1A1AA] hover:border-white/[0.18] hover:text-white'
@@ -290,7 +290,7 @@ const DirectoryPage: React.FC = () => {
                       });
                       setSelectedState(isSelected ? null : stateKey);
                     }}
-                    className={`shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                    className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-medium transition-colors sm:min-h-0 sm:py-1.5 ${
                       isSelected
                         ? 'border-[#C2410C] bg-[#C2410C] text-white'
                         : 'border-white/[0.08] bg-[#111114] text-[#A1A1AA] hover:border-white/[0.18] hover:text-white'

@@ -193,18 +193,183 @@ export const PRERENDER_SEO_ROUTES: PrerenderRouteMeta[] = [
     ],
   },
   {
-    path: '/news/sesifoto-continuity-3-months',
-    heading: 'Melangkah Ke Hadapan: SesiFoto Terus Beroperasi dengan Pelan 3 Bulan Baharu',
-    title: 'Pelan 3 Bulan Baharu Sesifoto | Berita Sesifoto',
+    path: '/news/system-uptime-high-traffic',
+    heading: 'Pemantauan Uptime 24/7 dan Kunci Slot Waktu Puncak',
+    title: 'Uptime 24/7 & Kunci Slot Waktu Puncak | Berita sesifoto',
     description:
-      'SesiFoto kekal beroperasi kapasiti penuh melepasi bulan April dengan pelan langganan 3 bulan fleksibel untuk studio fotografi Malaysia.',
+      'Dipantau berterusan dengan Uptime Kuma dan dilengkapi kunci slot masa nyata supaya ramai pelanggan boleh booking serentak tanpa pertindihan.',
+    canonicalPath: '/news/system-uptime-high-traffic',
+    robots: 'index, follow, max-image-preview:large',
+    ogType: 'article',
+    jsonLd: [
+      {
+        '@type': 'Article',
+        headline: 'Pemantauan Uptime 24/7 dan Kunci Slot Waktu Puncak',
+        datePublished: '2026-12-09',
+        author: { '@type': 'Organization', name: 'Sesifoto' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        mainEntityOfPage: `${SITE_URL}/news/system-uptime-high-traffic`,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Sesifoto', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Berita', item: `${SITE_URL}/news` },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Uptime 24/7 & Kunci Slot Waktu Puncak',
+            item: `${SITE_URL}/news/system-uptime-high-traffic`,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    path: '/news/direct-payouts-chip-guide',
+    heading: 'Cara Bayaran FPX & Kad CHIP Masuk Terus ke Akaun Bank Studio (0% Komisen)',
+    title: 'Bayaran FPX & Kad CHIP 0% Komisen | Berita sesifoto',
+    description:
+      'Ketahui bagaimana bayaran FPX dan kad pelanggan disahkan melalui CHIP dan disalurkan terus ke akaun bank studio anda tanpa komisen daripada sesifoto.',
+    canonicalPath: '/news/direct-payouts-chip-guide',
+    robots: 'index, follow, max-image-preview:large',
+    ogType: 'article',
+    jsonLd: [
+      {
+        '@type': 'Article',
+        headline: 'Cara Bayaran FPX & Kad CHIP Masuk Terus ke Akaun Bank Studio (0% Komisen)',
+        datePublished: '2026-12-04',
+        author: { '@type': 'Organization', name: 'Sesifoto' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        mainEntityOfPage: `${SITE_URL}/news/direct-payouts-chip-guide`,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Sesifoto', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Berita', item: `${SITE_URL}/news` },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Bayaran FPX & Kad CHIP 0% Komisen',
+            item: `${SITE_URL}/news/direct-payouts-chip-guide`,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    path: '/news/photographer-scheduling-payouts',
+    heading: 'Jadual Photographer, Sync Google Calendar & Kiraan Upah Automatik',
+    title: 'Jadual Photographer & Kiraan Upah Automatik | Berita sesifoto',
+    description:
+      'Agih tugasan shoot atau buka slot untuk dituntut, kira upah tetap atau peratus secara automatik bagi setiap sesi, dan sync terus ke Google Calendar studio.',
+    canonicalPath: '/news/photographer-scheduling-payouts',
+    robots: 'index, follow, max-image-preview:large',
+    ogType: 'article',
+    jsonLd: [
+      {
+        '@type': 'Article',
+        headline: 'Jadual Photographer, Sync Google Calendar & Kiraan Upah Automatik',
+        datePublished: '2026-11-24',
+        author: { '@type': 'Organization', name: 'Sesifoto' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        mainEntityOfPage: `${SITE_URL}/news/photographer-scheduling-payouts`,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Sesifoto', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Berita', item: `${SITE_URL}/news` },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Jadual Photographer & Kiraan Upah Automatik',
+            item: `${SITE_URL}/news/photographer-scheduling-payouts`,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    path: '/news/automated-notifications-workflow',
+    heading: 'Resit E-mel, Pas QR, WhatsApp Reminder & Alert Telegram Secara Automatik',
+    title: 'Resit E-mel, QR, WhatsApp & Telegram | Berita sesifoto',
+    description:
+      'Bagaimana setiap tempahan menghantar resit e-mel bersama pas QR, WhatsApp reminder 24 jam sebelum sesi, serta alert Telegram kepada pemilik studio.',
+    canonicalPath: '/news/automated-notifications-workflow',
+    robots: 'index, follow, max-image-preview:large',
+    ogType: 'article',
+    jsonLd: [
+      {
+        '@type': 'Article',
+        headline: 'Resit E-mel, Pas QR, WhatsApp Reminder & Alert Telegram Secara Automatik',
+        datePublished: '2026-11-10',
+        author: { '@type': 'Organization', name: 'Sesifoto' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        mainEntityOfPage: `${SITE_URL}/news/automated-notifications-workflow`,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Sesifoto', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Berita', item: `${SITE_URL}/news` },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Aliran Notifikasi Automatik',
+            item: `${SITE_URL}/news/automated-notifications-workflow`,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    path: '/news/peak-season-studio-playbook',
+    heading: 'Panduan Musim Puncak: Elak Double Booking dan Kaunter Sesak',
+    title: 'Panduan Urus Tempahan Musim Puncak | Berita sesifoto',
+    description:
+      'Senarai semak praktikal untuk studio fotografi menguruskan musim puncak: Shared Timing bilik berkongsi, rehat berbuka puasa, harga hujung minggu, dan QR check-in di kaunter.',
+    canonicalPath: '/news/peak-season-studio-playbook',
+    robots: 'index, follow, max-image-preview:large',
+    ogType: 'article',
+    jsonLd: [
+      {
+        '@type': 'Article',
+        headline: 'Panduan Musim Puncak: Elak Double Booking dan Kaunter Sesak',
+        datePublished: '2026-10-28',
+        author: { '@type': 'Organization', name: 'Sesifoto' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        mainEntityOfPage: `${SITE_URL}/news/peak-season-studio-playbook`,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Sesifoto', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Berita', item: `${SITE_URL}/news` },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Panduan Musim Puncak',
+            item: `${SITE_URL}/news/peak-season-studio-playbook`,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    path: '/news/sesifoto-continuity-3-months',
+    heading: 'sesifoto Kekal Beroperasi dengan Pilihan Pelan 1, 3 & 12 Bulan',
+    title: 'Pelan Studio 1, 3 & 12 Bulan | Berita sesifoto',
+    description:
+      'Sistem tempahan sesifoto terus berjalan melepasi musim Raya dengan satu Pelan Studio lengkap, 0% komisen, serta tempoh langganan 1, 3, atau 12 bulan.',
     canonicalPath: '/news/sesifoto-continuity-3-months',
     robots: 'index, follow, max-image-preview:large',
     ogType: 'article',
     jsonLd: [
       {
         '@type': 'Article',
-        headline: 'Melangkah Ke Hadapan: SesiFoto Terus Beroperasi dengan Pelan 3 Bulan Baharu',
+        headline: 'sesifoto Kekal Beroperasi dengan Pilihan Pelan 1, 3 & 12 Bulan',
         datePublished: '2026-05-01',
         author: { '@type': 'Organization', name: 'Sesifoto' },
         publisher: { '@id': `${SITE_URL}/#organization` },
@@ -218,7 +383,7 @@ export const PRERENDER_SEO_ROUTES: PrerenderRouteMeta[] = [
           {
             '@type': 'ListItem',
             position: 3,
-            name: 'Pelan 3 Bulan Baharu Sesifoto',
+            name: 'Pelan Studio 1, 3 & 12 Bulan',
             item: `${SITE_URL}/news/sesifoto-continuity-3-months`,
           },
         ],
@@ -226,18 +391,51 @@ export const PRERENDER_SEO_ROUTES: PrerenderRouteMeta[] = [
     ],
   },
   {
-    path: '/news/studio-directory',
-    heading: 'Ciri Baharu: Direktori Studio Awam Sesifoto Kini Aktif',
-    title: 'Panduan Penyenaraian Direktori Studio | Berita Sesifoto',
+    path: '/news/founder-story-journey',
+    heading: 'Catatan Pengasas: Bagaimana Kami Membina sesifoto dari Kosong',
+    title: 'Catatan Pengasas: Membina sesifoto dari Kosong | Berita sesifoto',
     description:
-      'Ketahui cara Direktori Studio Awam Sesifoto membantu studio fotografi Malaysia ditemui pelanggan baharu dan menerima tempahan terus.',
+      'Dari cabaran tahun pertama dan gangguan 24 jam hingga keputusan membina semula sesifoto dari awal untuk studio fotografi di Malaysia.',
+    canonicalPath: '/news/founder-story-journey',
+    robots: 'index, follow, max-image-preview:large',
+    ogType: 'article',
+    jsonLd: [
+      {
+        '@type': 'Article',
+        headline: 'Catatan Pengasas: Bagaimana Kami Membina sesifoto dari Kosong',
+        datePublished: '2026-02-16',
+        author: { '@type': 'Organization', name: 'Sesifoto' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        mainEntityOfPage: `${SITE_URL}/news/founder-story-journey`,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Sesifoto', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Berita', item: `${SITE_URL}/news` },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Catatan Pengasas sesifoto',
+            item: `${SITE_URL}/news/founder-story-journey`,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    path: '/news/studio-directory',
+    heading: 'Ciri baharu: Direktori Studio awam kini aktif',
+    title: 'Panduan Direktori Studio Awam | Berita sesifoto',
+    description:
+      'Pelanggan kini boleh cari studio fotografi mengikut negeri di seluruh Malaysia dan terus masuk ke website booking tanpa perlu log masuk.',
     canonicalPath: '/news/studio-directory',
     robots: 'index, follow, max-image-preview:large',
     ogType: 'article',
     jsonLd: [
       {
         '@type': 'Article',
-        headline: 'Ciri Baharu: Direktori Studio Awam Sesifoto Kini Aktif',
+        headline: 'Ciri baharu: Direktori Studio awam kini aktif',
         datePublished: '2026-02-12',
         author: { '@type': 'Organization', name: 'Sesifoto' },
         publisher: { '@id': `${SITE_URL}/#organization` },
@@ -260,17 +458,17 @@ export const PRERENDER_SEO_ROUTES: PrerenderRouteMeta[] = [
   },
   {
     path: '/news/whatsapp-update',
-    heading: 'Pengumuman Rasmi: Integrasi WhatsApp API Rasmi SesiFoto',
-    title: 'Integrasi WhatsApp API Rasmi Sesifoto | Berita Sesifoto',
+    heading: 'Pengumuman: Peralihan ke WhatsApp API Rasmi Meta',
+    title: 'Integrasi WhatsApp API Rasmi Meta | Berita sesifoto',
     description:
-      'SesiFoto beralih kepada integrasi WhatsApp Rasmi Meta untuk kestabilan notifikasi tempahan studio bersama kuota percuma dan pakej mesej.',
+      'sesifoto kini menggunakan WhatsApp API Rasmi Meta supaya reminder dan notifikasi tempahan dihantar dengan stabil, lengkap dengan 400 mesej percuma untuk setiap studio.',
     canonicalPath: '/news/whatsapp-update',
     robots: 'index, follow, max-image-preview:large',
     ogType: 'article',
     jsonLd: [
       {
         '@type': 'Article',
-        headline: 'Pengumuman Rasmi: Integrasi WhatsApp API Rasmi SesiFoto',
+        headline: 'Pengumuman: Peralihan ke WhatsApp API Rasmi Meta',
         datePublished: '2026-02-10',
         author: { '@type': 'Organization', name: 'Sesifoto' },
         publisher: { '@id': `${SITE_URL}/#organization` },
@@ -284,7 +482,7 @@ export const PRERENDER_SEO_ROUTES: PrerenderRouteMeta[] = [
           {
             '@type': 'ListItem',
             position: 3,
-            name: 'Integrasi WhatsApp API Rasmi',
+            name: 'Integrasi WhatsApp API Rasmi Meta',
             item: `${SITE_URL}/news/whatsapp-update`,
           },
         ],

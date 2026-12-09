@@ -12,6 +12,16 @@ import {
   UsersIcon,
 } from './Icons';
 
+const isConstrainedConnection = () => {
+  if (typeof navigator === 'undefined') return false;
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (!connection) return false;
+  if (connection.saveData) return true;
+  return connection.effectiveType === '2g' || connection.effectiveType === 'slow-2g';
+};
+
+const VIDEO_VERSION = '20260307d';
+
 export const V2StickyShowcase: React.FC = () => {
   const { language } = useLanguage();
   const copy = redesignCopy[language].flow;
@@ -20,7 +30,11 @@ export const V2StickyShowcase: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const flowSectionRef = useRef<HTMLElement | null>(null);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [manualPlay, setManualPlay] = useState(false);
+  const [constrained] = useState(() => isConstrainedConnection());
   const reducedMotion = useReducedMotion();
+
+  const canPlayVideo = shouldLoadVideo && (!constrained || manualPlay);
 
   const activeStep = copy.steps[activeIndex] ?? copy.steps[0];
   const tabIcon = (id: string) => {
@@ -56,8 +70,8 @@ export const V2StickyShowcase: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (shouldLoadVideo) videoRef.current?.play().catch(() => {});
-  }, [activeIndex, shouldLoadVideo]);
+    if (canPlayVideo) videoRef.current?.play().catch(() => {});
+  }, [activeIndex, canPlayVideo]);
 
   const handleSelect = (nextIdx: number) => {
     const tabEl = tabRefs.current[nextIdx];
@@ -96,58 +110,58 @@ export const V2StickyShowcase: React.FC = () => {
               {copy.heading}
             </h2>
             <p className="mt-3 text-sm text-[#A1A1AA] sm:mt-4 sm:text-base">{copy.subtitle}</p>
+          </div>
 
-            <div className="mt-7 flex justify-center sm:mt-8">
-              <LayoutGroup id="v2-flow-tabs">
-                <div
-                  role="tablist"
-                  aria-label={copy.heading}
-                  className="flex flex-wrap items-center justify-center gap-1.5 sm:inline-flex sm:flex-nowrap sm:gap-1 sm:rounded-full sm:border sm:border-white/[0.09] sm:bg-[#111114] sm:p-1"
-                >
-                  {copy.steps.map((step, idx) => {
-                    const selected = idx === activeIndex;
-                    return (
-                      <button
-                        key={step.id}
-                        ref={(el) => {
-                          tabRefs.current[idx] = el;
-                        }}
-                        id={`v2-flow-tab-${step.id}`}
-                        type="button"
-                        role="tab"
-                        tabIndex={selected ? 0 : -1}
-                        aria-selected={selected}
-                        aria-controls={`v2-flow-panel-${step.id}`}
-                        onClick={() => handleSelect(idx)}
-                        onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                        className={`relative isolate shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-medium transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] sm:border-transparent sm:px-4 sm:text-sm ${
-                          selected
-                            ? 'border-transparent text-white'
-                            : 'border-white/[0.08] bg-[#111114] text-[#A1A1AA] hover:text-white sm:bg-transparent'
-                        }`}
-                      >
-                        {selected && (
-                          <motion.span
-                            layoutId={reducedMotion ? undefined : 'v2-flow-tab-pill'}
-                            aria-hidden="true"
-                            transition={
-                              reducedMotion
-                                ? { duration: 0 }
-                                : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
-                            }
-                            className="absolute inset-0 -z-10 rounded-full bg-[#C2410C]"
-                          />
-                        )}
-                        <span className="inline-flex items-center gap-2">
-                          {tabIcon(step.id)}
-                          {step.tabLabel}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </LayoutGroup>
-            </div>
+          <div className="mt-7 flex justify-center sm:mt-8">
+            <LayoutGroup id="v2-flow-tabs">
+              <div
+                role="tablist"
+                aria-label={copy.heading}
+                className="no-scrollbar inline-flex max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto py-0.5 sm:gap-1 sm:overflow-visible sm:rounded-full sm:border sm:border-white/[0.09] sm:bg-[#111114] sm:p-1"
+              >
+                {copy.steps.map((step, idx) => {
+                  const selected = idx === activeIndex;
+                  return (
+                    <button
+                      key={step.id}
+                      ref={(el) => {
+                        tabRefs.current[idx] = el;
+                      }}
+                      id={`v2-flow-tab-${step.id}`}
+                      type="button"
+                      role="tab"
+                      tabIndex={selected ? 0 : -1}
+                      aria-selected={selected}
+                      aria-controls={`v2-flow-panel-${step.id}`}
+                      onClick={() => handleSelect(idx)}
+                      onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                      className={`relative isolate inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-xs font-medium leading-none transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] sm:h-9 sm:border-transparent sm:px-4 sm:text-sm ${
+                        selected
+                          ? 'border-transparent text-white'
+                          : 'border-white/[0.08] bg-[#111114] text-[#A1A1AA] hover:text-white sm:bg-transparent'
+                      }`}
+                    >
+                      {selected && (
+                        <motion.span
+                          layoutId={reducedMotion ? undefined : 'v2-flow-tab-pill'}
+                          aria-hidden="true"
+                          transition={
+                            reducedMotion
+                              ? { duration: 0 }
+                              : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
+                          }
+                          className="absolute inset-0 -z-10 rounded-full bg-[#C2410C]"
+                        />
+                      )}
+                      <span aria-hidden="true" className="inline-flex shrink-0 items-center">
+                        {tabIcon(step.id)}
+                      </span>
+                      <span>{step.tabLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
           </div>
         </V2Reveal>
 
@@ -179,18 +193,51 @@ export const V2StickyShowcase: React.FC = () => {
             </div>
 
             <div className="lg:col-span-7">
-              <video
-                ref={videoRef}
-                key={activeStep.id}
-                src={shouldLoadVideo ? `${activeStep.videoSrc}?v=20260307d` : undefined}
-                autoPlay={shouldLoadVideo}
-                muted
-                loop
-                playsInline
-                preload={shouldLoadVideo ? 'metadata' : 'none'}
-                aria-label={activeStep.title}
-                className="mx-auto block max-h-[560px] w-full object-contain"
-              />
+              <div className="relative mx-auto flex aspect-[27/25] w-full max-w-[440px] items-center justify-center overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0D0D10] sm:max-w-[560px] lg:max-w-[600px]">
+                {constrained && !manualPlay ? (
+                  <button
+                    type="button"
+                    onClick={() => setManualPlay(true)}
+                    className="flex h-full w-full flex-col items-center justify-center gap-2 rounded-2xl border border-white/[0.08] bg-[#111114] p-6 text-center transition-colors hover:border-white/[0.16]"
+                  >
+                    <span className="rounded-full bg-[#C2410C] px-4 py-2 text-xs font-semibold text-white">
+                      {language === 'bm' ? 'Muat pratonton video' : 'Load video preview'}
+                    </span>
+                    <span className="text-xs text-[#8E8E98]">
+                      {language === 'bm'
+                        ? 'Mod jimat data aktif'
+                        : 'Data saver mode detected'}
+                    </span>
+                  </button>
+                ) : (
+                  <video
+                    ref={videoRef}
+                    key={activeStep.id}
+                    width={1080}
+                    height={1000}
+                    autoPlay={canPlayVideo}
+                    muted
+                    loop
+                    playsInline
+                    preload={canPlayVideo ? 'metadata' : 'none'}
+                    aria-label={activeStep.title}
+                    className="h-full w-full object-contain"
+                  >
+                    {canPlayVideo && activeStep.videoWebmSrc && (
+                      <source
+                        src={`${activeStep.videoWebmSrc}?v=${VIDEO_VERSION}`}
+                        type="video/webm"
+                      />
+                    )}
+                    {canPlayVideo && (
+                      <source
+                        src={`${activeStep.videoSrc}?v=${VIDEO_VERSION}`}
+                        type="video/mp4"
+                      />
+                    )}
+                  </video>
+                )}
+              </div>
             </div>
           </div>
         </div>
