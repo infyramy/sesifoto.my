@@ -38,7 +38,7 @@ export const redesignHeroCopy: Record<Language, RedesignHeroCopy> = {
     snapshotAlt:
       'Paparan dashboard Sesifoto menunjukkan jualan studio, tempahan, penggunaan slot dan tindakan pantas',
     metricsLine: '20k+ tempahan · RM3.16 juta+ jualan studio',
-    compactMetricsLine: '20k+ tempahan · RM3.16 juta+ jualan studio',
+    compactMetricsLine: '20k+ tempahan · RM3.16M+',
     studiosLabel: 'Dipercayai studio fotografi di Malaysia.',
     directoryCta: 'Lihat direktori studio',
   },

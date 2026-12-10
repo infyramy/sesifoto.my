@@ -261,13 +261,17 @@ const RedesignLandingPage: React.FC = () => {
 
   return (
     <div className="sf-redesign min-h-screen overflow-x-clip bg-[#09090B] text-[#F4F4F5]">
-      <V2Navbar />
+      <V2Navbar transparentAtTop />
 
       <main id="main-content" className="bg-transparent">
         <V2Hero />
         {mountBelowFold && (
           <>
             <SectionDivider />
+
+            <Suspense fallback={<SectionPlaceholder />}>
+              <V2ReliabilitySection />
+            </Suspense>
 
             <Suspense fallback={<SectionPlaceholder />}>
               <V2StickyShowcase />
@@ -283,10 +287,6 @@ const RedesignLandingPage: React.FC = () => {
 
             <Suspense fallback={<SectionPlaceholder />}>
               <V2ChipSection />
-            </Suspense>
-
-            <Suspense fallback={<SectionPlaceholder />}>
-              <V2ReliabilitySection />
             </Suspense>
 
             <Suspense fallback={<SectionPlaceholder />}>

@@ -98,6 +98,7 @@ export default defineConfig(() => {
   };
 
   return {
+    assetsInclude: ['**/*.PNG'],
     server: {
       port: 3000,
       host: '0.0.0.0',
