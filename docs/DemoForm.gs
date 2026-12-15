@@ -50,10 +50,10 @@ function doPost(e) {
       const timestamp = Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'dd MMM yyyy HH:mm');
       const notes = [
         'SesiFoto /demo · ' + timestamp + ' MYT',
-        'Nama: ' + clean(data.name),
+        'Nama untuk dihubungi: ' + clean(data.name),
         data.email && 'E-mel: ' + clean(data.email),
-        'Minat: ' + clean(data.interests),
-        data.date ? 'Pilihan demo: ' + data.date + ' ' + data.time + ' MYT (belum disahkan)' : 'Demo: belum dipilih',
+        'Jenis bisnes: ' + clean(data.interests),
+        data.date ? 'Masa pilihan demo: ' + data.date + ' ' + data.time.slice(0, 5) + ' MYT (belum disahkan)' : 'Demo: belum dipilih',
         'Setuju dihubungi: Ya'
       ].filter(Boolean).join('\n');
       if (last === sheet.getMaxRows()) sheet.insertRowAfter(last);

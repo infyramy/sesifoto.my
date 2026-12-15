@@ -2030,3 +2030,67 @@ p {
     font-size: 12px;
   }
 }
+.other-field {
+  margin: 14px 0 0;
+}
+.other-field[hidden] {
+  display: none;
+}
+.other-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #c9c7c4;
+  font-size: 14px;
+  font-weight: 600;
+}
+.other-field input {
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 14px;
+  font: inherit;
+}
+.other-field input:focus-visible {
+  outline: 2px solid #ffad82;
+  outline-offset: 3px;
+}
+.edit {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.edit svg {
+  width: 17px;
+  height: 17px;
+}
+.review {
+  padding: 18px 0 20px;
+}
+.review dl {
+  gap: 12px 16px;
+}
+.review dt {
+  color: #a8a8ae;
+}
+.review dd {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.finished .receipt {
+  border: 1px solid var(--line);
+  background: #161618;
+  border-radius: 8px;
+  padding: 4px 18px;
+  margin: 24px 0 28px;
+}
+.finished .receipt > div {
+  border: 0;
+}
+.finished .primary {
+  margin-top: 4px;
+}

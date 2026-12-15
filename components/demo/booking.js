@@ -32,9 +32,9 @@ export function mountDemo(root, initialLang) {
       heroTitle: "Urus tempahan studio dengan mudah.",
       steps: ["Daftar minat", "Maklumat", "Demo"],
       step: "Langkah",
-      h1: "Jom kenali SesiFoto.",
+      h1: "Nak tengok sesifoto dengan lebih dekat?",
       s1: "Urus tempahan studio dengan lebih mudah.",
-      category: "Jenis bisnes anda",
+      category: "Bisnes anda dalam bidang apa?",
       choose: "Boleh pilih lebih daripada satu.",
       opts: [
         "Studio Raya",
@@ -45,8 +45,8 @@ export function mountDemo(root, initialLang) {
       ],
       next: "Teruskan",
       back: "Kembali",
-      h2: "Boleh kenalkan diri?",
-      s2: "Isi maklumat ni supaya kami boleh hubungi anda.",
+      h2: "Siapa yang boleh kami hubungi?",
+      s2: "Kami akan hubungi anda di WhatsApp untuk sahkan masa demo.",
       name: "Nama anda",
       nameph: "Contoh: Aina",
       studio: "Nama studio atau bisnes",
@@ -56,7 +56,7 @@ export function mountDemo(root, initialLang) {
       email: "E-mel",
       emailph: "nama@studio.my",
       optional: "Pilihan",
-      consent: "Saya setuju untuk dihubungi tentang demo SesiFoto.",
+      consent: "Saya setuju untuk dihubungi tentang demo sesifoto.",
       register: "Daftar minat",
       required: "Sila isi ruangan ini.",
       invalidPhone: "Masukkan nombor WhatsApp yang sah.",
@@ -84,7 +84,7 @@ export function mountDemo(root, initialLang) {
       copyFail: "Pilih dan salin pautan.",
       meetingPending: "Pautan akan diberikan sebelum sesi.",
       meetLink: "Pautan mesyuarat",
-      home: "Kembali ke sesifoto.my",
+      home: "Selesai",
       toDemo: "Teruskan ke demo",
       selectDemo: "Pilih sesi demo",
       calendar: "Tambah ke kalendar",
@@ -92,7 +92,7 @@ export function mountDemo(root, initialLang) {
       date: "Pilih tarikh",
       prev: "Minggu lepas",
       nextweek: "Minggu depan",
-      demo: "Demo SesiFoto",
+      demo: "Demo sesifoto",
       loading: "Memuatkan sesi…",
       retry: "Cuba semula",
       sending: "Menghantar…",
@@ -106,9 +106,9 @@ export function mountDemo(root, initialLang) {
       heroTitle: "Manage studio bookings with ease.",
       steps: ["Register interest", "Details", "Demo"],
       step: "Step",
-      h1: "Get to know SesiFoto.",
+      h1: "Want a closer look at sesifoto?",
       s1: "An easier way to manage studio bookings.",
-      category: "Your business type",
+      category: "What kind of business do you run?",
       choose: "Choose all that apply.",
       opts: [
         "Raya Studio",
@@ -119,8 +119,8 @@ export function mountDemo(root, initialLang) {
       ],
       next: "Continue",
       back: "Back",
-      h2: "Let’s get to know you.",
-      s2: "Leave your details so we can get in touch.",
+      h2: "Who should we contact?",
+      s2: "We’ll contact you on WhatsApp to confirm your demo time.",
       name: "Name",
       nameph: "Your name",
       studio: "Business / studio name",
@@ -130,7 +130,7 @@ export function mountDemo(root, initialLang) {
       email: "Email",
       emailph: "name@studio.my",
       optional: "Optional",
-      consent: "I agree to be contacted about SesiFoto.",
+      consent: "I agree to be contacted about sesifoto.",
       register: "Register interest",
       required: "Please fill in this field.",
       invalidPhone: "Enter a valid WhatsApp number.",
@@ -158,7 +158,7 @@ export function mountDemo(root, initialLang) {
       copyFail: "Select and copy the link.",
       meetingPending: "The link will be shared before your session.",
       meetLink: "Meeting link",
-      home: "Back to sesifoto.my",
+      home: "Done",
       toDemo: "Continue to demo",
       selectDemo: "Select demo session",
       calendar: "Add to calendar",
@@ -166,7 +166,7 @@ export function mountDemo(root, initialLang) {
       date: "Choose date",
       prev: "Previous week",
       nextweek: "Next week",
-      demo: "SesiFoto demo",
+      demo: "sesifoto demo",
       loading: "Loading sessions…",
       retry: "Try again",
       sending: "Sending…",
@@ -226,6 +226,7 @@ export function mountDemo(root, initialLang) {
     "https://script.google.com/macros/s/AKfycbxg_wbgFagx0qybWmSqV6xLVxmd9Y6aqg7pk4Fyv1fL8j8A7Y3TYlCZ9HRu7xSSnFMJ/exec";
   const openedAt = performance.now();
   let editing = null;
+  let otherBusiness = "";
   const ready =
     !requestOnly ||
     /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(
@@ -433,17 +434,34 @@ export function mountDemo(root, initialLang) {
     }
   }
   function saveDetails() {
+    if (step === 0 && $("otherBusiness"))
+      otherBusiness = $("otherBusiness").value;
     if (step !== 1) return;
     for (const k of ["name", "studio", "phone", "email"])
       if ($(k)) details[k] = $(k).value;
     if ($("consent")) details.consent = $("consent").checked;
   }
   function setLang(v) {
-    if (busy) return;
+    if (busy || lang === v) return;
     saveDetails();
     lang = v;
     root.host.lang = v;
     render(false);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      [$("view"), $("heroTitle")].forEach((node) =>
+        node.animate(
+          [
+            {
+              opacity: 0.15,
+              filter: "blur(3px)",
+              transform: "translateY(5px)",
+            },
+            { opacity: 1, filter: "blur(0)", transform: "translateY(0)" },
+          ],
+          { duration: 360, easing: "ease-out" },
+        ),
+      );
+    }
     if (loadFailed && step === 2) showError("unavailable", true);
   }
   $("bm").onclick = () => setLang("ms");
@@ -511,7 +529,7 @@ export function mountDemo(root, initialLang) {
       el.innerHTML = `<img class="welcome-art" src="/img/demo-camera.webp" width="900" height="450" alt=""><h2 tabindex="-1">${t("h1")}</h2><p class="sub">${lang === "ms" ? "Permohonan demo belum dibuka." : "Demo requests are currently closed."}</p><a class="primary" href="/">${t("home")}${icon("arrow")}</a>`;
     } else if (step === -1) {
       el.classList.add("welcome");
-      el.innerHTML = `<img class="welcome-art" src="/img/demo-camera.webp" width="900" height="450" alt=""><h2 tabindex="-1">${t("h1")}</h2><p class="sub">${lang === "ms" ? "Lihat cara SesiFoto mengurus tempahan studio anda dalam demo percuma selama 30 minit." : "See how SesiFoto manages your studio bookings in a free 30-minute demo."}</p>${btn(lang === "ms" ? "Mula" : "Get started", "start")}`;
+      el.innerHTML = `<img class="welcome-art" src="/img/demo-camera.webp" width="900" height="450" alt=""><h2 tabindex="-1">${t("h1")}</h2><p class="sub">${lang === "ms" ? "Jom pilih masa untuk demo percuma. Kami akan tunjukkan cara sesifoto bantu urus tempahan studio anda." : "Choose a time for a free demo. We’ll show you how sesifoto helps you manage studio bookings."}</p>${btn(lang === "ms" ? "Pilih masa demo" : "Choose a demo time", "start")}`;
     }
     if (step === 0) {
       el.innerHTML = `<h2 tabindex="-1">${t("category")}</h2><p class="sub">${t("choose")}</p><div class="options" role="group" aria-label="${t("category")}">${t(
@@ -521,7 +539,9 @@ export function mountDemo(root, initialLang) {
           (label, i) =>
             `<button type="button" class="option ${i === 4 ? "other " : ""}${interests.has(i) ? "selected" : ""}" data-interest="${i}" aria-pressed="${interests.has(i)}"><span class="symbol">${icon(["camera", "grad", "calendar", "aperture", "more"][i])}</span><span class="check">${interests.has(i) ? icon("check") : ""}</span><strong>${label}</strong></button>`,
         )
-        .join("")}</div>${btn(t("next"), "next", !interests.size, true)}`;
+        .join(
+          "",
+        )}</div><div class="other-field" ${interests.has(4) ? "" : "hidden"}><label for="otherBusiness">${lang === "ms" ? "Bisnes anda buat apa?" : "What does your business do?"}</label><input id="otherBusiness" maxlength="100" value="${esc(otherBusiness)}" placeholder="${lang === "ms" ? "Contoh: Sewa peralatan fotografi" : "e.g. Photography equipment rental"}" ${interests.has(4) ? "required" : ""}></div>${btn(t("next"), "next", !interests.size || (interests.has(4) && !otherBusiness.trim()), true)}`;
     }
     if (step === 1) {
       el.innerHTML = `<h2 tabindex="-1">${t("h2")}</h2><p class="sub">${t("s2")}</p><form id="leadForm" novalidate><div class="fields">${field("name", "text", "name")}${field("studio", "text", "organization")}${field("phone", "tel", "tel")}${field("email", "email", "email")}<div><label class="consent"><input id="consent" type="checkbox" required ${details.consent ? "checked" : ""} aria-describedby="consentErr"><span>${t("consent")}</span></label><span class="err" id="consentErr">${errors.consent ? t(errors.consent) : ""}</span></div></div>${btn(editing === 1 ? (lang === "ms" ? "Simpan perubahan" : "Save changes") : t(requestOnly ? "toDemo" : "register"), "register", false, true)}</form>`;
@@ -551,7 +571,7 @@ export function mountDemo(root, initialLang) {
           <button type="button" class="iconbtn" id="earlier" aria-label="${t("prev")}">${icon("left")}</button>
           <button type="button" class="iconbtn" id="later" aria-label="${t("nextweek")}">${icon("right")}</button></div>
           <div id="evenings" role="radiogroup" aria-labelledby="range"></div>
-          <p class="slot-meta">${icon("clock")} 30 ${ms ? "minit" : "min"} · Google Meet · ${t("timezone")}</p>
+          <p class="slot-meta">${icon("clock")} Google Meet · ${t("timezone")}</p>
           ${btn(ms ? "Semak maklumat" : "Review details", "register", true, true)}
         </form>`;
       const form = $("preference");
@@ -641,15 +661,17 @@ export function mountDemo(root, initialLang) {
         studio: details.studio.trim(),
         phone: details.phone.trim(),
         email: details.email.trim(),
-        interests: [...interests].map((i) => t("opts")[i]).join(", "),
+        interests: [...interests]
+          .map((i) => (i === 4 ? otherBusiness.trim() : t("opts")[i]))
+          .join(", "),
         date,
         time,
         consent: details.consent ? "Yes" : "No",
       };
       const edit = (index, label) =>
-        `<button class="edit" data-act="edit" data-index="${index}" aria-label="${ms ? "Ubah" : "Edit"}: ${label}" ${busy ? "disabled" : ""}>${ms ? "Ubah" : "Edit"}</button>`;
+        `<button class="edit" data-act="edit" data-index="${index}" aria-label="${ms ? "Ubah" : "Edit"}: ${label}" ${busy ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"/></svg></button>`;
       const schedule = booked
-        ? `<strong>${fmt(date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</strong><p>${timeLabel(localTime(booking.startsAt))} – ${timeLabel(localTime(booking.endsAt))}</p><small>${t("timezone")} · Google Meet</small>`
+        ? `<strong>${fmt(date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</strong><p>${timeLabel(localTime(booking.startsAt))}</p><small>${t("timezone")} · Google Meet</small>`
         : `<strong>${ms ? "Belum pilih masa" : "No time selected"}</strong>`;
       if (sent) {
         el.classList.add("finished");
@@ -667,15 +689,15 @@ export function mountDemo(root, initialLang) {
           <a class="primary" href="/">${t("home")}${icon("arrow")}</a>
           `;
       } else {
-        const contact = ms ? "Maklumat perhubungan" : "Contact details";
-        const session = ms ? "Sesi demo" : "Demo session";
+        const contact = ms ? "Untuk dihubungi" : "Contact details";
+        const session = ms ? "Masa pilihan" : "Preferred time";
         el.innerHTML = `<h2 tabindex="-1">${ms ? "Semak maklumat" : "Review your details"}</h2>
           <p class="sub">${ms ? "Pastikan nombor WhatsApp anda betul supaya kami boleh hubungi anda." : "Check your WhatsApp number so we can reach you."}</p>
-          <section class="review"><header><h3>${t("category")}</h3>${edit(0, t("category"))}</header><p>${esc(review.interests)}</p></section>
+          <section class="review"><header><h3>${ms ? "Jenis bisnes" : "Business type"}</h3>${edit(0, t("category"))}</header><p>${esc(review.interests)}</p></section>
           <section class="review"><header><h3>${contact}</h3>${edit(1, contact)}</header>
           <dl>${["name", "studio", "phone", "email"].map((k) => `<dt>${t(k)}</dt><dd>${esc(review[k] || (ms ? "Tidak diisi" : "Not provided"))}</dd>`).join("")}</dl></section>
           <section class="review"><header><h3>${session}</h3>${edit(2, session)}</header>${schedule}</section>
-          ${btn(busy ? t("sending") : ms ? "Hantar permohonan" : "Submit request", "send", busy)}
+          ${btn(busy ? t("sending") : ms ? "Hantar" : "Send", "send", busy)}
           <button class="quiet" data-act="resume" ${busy ? "disabled" : ""}>${t("back")}</button>`;
       }
     }
@@ -917,13 +939,13 @@ export function mountDemo(root, initialLang) {
     const lines = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//SesiFoto//Demo//EN",
+      "PRODID:-//sesifoto//Demo//EN",
       "BEGIN:VEVENT",
       "UID:" + safe(booking.id) + "@sesifoto.my",
       "DTSTAMP:" + icsDate(new Date()),
       "DTSTART:" + icsDate(start),
       "DTEND:" + icsDate(end),
-      "SUMMARY:Demo SesiFoto",
+      "SUMMARY:Demo sesifoto",
       ...(typeof booking.meetingUrl === "string" &&
       /^https:\/\//.test(booking.meetingUrl)
         ? ["URL:" + safe(booking.meetingUrl)]
@@ -942,6 +964,13 @@ export function mountDemo(root, initialLang) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+  $("view").addEventListener("input", (e) => {
+    if (e.target.id === "otherBusiness") {
+      otherBusiness = e.target.value;
+      root.querySelector("[data-act=next]").disabled =
+        !interests.size || (interests.has(4) && !otherBusiness.trim());
+    }
+  });
   $("view").addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b || b.disabled || busy) return;
@@ -953,7 +982,23 @@ export function mountDemo(root, initialLang) {
       b.querySelector(".check").innerHTML = interests.has(i)
         ? icon("check")
         : "";
-      root.querySelector("[data-act=next]").disabled = !interests.size;
+      const field = $("otherBusiness");
+      const wrap = field.closest(".other-field");
+      wrap.hidden = !interests.has(4);
+      field.required = interests.has(4);
+      if (interests.has(4) && i === 4) {
+        field.focus();
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+          wrap.animate(
+            [
+              { opacity: 0, transform: "translateY(-6px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            { duration: 220 },
+          );
+      }
+      root.querySelector("[data-act=next]").disabled =
+        !interests.size || (interests.has(4) && !field.value.trim());
       return;
     }
     if (b.dataset.date) {
