@@ -4,6 +4,7 @@ import { LanguageProvider } from './contexts/LanguageContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { RouteTransitionProvider } from './contexts/RouteTransitionContext';
 
+const DemoPage = lazy(() => import('./components/demo/DemoPage'));
 const Navbar = lazy(() => import('./components/Navbar'));
 
 // ---------------------------------------------------------------------------
@@ -124,13 +125,14 @@ const AppRoutes: React.FC = () => {
         Skip to content
       </a>
       <ScrollToTop />
-      {!['/', '/directory', '/salespage', '/new', '/v2'].includes(location.pathname) &&
+      {!['/', '/demo', '/demo/', '/directory', '/salespage', '/new', '/v2'].includes(location.pathname) &&
         !location.pathname.startsWith('/news') && (
         <Suspense fallback={null}>
           <Navbar />
         </Suspense>
       )}
       <Routes location={location}>
+        <Route path="/demo" element={<PageTransition><DemoPage /></PageTransition>} />
         <Route path="/" element={<PageTransition><RedesignLandingPage /></PageTransition>} />
         <Route path="/classic" element={<PageTransition><LandingPage /></PageTransition>} />
         <Route path="/original" element={<PageTransition><LandingPage /></PageTransition>} />
