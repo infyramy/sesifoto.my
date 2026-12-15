@@ -45,18 +45,18 @@ export function mountDemo(root, initialLang) {
       ],
       next: "Teruskan",
       back: "Kembali",
-      h2: "Jom berkenalan.",
-      s2: "Tinggalkan maklumat untuk kami hubungi.",
-      name: "Nama",
-      nameph: "Nama anda",
-      studio: "Nama bisnes / studio",
-      studioph: "Nama studio anda",
+      h2: "Boleh kenalkan diri?",
+      s2: "Isi maklumat ni supaya kami boleh hubungi anda.",
+      name: "Nama anda",
+      nameph: "Contoh: Aina",
+      studio: "Nama studio atau bisnes",
+      studioph: "Contoh: Studio Aina",
       phone: "Nombor WhatsApp",
       phoneph: "01X XXX XXXX",
       email: "E-mel",
       emailph: "nama@studio.my",
       optional: "Pilihan",
-      consent: "Saya bersetuju untuk dihubungi berkaitan SesiFoto.",
+      consent: "Saya setuju untuk dihubungi tentang demo SesiFoto.",
       register: "Daftar minat",
       required: "Sila isi ruangan ini.",
       invalidPhone: "Masukkan nombor WhatsApp yang sah.",
@@ -221,7 +221,8 @@ export function mountDemo(root, initialLang) {
     bookKey = "",
     bookKeySession = "",
     lastLeadPayload = "";
-  const endpoint = import.meta.env.VITE_DEMO_SCRIPT_URL ||
+  const endpoint =
+    import.meta.env.VITE_DEMO_SCRIPT_URL ||
     "https://script.google.com/macros/s/AKfycbxg_wbgFagx0qybWmSqV6xLVxmd9Y6aqg7pk4Fyv1fL8j8A7Y3TYlCZ9HRu7xSSnFMJ/exec";
   const openedAt = performance.now();
   let editing = null;
@@ -252,8 +253,12 @@ export function mountDemo(root, initialLang) {
     try {
       const response = await fetch(endpoint, {
         method: "POST",
-        body: JSON.stringify({ ...review, requestId, website: $("website").value,
-          elapsed: Math.floor(performance.now() - openedAt) }),
+        body: JSON.stringify({
+          ...review,
+          requestId,
+          website: $("website").value,
+          elapsed: Math.floor(performance.now() - openedAt),
+        }),
         credentials: "omit",
         signal: controller.signal,
       });
@@ -316,7 +321,7 @@ export function mountDemo(root, initialLang) {
   const has = (d) => daySessions(d).some((x) => x.remainingCapacity > 0);
   const timeLabel = (v) => {
     let [h, m] = v.split(":").map(Number);
-    return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${lang === "ms" ? (h < 12 ? "pagi" : "petang") : h < 12 ? "AM" : "PM"}`;
+    return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${lang === "ms" ? (h < 12 ? "pagi" : h >= 19 ? "malam" : "petang") : h < 12 ? "AM" : "PM"}`;
   };
   const firstAvailable = () => {
     for (let i = 1; i < 43; i++) if (has(dateAt(i))) return iso(dateAt(i));
@@ -443,7 +448,20 @@ export function mountDemo(root, initialLang) {
   }
   $("bm").onclick = () => setLang("ms");
   $("en").onclick = () => setLang("en");
+  let slotPage = 0;
+  let draftSlot = "";
   function go(n) {
+    if (n === 2 && requestOnly) {
+      draftSlot = booking
+        ? localDate(booking.startsAt) + "T" + localTime(booking.startsAt)
+        : "";
+      slotPage = draftSlot
+        ? Math.floor(
+            (Date.parse(draftSlot.slice(0, 10)) - base.getTime() - 86400000) /
+              604800000,
+          )
+        : 0;
+    }
     saveDetails();
     reverse = n < step;
     step = n;
@@ -522,20 +540,81 @@ export function mountDemo(root, initialLang) {
     }
     if (step === 2 && requestOnly) {
       const ms = lang === "ms";
+      const dates = Array.from({ length: 28 }, (_, i) => dateAt(i + 1)).filter(
+        (d) => [0, 2, 4, 6].includes(d.getUTCDay()),
+      );
+      const hours = ["20:00", "22:00"];
       el.innerHTML = `<h2 tabindex="-1">${ms ? "Bila anda lapang?" : "When are you free?"}</h2>
-        <p class="sub">${ms ? "Pilih waktu yang sesuai. Kami akan sahkan melalui WhatsApp." : "Request a time. We’ll confirm it via WhatsApp."}</p>
-        <form id="preference"><div class="fields">
-        <div class="field"><label for="preferredDate">${t("date")}</label><input id="preferredDate" type="date" required min="${iso(dateAt(1))}" value="${booking ? localDate(booking.startsAt) : ""}"></div>
-        <div class="field"><label for="preferredTime">${ms ? "Masa mula" : "Start time"} · ${t("timezone")}</label><input id="preferredTime" type="time" required max="23:29" value="${booking ? localTime(booking.startsAt) : ""}"></div></div>
-        ${btn(t("next"), "register", false, true)}</form><button class="quiet" data-act="skip">${t("skip")}</button>`;
-      $("preference").onsubmit = (e) => {
+        <p class="sub">${ms ? "Pilih satu slot. Kami akan sahkan masa melalui WhatsApp." : "Choose a slot. We’ll confirm the time via WhatsApp."}</p>
+        <form id="preference">
+          <div class="slot-nav"><strong id="range" aria-live="polite"></strong>
+          <button type="button" class="iconbtn" id="earlier" aria-label="${t("prev")}">${icon("left")}</button>
+          <button type="button" class="iconbtn" id="later" aria-label="${t("nextweek")}">${icon("right")}</button></div>
+          <div id="evenings" role="radiogroup" aria-labelledby="range"></div>
+          <p class="slot-meta">${icon("clock")} 30 ${ms ? "minit" : "min"} · Google Meet · ${t("timezone")}</p>
+          ${btn(ms ? "Semak maklumat" : "Review details", "register", true, true)}
+        </form>`;
+      const form = $("preference");
+      const submit = form.querySelector("[type=submit]");
+      function paintWeek(direction = 0) {
+        const group = dates.slice(slotPage * 4, slotPage * 4 + 4);
+        const short = (d) => fmt(d, { day: "numeric", month: "short" });
+        $("range").textContent =
+          short(group[0]) +
+          " – " +
+          short(group[3]) +
+          ", " +
+          group[3].getUTCFullYear();
+        $("earlier").disabled = slotPage === 0;
+        $("later").disabled = slotPage === 3;
+        $("evenings").innerHTML = group
+          .map(
+            (d) => `<div class="evening">
+          <div><strong>${fmt(d, { weekday: "long" })}</strong><small>${short(d)}</small></div>
+          ${hours
+            .map((hour) => {
+              const value = iso(d) + "T" + hour;
+              return `<label><input type="radio" name="slot" required value="${value}" aria-label="${fmt(d, { weekday: "long", day: "numeric", month: "long" })}, ${timeLabel(hour)}" ${draftSlot === value ? "checked" : ""}><span>${timeLabel(hour)}</span></label>`;
+            })
+            .join("")}</div>`,
+          )
+          .join("");
+        submit.disabled = !form.elements.slot.value;
+        if (
+          direction &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          $("evenings").animate(
+            [
+              { opacity: 0.3, transform: `translateX(${direction * 12}px)` },
+              { opacity: 1, transform: "none" },
+            ],
+            { duration: 230, easing: "ease-out" },
+          );
+      }
+      $("earlier").onclick = () => {
+        slotPage--;
+        paintWeek(-1);
+      };
+      $("later").onclick = () => {
+        slotPage++;
+        paintWeek(1);
+      };
+      form.onchange = () => {
+        draftSlot = form.elements.slot.value;
+        submit.disabled = !draftSlot;
+      };
+      paintWeek();
+      form.onsubmit = (e) => {
         e.preventDefault();
-        const start = new Date(
-          $("preferredDate").value +
-            "T" +
-            $("preferredTime").value +
-            ":00+08:00",
-        );
+        const value = form.elements.slot.value;
+        if (
+          !dates.some((d) =>
+            hours.some((hour) => iso(d) + "T" + hour === value),
+          )
+        )
+          return;
+        const start = new Date(value + ":00+08:00");
         booking = { startsAt: start, endsAt: new Date(+start + 1800000) };
         booked = true;
         go(3);
@@ -584,9 +663,7 @@ export function mountDemo(root, initialLang) {
         el.innerHTML = `<div class="successicon">${icon("check")}</div>
           <h2 tabindex="-1">${ms ? "Terima kasih!" : "Thank you!"}</h2>
           <p class="sub">${message}</p>
-          <div class="receipt">${booked ? `<div>${icon("calendar")}<div>${schedule}</div></div>` : ""}
-          <div>${icon("clock")}<div><strong>${ms ? "Permohonan diterima" : "Request received"}</strong>
-          <p>${ms ? "Menunggu pengesahan melalui WhatsApp" : "Awaiting confirmation via WhatsApp"}</p><small>${esc(review.phone)}</small></div></div></div>
+          ${booked ? `<div class="receipt"><div>${icon("calendar")}<div>${schedule}</div></div></div>` : ""}
           <a class="primary" href="/">${t("home")}${icon("arrow")}</a>
           `;
       } else {

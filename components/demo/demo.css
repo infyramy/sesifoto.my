@@ -1,4 +1,11 @@
-.bot-field {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.bot-field {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
 :host {
   --bg: #09090b;
   --surface: #0d0d0d;
@@ -1929,5 +1936,97 @@ p {
   .review dd {
     text-align: left;
     margin-bottom: 6px;
+  }
+}
+
+.slot-nav,
+.slot-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.slot-nav strong {
+  margin-right: auto;
+  font-size: 16px;
+}
+.slot-nav .iconbtn {
+  width: 44px;
+  height: 44px;
+}
+#evenings {
+  margin: 12px 0 18px;
+  border-top: 1px solid var(--line);
+}
+.evening {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1.1fr;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 13px 0;
+  font-size: 15px;
+}
+.evening small {
+  display: block;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.evening label {
+  position: relative;
+}
+.evening input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.evening span {
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  background: #141416;
+  border: 1px solid #363638;
+  border-radius: 8px;
+  font-weight: 550;
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    transform 0.18s;
+}
+.evening input:hover + span {
+  border-color: #a1a1aa;
+}
+.evening input:checked + span {
+  background: #321b10;
+  color: #ffac79;
+  border-color: var(--orange);
+  box-shadow: inset 0 0 0 1px var(--orange);
+}
+.evening input:active + span {
+  transform: scale(0.97);
+}
+.evening input:focus-visible + span {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.slot-meta {
+  color: #b4b4ba;
+  font-size: 13px;
+}
+.slot-meta svg {
+  width: 16px;
+}
+@media (max-width: 420px) {
+  .evening {
+    font-size: 13px;
+    gap: 6px;
+    grid-template-columns: 0.85fr 1.15fr 1.15fr;
+  }
+  .slot-meta {
+    font-size: 12px;
   }
 }
