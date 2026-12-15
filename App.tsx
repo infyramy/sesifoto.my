@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BrowserRouter, Navigate, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useLocation, useMatch, useNavigate } from 'react-router-dom';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { RouteTransitionProvider } from './contexts/RouteTransitionContext';
@@ -100,6 +100,7 @@ const ScrollToTop = () => {
 
 const AppRoutes: React.FC = () => {
   const location = useLocation();
+  const isDemo = useMatch('/demo');
   const navigate = useNavigate();
   const startHomeToNewsTransition = useCallback(async () => {
     if (location.pathname !== '/') {
@@ -125,7 +126,7 @@ const AppRoutes: React.FC = () => {
         Skip to content
       </a>
       <ScrollToTop />
-      {!['/', '/demo', '/demo/', '/directory', '/salespage', '/new', '/v2'].includes(location.pathname) &&
+      {!isDemo && !['/', '/directory', '/salespage', '/new', '/v2'].includes(location.pathname) &&
         !location.pathname.startsWith('/news') && (
         <Suspense fallback={null}>
           <Navbar />
